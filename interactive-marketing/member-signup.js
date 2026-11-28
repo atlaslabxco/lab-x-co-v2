@@ -31,6 +31,7 @@
   ["pointerdown","pointermove","pointerup","touchstart","keydown"].forEach(function(t){root.addEventListener(t,stop);});
   function mount(){if(!root.parentNode)document.body.appendChild(root);}
   var cur=null;
+  function lx(c){return String(c||"").replace(/^[A-Z]{1,4}-/,"LX-");}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function biz(){return (window.LEAD_DEMO&&window.LEAD_DEMO.CLIENT_NAME)||"us";}
   function close(){root.hidden=true;var c=cur;cur=null;if(c&&c.onClose)try{c.onClose();}catch(e){}}
@@ -53,8 +54,8 @@
       btn.disabled=true;msg.textContent="Sending your voucher…";
       send({action:"issue",game:o.game,name:name,email:email,result:o.result,reward:o.reward,tierCode:o.tierCode}).then(function(r){
         btn.disabled=false;
-        if(r.ok)done("Welcome aboard!",r.code,r.emailSent?"We've emailed it to "+r.maskedEmail+". Show the email at the counter"+(r.expires?". Valid until "+r.expires:"")+".":"Saved, but the email couldn't be sent. Show this screen at the counter.");
-        else if(r.reason==="duplicate")done("You're already a member.",r.code,(r.resent?"We've sent your voucher again to ":"Your voucher was sent to ")+r.maskedEmail+". One voucher per member.");
+        if(r.ok)done("Welcome aboard!",lx(r.code),r.emailSent?"We've emailed it to "+r.maskedEmail+". Show the email at the counter"+(r.expires?". Valid until "+r.expires:"")+".":"Saved, but the email couldn't be sent. Show this screen at the counter.");
+        else if(r.reason==="duplicate")done("You're already a member.",lx(r.code),(r.resent?"We've sent your voucher again to ":"Your voucher was sent to ")+r.maskedEmail+". One voucher per member.");
         else if(r.reason==="invalid")msg.textContent="Please check your name and email.";
         else if(r.reason==="cap_reached")msg.textContent="Sorry, every voucher for this campaign has been claimed.";
         else if(r.reason==="no_endpoint")msg.textContent="The voucher service isn't connected on this page yet.";

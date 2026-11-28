@@ -206,7 +206,7 @@ footer b{color:var(--orange);font-weight:500}
     </div>
     <ul class="links">
       <li><a class="off" id="sheetLink" href="#" target="_blank" rel="noopener">Open the Google Sheet <span>↗</span></a></li>
-      <li><a href="../testpage/busybiz-voucher/redeem.html">Staff redemption page <span>→</span></a></li>
+      <li><a href="redeem.html">Staff redemption page <span>→</span></a></li>
       <li><a href="https://wa.me/60143276578">Set this up for your business <span>↗</span></a></li>
     </ul>
   </div>
@@ -234,7 +234,7 @@ footer b{color:var(--orange);font-weight:500}
       if(!(j&&j.ok))throw new Error("bad reply");var x=[];
       if(typeof j.issued==="number"){x.push(j.issued+" issued");}
       if(typeof j.emailQuotaLeft==="number")x.push(j.emailQuotaLeft+" emails left today");
-      if(j.sender)x.push("sending as "+j.sender);
+      
       setStatus(true,"Connected",x.join(" · "));
     }).catch(function(){setStatus(false,"Not responding","check the deployment is a Web app with access set to Anyone");});
     $("testForm").addEventListener("submit",function(e){e.preventDefault();
@@ -243,8 +243,8 @@ footer b{color:var(--orange);font-weight:500}
       var lead={action:"issue",game:"Test (info page)",name:"Test Voucher",email:v,result:"sent from the info page",reward:"Demo reward: free soft drink",tierCode:"TEST",timestamp:new Date().toISOString(),device:navigator.userAgent,page:location.href};
       fetch(cfg.SHEET_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lead),redirect:"follow"})
       .then(function(r){return r.json();}).then(function(j){
-        if(j.ok)note.textContent="Voucher "+j.code+" issued and "+(j.emailSent?"emailed to "+j.maskedEmail:"logged, but the email failed: "+j.emailError)+". Refresh the sheet to see the row.";
-        else if(j.reason==="duplicate")note.textContent="That email already has voucher "+j.code+(j.resent?". We sent it again.":".")+" One per email, as designed.";
+        var lx=function(c){return String(c||"").replace(/^[A-Z]{1,4}-/,"LX-");};if(j.ok)note.textContent="Voucher "+lx(j.code)+" issued and "+(j.emailSent?"emailed to "+j.maskedEmail:"logged, but the email failed: "+j.emailError)+". Refresh the sheet to see the row.";
+        else if(j.reason==="duplicate")note.textContent="That email already has voucher "+lx(j.code)+(j.resent?". We sent it again.":".")+" One per email, as designed.";
         else if(j.reason==="cap_reached")note.textContent="Campaign cap reached. No more vouchers.";
         else note.textContent="The service replied with an error: "+(j.error||j.reason);
       }).catch(function(){note.textContent="Could not reach the voucher service.";}).then(function(){btn.disabled=false;});
