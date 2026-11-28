@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
   <nav style="position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; min-width:0; padding:28px clamp(20px,4vw,56px); pointer-events:none">
     <a href="#" style="pointer-events:auto; display:inline-flex"><img src="assets/labx-logo.png" alt="LabX Co" style="display:block; height:30px; width:auto"></a>
     <div class="hero-links" style="display:flex; gap:clamp(16px,3vw,40px); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; pointer-events:auto">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Interactive Marketing</a><a href="#labx-flow">LabX Flow</a><a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Interactive Marketing</a><a href="labx-agent/">LabX Agent</a><a href="#labx-flow">LabX Flow</a><a href="#contact">Contact</a>
     </div>
     <a href="https://wa.me/60143276578" style="pointer-events:auto; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; border:1px solid rgba(255,255,255,.5); padding:10px 16px; border-radius:2px" style-hover="background:#fff; color:#0B0B0B">WhatsApp us</a>
   </nav>
@@ -296,6 +296,61 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
   </sc-if>
 </section>
 
+<!-- LABX AGENT -->
+<section id="labx-agent" data-screen-label="LabX Agent" style="background:#0B0B0B; color:#fff; padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px)">
+  <div style="display:flex; justify-content:space-between; gap:16px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase"><span>LabX Agent</span><span style="color:#9a968d">+ Your own AI team</span></div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:32px; margin-top:clamp(24px,3vw,40px); align-items:end">
+    <h2 style="margin:0; font-weight:900; font-stretch:112%; letter-spacing:-.03em; line-height:.95; font-size:clamp(36px,5vw,76px); max-width:15ch; text-wrap:balance">Your own AI team, built around <span style="color:var(--ac,#FF4D00)">your business.</span></h2>
+    <div>
+      <p style="margin:0; font-size:clamp(16px,1.4vw,20px); line-height:1.45; color:#c9c9c9; max-width:42ch; text-wrap:pretty">No two businesses need the same agents. We sit with you, find the jobs that eat your week, and build a team that does them: running in your office, answering to you.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px">
+        <a href="tel:+60143276578" style="background:var(--ac,#FF4D00); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; padding:15px 22px" style-hover="background:#fff; color:#0B0B0B">Call 014-327 6578</a>
+        <a href="https://wa.me/60143276578" style="border:1px solid rgba(255,255,255,.5); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; padding:14px 20px" style-hover="background:#fff; color:#0B0B0B">WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+  <style>
+    .lxa-stage{position:relative; margin-top:clamp(32px,4vw,56px); padding:0 15% 7% 0}
+    .lxa-win{border-radius:10px; overflow:hidden; background:#1c1c1c; border:1px solid #333; box-shadow:0 30px 80px rgba(0,0,0,.6)}
+    .lxa-bar{display:flex; align-items:center; gap:6px; padding:9px 12px; background:#1c1c1c; border-bottom:1px solid #2a2a2a}
+    .lxa-bar i{width:9px; height:9px; border-radius:50%; background:#444; display:block}
+    .lxa-bar span{margin-left:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; color:#8a877f}
+    .lxa-win img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover}
+    .lxa-phone{position:absolute; right:0; bottom:0; width:24%; padding:7px; border-radius:28px; background:#111; border:1px solid #3a3a3a; box-shadow:0 30px 70px rgba(0,0,0,.7)}
+    .lxa-phone img{display:block; width:100%; border-radius:21px; aspect-ratio:390/844; object-fit:cover}
+    .lxa-m{display:none}
+    .lxa-cap{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:24px; margin-top:28px}
+    .lxa-cap p{margin:0; font-size:15px; line-height:1.5; color:#a9a59c; max-width:44ch}
+    .lxa-cap b{display:block; color:#fff; font-size:17px; font-weight:700; margin-bottom:4px}
+    .lxa-cap em{font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--ac,#FF4D00); margin-right:8px}
+    @media (max-width:640px){
+      .lxa-stage{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0}
+      .lxa-win{display:none}
+      .lxa-m{display:block}
+      .lxa-phone{position:static; width:auto; padding:5px; border-radius:22px}
+      .lxa-phone img{border-radius:17px}
+    }
+  </style>
+  <div class="lxa-stage">
+    <div class="lxa-win">
+      <div class="lxa-bar"><i></i><i></i><i></i><span>Agent HQ · Office</span></div>
+      <img src="assets/labx-agent-office.jpg" alt="Agent HQ on a desktop: a 3D office floor with one room per business, where each AI agent sits at its own desk" loading="lazy">
+    </div>
+    <div class="lxa-phone lxa-m">
+      <img src="assets/labx-agent-office-m.jpg" alt="Agent HQ on a phone: the 3D office floor, one room per business" loading="lazy">
+    </div>
+    <div class="lxa-phone">
+      <img src="assets/labx-agent-chat.jpg" alt="Agent HQ on a phone: a chat with the lead agent listing today's bookings, stock and sales, and the owner approving with one reply" loading="lazy">
+    </div>
+  </div>
+  <div class="lxa-cap">
+    <p><em>01</em><b>See your team at work</b>A 3D office with a room for each part of your business. Tap a desk to see what that agent is doing.</p>
+    <p><em>02</em><b>Run it from your phone</b>Chat with any agent like a colleague. They report back, you approve in one reply.</p>
+  </div>
+
+  <a href="labx-agent/" style="margin-top:clamp(32px,4vw,48px); display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid #333; border-bottom:1px solid #333; padding:22px 0; font-weight:700; font-size:clamp(20px,2.2vw,28px); letter-spacing:-.02em" style-hover="color:var(--ac,#FF4D00)"><span>See how LabX Agent works</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ac,#FF4D00)">Open page →</span></a>
+</section>
+
 <!-- LABX FLOW -->
 <section id="labx-flow" data-screen-label="LabX Flow" style="padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px)">
   <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase"><span>In-house software</span><span>canvas.labxco.com</span></div>
@@ -357,7 +412,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
   <div class="m-footer-logo" style="font-weight:900; font-stretch:125%; letter-spacing:-.045em; line-height:.8; font-size:clamp(72px,17vw,300px); color:var(--ac,#FF4D00); text-wrap:nowrap">LABX CO</div>
   <div style="display:grid; grid-template-columns:1fr auto; gap:32px; margin-top:clamp(40px,6vw,96px); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; line-height:2.2">
     <div class="m-foot-links" style="display:flex; flex-direction:column">
-      <a href="#" style="color:var(--ac,#FF4D00)">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Interactive Marketing</a><a href="#labx-flow">LabX Flow</a><a href="https://www.betasocial.my">BETA Social ↗</a>
+      <a href="#" style="color:var(--ac,#FF4D00)">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Interactive Marketing</a><a href="labx-agent/">LabX Agent</a><a href="#labx-flow">LabX Flow</a><a href="https://www.betasocial.my">BETA Social ↗</a>
     </div>
     <a href="https://wa.me/60143276578">Let's talk ↗</a>
   </div>
