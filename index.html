@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
   <nav style="position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; min-width:0; padding:28px clamp(20px,4vw,56px); pointer-events:none">
     <a href="#" style="pointer-events:auto; display:inline-flex"><img src="assets/labx-logo.png" alt="LabX Co" style="display:block; height:30px; width:auto"></a>
     <div class="hero-links" style="display:flex; gap:clamp(16px,3vw,40px); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; pointer-events:auto">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Campaigns</a><a href="#labx-flow">LabX Flow</a><a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Interactive Marketing</a><a href="#labx-flow">LabX Flow</a><a href="#contact">Contact</a>
     </div>
     <a href="https://wa.me/60143276578" style="pointer-events:auto; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; border:1px solid rgba(255,255,255,.5); padding:10px 16px; border-radius:2px" style-hover="background:#fff; color:#0B0B0B">WhatsApp us</a>
   </nav>
@@ -212,6 +212,17 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
     <h2 style="margin:0; font-weight:900; font-stretch:112%; letter-spacing:-.03em; line-height:.95; font-size:clamp(36px,5vw,76px); max-width:14ch; text-wrap:balance">Campaigns people actually play</h2>
     <p style="margin:0; font-size:clamp(16px,1.4vw,20px); line-height:1.4; color:#3a3a3a; max-width:40ch; text-wrap:pretty">Games, quizzes and reward mechanics that capture attention on-ground and online — every play ends in a lead on WhatsApp. Try them below.</p>
   </div>
+  <a href="interactive-marketing/" class="im-feature" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); margin-top:clamp(40px,5vw,72px); background:#0B0B0B; color:#fff; border:1px solid #0B0B0B" style-hover="color:#fff">
+    <div style="position:relative; aspect-ratio:16/9; overflow:hidden; background:#0B0B0B"><img src="interactive-marketing/banner.jpg" alt="The chef, the winged bao bun and the rocket ship from LabX Co's three member sign-up games" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block"></div>
+    <div style="display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:clamp(24px,3vw,40px)">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ac,#FF4D00)">New · Member sign-up games</span>
+      <div>
+        <div style="font-weight:900; font-stretch:112%; letter-spacing:-.03em; line-height:.95; font-size:clamp(32px,4vw,56px)">Turn players into members.</div>
+        <p style="margin:16px 0 0; font-size:clamp(15px,1.2vw,17px); line-height:1.5; color:#c9c9c9; max-width:44ch; text-wrap:pretty">Three one-minute games. Customers join your member list with their name and email to claim a welcome voucher, sent to their inbox in seconds.</p>
+      </div>
+      <span style="align-self:flex-start; background:var(--ac,#FF4D00); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:14px 22px">Play the three games →</span>
+    </div>
+  </a>
   <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:20px; margin-top:clamp(40px,5vw,72px)">
     <sc-for list="{{ games }}" as="g" hint-placeholder-count="4">
       <div onClick="{{ g.open }}" style="display:flex; flex-direction:column; gap:14px; cursor:pointer; color:#0B0B0B">
@@ -346,7 +357,7 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
   <div class="m-footer-logo" style="font-weight:900; font-stretch:125%; letter-spacing:-.045em; line-height:.8; font-size:clamp(72px,17vw,300px); color:var(--ac,#FF4D00); text-wrap:nowrap">LABX CO</div>
   <div style="display:grid; grid-template-columns:1fr auto; gap:32px; margin-top:clamp(40px,6vw,96px); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; line-height:2.2">
     <div class="m-foot-links" style="display:flex; flex-direction:column">
-      <a href="#" style="color:var(--ac,#FF4D00)">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#labx-flow">LabX Flow</a><a href="https://www.betasocial.my">BETA Social ↗</a>
+      <a href="#" style="color:var(--ac,#FF4D00)">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Interactive Marketing</a><a href="#labx-flow">LabX Flow</a><a href="https://www.betasocial.my">BETA Social ↗</a>
     </div>
     <a href="https://wa.me/60143276578">Let's talk ↗</a>
   </div>

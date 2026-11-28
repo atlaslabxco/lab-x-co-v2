@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<title>Member Sign-up Games | LabX Co</title>
+<meta name="description" content="Three one-minute games that turn customers into members: they play, join with their name and email, and get a welcome voucher by email in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one printed sheet. Black masthead, then paper: headline beside a real-looking voucher ticket, the three games (one large, two small), the steps as a receipt, the rules as fine print, the data as a spreadsheet, a counter to try it. Single theme by choice: ink on paper. */
+:root{--ink:#0B0B0B;--paper:#F3F1EC;--white:#FFFFFF;--rule:#0B0B0B;--soft:#D9D6CF;--grey:#5A5A5E;--orange:#FF4D00;--ok:#1E8E5A;--warn:#A24A00;
+  --f:'Archivo',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+.mono{font-family:var(--m);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+/* masthead */
+.mast{background:var(--ink);color:var(--paper)}
+.mast .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.mast img{display:block;height:26px;width:auto}
+.mast .mono{color:#B9B5AC;text-align:right;line-height:1.5}
+.mast .mono b{color:var(--orange);font-weight:500}
+/* banner */
+.ban{background:var(--ink);border-bottom:2px solid var(--rule)}
+.ban img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%;max-width:none}
+@media (min-width:860px){.ban img{aspect-ratio:auto;height:min(52vw,520px)}}
+/* hero */
+.hero{padding-block:40px 4px}.hero h1{max-width:13em}
+@media (min-width:860px){.hero{padding-block:60px 12px}}
+h1{margin:0;font-weight:900;font-stretch:118%;font-size:clamp(38px,8.4vw,76px);line-height:.94;letter-spacing:-.03em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--orange)}
+.lede{margin:20px 0 0;max-width:34em;font-size:17px;color:#2c2c2e}
+/* the voucher */
+.tk-wrap{transform:rotate(-2deg);max-width:430px;width:calc(100% - 16px);justify-self:center;position:relative}
+.tk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 78px;background:var(--ink);color:var(--paper);min-height:196px}
+.tk::before,.tk::after{content:"";position:absolute;right:68px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.tk::before{top:-10px}.tk::after{bottom:-10px}
+.tk-main{padding:18px 18px 16px;min-width:0}
+.tk-main .mono{color:#B9B5AC;font-size:10.5px}
+.tk-big{font-weight:900;font-stretch:62%;font-size:92px;line-height:.86;letter-spacing:-.01em;margin:10px 0 2px}
+.tk-big small{font-size:.42em;font-stretch:100%;font-weight:800;letter-spacing:0;margin-left:6px}
+.tk-sub{font-weight:600;font-size:15px}
+.tk-fine{margin-top:14px;font-family:var(--m);font-size:10px;letter-spacing:.03em;color:#B9B5AC;line-height:1.5}
+.tk-stub{border-left:2px dashed #5a5a5e;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0 14px}
+.tk-stub b{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--m);font-weight:600;font-size:17px;letter-spacing:.14em;color:var(--orange)}
+.bars{width:46px;height:40px;background:repeating-linear-gradient(90deg,var(--paper) 0 2px,transparent 2px 4px,var(--paper) 4px 5px,transparent 5px 9px,var(--paper) 9px 12px,transparent 12px 14px)}
+.stamp{position:absolute;left:46%;top:54%;transform:rotate(-11deg);border:3px solid var(--orange);color:var(--orange);font-family:var(--m);font-weight:600;font-size:12px;letter-spacing:.12em;padding:5px 10px 4px;line-height:1.25;text-align:center;mix-blend-mode:screen;opacity:.95}
+.stamp i{display:block;font-style:normal;font-size:9px;letter-spacing:.08em;font-weight:500}
+/* status strip */
+.strip{border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.strip .in{display:grid;gap:6px 28px;padding-block:12px}
+@media (min-width:860px){.strip .in{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.strip p{margin:0;font-family:var(--m);font-size:12px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.strip .lab{color:var(--grey);margin-right:8px}
+#status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:8px;vertical-align:1px}
+#status.ok .dot{background:var(--ok)}#status.ok b{color:var(--ok)}#status b{color:var(--warn);font-weight:600}
+/* sections */
+section{padding-block:52px 8px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--rule);padding-bottom:10px;margin-bottom:22px}
+h2{margin:0;font-weight:900;font-stretch:112%;font-size:clamp(24px,4.4vw,34px);line-height:1.05;letter-spacing:-.02em}
+.sh .mono{color:var(--grey);white-space:nowrap}
+/* games */
+.games{display:grid;gap:22px}
+@media (min-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.games .g:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.games .g:first-child .gt{border-top:0;border-left:2px solid var(--rule);display:flex;flex-direction:column;justify-content:flex-end}.games .g:first-child h3{font-size:44px}}
+.g{display:block;text-decoration:none;border:2px solid var(--rule);background:var(--white);min-width:0}
+.g .v{aspect-ratio:16/9;background:#000;overflow:hidden}
+.g video{display:block;width:100%;height:100%;object-fit:cover}
+.gt{border-top:2px solid var(--rule);padding:14px 16px 16px;min-width:0}
+.g h3{margin:0;font-weight:900;font-stretch:112%;font-size:28px;line-height:1;letter-spacing:-.02em}
+.g p{margin:8px 0 12px;color:#2c2c2e;font-size:15px;line-height:1.4}
+.g .meta{display:flex;justify-content:space-between;gap:10px;font-family:var(--m);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey);border-top:1px solid var(--soft);padding-top:10px}
+.g .meta b{color:var(--ink);font-weight:600}
+.g:hover .meta b,.g:focus-visible .meta b{color:var(--orange)}
+.g:hover{background:#FFFDF9}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* receipt */
+.rc{list-style:none;margin:0;padding:0;counter-reset:s}
+.rc li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:14px 0;border-bottom:1px dashed #8a8a8a}
+.rc li::before{content:counter(s,decimal-leading-zero);font-family:var(--m);font-weight:600;font-size:13px;color:var(--orange);padding-top:3px}
+.rc .row{display:flex;align-items:baseline;gap:10px;min-width:0}
+.rc .row b{font-weight:800;font-stretch:108%;font-size:19px}
+.rc .row i{flex:1;border-bottom:2px dotted #8a8a8a;transform:translateY(-4px);min-width:16px}
+.rc .row span{font-family:var(--m);font-size:12px;color:var(--grey);white-space:nowrap}
+.rc p{grid-column:2;margin:4px 0 0;color:#2c2c2e;font-size:15px;max-width:44em}
+/* fine print */
+.fine{columns:2 300px;column-gap:40px;margin:0;padding:0;list-style:none;counter-reset:f;font-size:14.5px;line-height:1.5}
+.fine li{counter-increment:f;break-inside:avoid;margin:0 0 14px;padding-left:34px;position:relative}
+.fine li::before{content:counter(f) ".";position:absolute;left:0;top:1px;font-family:var(--m);font-size:12px;color:var(--grey)}
+/* sheet */
+.sheet{border:2px solid var(--rule);background:var(--white);overflow-x:auto}
+.sheet table{border-collapse:collapse;font-family:var(--m);font-size:12px;white-space:nowrap;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--soft);padding:7px 10px;text-align:left}
+.sheet .abc th{background:#ECE9E2;color:var(--grey);font-weight:400;text-align:center;font-size:11px;padding:3px 10px}
+.sheet .n{background:#ECE9E2;color:var(--grey);text-align:center;width:34px;font-size:11px}
+.sheet .hd th{background:var(--ink);color:var(--paper);font-weight:500;border-color:#2c2c2e}
+.sheet td.code{color:var(--orange);font-weight:600}
+.cap{margin:10px 0 0;font-family:var(--m);font-size:11.5px;color:var(--grey)}
+/* counter */
+.ct{display:grid;gap:28px}
+@media (min-width:860px){.ct{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}}
+.ct>*{min-width:0}.ct p{margin:0 0 16px;max-width:34em}
+.fld{display:flex;border:2px solid var(--rule);background:var(--white)}
+.fld input{flex:1;min-width:0;width:0;border:0;background:transparent;font:500 16px var(--f);padding:14px;color:var(--ink);outline-offset:-3px}
+.fld button{border:0;border-left:2px solid var(--rule);background:var(--orange);color:#fff;font:800 15px var(--f);font-stretch:108%;padding:0 18px;cursor:pointer;white-space:nowrap}
+.fld button:hover{background:#E64500}.fld button:disabled{background:#B9B5AC;cursor:not-allowed}
+.svc{margin:0 0 12px!important;font-family:var(--m);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#testNote{min-height:20px;margin:10px 0 0;font-family:var(--m);font-size:12px;color:var(--grey);line-height:1.5}
+.links{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid var(--soft);text-decoration:none;font-weight:700;font-size:16px}
+.links a span{font-family:var(--m);font-weight:500;color:var(--orange)}
+.links a:hover{color:var(--orange)}
+.links a.off{opacity:.4;pointer-events:none}
+footer{margin-top:64px;background:var(--ink);color:#B9B5AC}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:18px;font-family:var(--m);font-size:11.5px}
+footer b{color:var(--orange);font-weight:500}
+@media (prefers-reduced-motion:reduce){.tk-wrap{transform:none}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="mast"><div class="in">
+  <a href="../"><img src="../assets/labx-logo.png" alt="LabX Co home" width="89" height="30"></a>
+  <div class="mono"><a href="../#campaigns" style="text-decoration:none">Interactive marketing</a><br><b>Member sign-up games</b></div>
+</div></div>
+
+<div class="ban"><img src="banner.jpg" width="1920" height="1072" alt="The three game heroes burst out of a cosmic kitchen: the chef with his tray of food, the winged bao bun, and the rocket ship firing at the Big Bun burger"></div>
+
+<div class="in hero">
+  <div>
+    <h1>Turn players into <em>members.</em></h1>
+    <p class="lede" id="intro">People will sign up for a prize when they won't fill in a form. Your customers play a one-minute game, join as members with their name and email, and get a welcome voucher in their inbox seconds later. Every new member lands in your Google Sheet, ready for your next promotion.</p>
+  </div>
+</div>
+
+<div class="in">
+<section>
+  <div class="sh"><h2>Three games that sign people up</h2><span class="mono">Tap one to play</span></div>
+  <div class="games">
+    <a class="g" href="snack-attack.html" data-preview="https://claude.ai/artifact/UckNsVaxRqn45pUcqwgi2h">
+      <div class="v"><video src="thumbs/snack-attack.mp4" poster="thumbs/snack-attack.jpg" autoplay muted loop playsinline aria-label="Snack Attack in play"></video></div>
+      <div class="gt"><h3>Snack Attack</h3><p>A retro shooter. Blast three waves of junk-food invaders, then take on the Big Bun.</p><div class="meta"><span>About 60 s · drag</span><b>Play →</b></div></div>
+    </a>
+    <a class="g" href="bao-bounce.html" data-preview="https://claude.ai/artifact/MrMffQYGHFrLsDkAKq5QNz">
+      <div class="v"><video src="thumbs/bao-bounce.mp4" poster="thumbs/bao-bounce.jpg" autoplay muted loop playsinline aria-label="Bao Bounce in play"></video></div>
+      <div class="gt"><h3>Bao Bounce</h3><p>Tap to flap a bao bun through 30 stacks of steamer baskets.</p><div class="meta"><span>30 gaps · tap</span><b>Play →</b></div></div>
+    </a>
+    <a class="g" href="chef-catch.html" data-preview="https://claude.ai/artifact/6sNob53tYDUdb6kir1wqBG">
+      <div class="v"><video src="thumbs/chef-catch.mp4" poster="thumbs/chef-catch.jpg" autoplay muted loop playsinline aria-label="Chef Catch in play"></video></div>
+      <div class="gt"><h3>Chef Catch</h3><p>Slide the chef to catch falling food on his tray. Dodge anything burnt.</p><div class="meta"><span>30 s · slide</span><b>Play →</b></div></div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><h2>From first game to member</h2><span class="mono">5 steps</span></div>
+  <ol class="rc">
+    <li><div class="row"><b>Scan and play</b><i></i><span>30–60 s</span></div><p>The customer opens a game on their phone from a QR code on the table, a receipt or a social post.</p></li>
+    <li><div class="row"><b>Join as a member</b><i></i><span>1 short form</span></div><p>To claim their prize they enter a name and an email, and tick a consent box to hear from you.</p></li>
+    <li><div class="row"><b>Welcome voucher by email</b><i></i><span>seconds</span></div><p>The system checks they are a new member, gives the voucher its own number (LX-0001, LX-0002 and so on) and emails it from your business Gmail.</p></li>
+    <li><div class="row"><b>First visit as a member</b><i></i><span>staff page</span></div><p>They bring the voucher in. Staff type the code into the redemption page, which shows whose it is and marks it used.</p></li>
+    <li><div class="row"><b>Your member list grows</b><i></i><span>1 row each</span></div><p>Every new member is a row in your Google Sheet: name, email, when they joined, which game, and whether they came in.</p></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sh"><h2>The fine print, built in</h2><span class="mono">Enforced by the system</span></div>
+  <ol class="fine">
+    <li><b>One sign-up per email.</b> Gmail tricks such as dots and “+tags” count as the same address, so your list stays clean. A repeat player gets their original voucher sent again.</li>
+    <li><b>A running number on every voucher.</b> Numbers are never reused, even if rows are deleted from the sheet.</li>
+    <li><b>Expires 30 days after issue.</b> The date is printed in the email and checked at redemption.</li>
+    <li><b>Single use.</b> Redeeming marks the row. A second attempt is refused.</li>
+    <li><b>Optional cap.</b> Set how many welcome vouchers a campaign gives out and the system stops there.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sh"><h2>Your member list</h2><span class="mono">Example rows</span></div>
+  <div class="sheet" tabindex="0" role="region" aria-label="Example rows from the voucher sheet"><table>
+    <tr class="abc"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th></tr>
+    <tr class="hd"><td class="n">1</td><th>No</th><th>Code</th><th>Tier</th><th>Reward</th><th>Name</th><th>Email</th><th>Game</th><th>Result</th><th>Issued</th><th>Expires</th><th>Email</th><th>Redeemed</th><th>Device</th></tr>
+    <tr><td class="n">2</td><td>42</td><td class="code">LX-0042</td><td>SNACK15</td><td>15% off your next order</td><td>Aisyah Rahman</td><td>aisyah@example.com</td><td>Snack Attack</td><td>1,010 pts, boss beaten</td><td>16 Oct 2026 19:42</td><td>15 Nov 2026</td><td>Sent</td><td>18 Oct 2026 12:30</td><td>iPhone · Safari</td></tr>
+    <tr><td class="n">3</td><td>43</td><td class="code">LX-0043</td><td>BAO10</td><td>10% off your next order</td><td>Daniel Lim</td><td>daniel@example.com</td><td>Bao Bounce</td><td>17 gaps</td><td>16 Oct 2026 20:05</td><td>15 Nov 2026</td><td>Sent</td><td></td><td>Android · Chrome</td></tr>
+    <tr><td class="n">4</td><td>44</td><td class="code">LX-0044</td><td>CATCH10</td><td>10% off your next order</td><td>Priya Nair</td><td>priya@example.com</td><td>Chef Catch</td><td>186 pts</td><td>16 Oct 2026 20:31</td><td>15 Nov 2026</td><td>Sent</td><td></td><td>iPhone · Safari</td></tr>
+  </table></div>
+  <p class="cap">One row per member. Scroll sideways to see every column. Names and emails here are examples.</p>
+</section>
+
+<section>
+  <div class="sh"><h2>Try it at the counter</h2><span class="mono">Live</span></div>
+  <div class="ct">
+    <div>
+      <p>Sign yourself up without playing. It takes exactly the same path as a real member: new-member check, voucher number, welcome email, sheet row.</p>
+      <p id="status" class="svc"><span class="dot"></span><span id="statusText">Checking the voucher service…</span></p>
+      <form class="fld" id="testForm" novalidate>
+        <input type="email" id="testEmail" placeholder="your@email.com" autocomplete="email" aria-label="Your email">
+        <button type="submit" id="testBtn">Sign me up</button>
+      </form>
+      <p id="testNote" aria-live="polite"></p>
+    </div>
+    <ul class="links">
+      <li><a class="off" id="sheetLink" href="#" target="_blank" rel="noopener">Open the Google Sheet <span>↗</span></a></li>
+      <li><a href="../testpage/busybiz-voucher/redeem.html">Staff redemption page <span>→</span></a></li>
+      <li><a href="https://wa.me/60143276578">Set this up for your business <span>↗</span></a></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<footer><div class="in"><span>Built by <b>LabX Co</b></span><a href="../" style="text-decoration:none">labxco.com</a></div></footer>
+
+<script>
+(function(){
+  var live=/(^|\.)labxco\.com$/.test(location.hostname);
+  var $=function(id){return document.getElementById(id);};
+  var status=$("status"),statusText=$("statusText"),sheetLink=$("sheetLink"),btn=$("testBtn"),email=$("testEmail"),note=$("testNote");
+  function setStatus(ok,strong,rest){status.className=ok?"ok":"";statusText.innerHTML="<b>"+strong+"</b>"+(rest?" · "+rest:"");}
+  if(!live){document.querySelectorAll("a[data-preview]").forEach(function(a){a.href=a.dataset.preview;a.target="_blank";a.rel="noopener";});
+    document.querySelectorAll(".links a:not(#sheetLink)").forEach(function(a){a.classList.add("off");});}
+  function init(){
+    var cfg=window.LEAD_DEMO||{};
+    if(cfg.SHEET_VIEW_URL){sheetLink.href=cfg.SHEET_VIEW_URL;sheetLink.classList.remove("off");}
+    if(!cfg.SHEET_ENDPOINT){btn.disabled=true;
+      if(live)setStatus(false,"Not connected yet","paste the Apps Script URL into leads-config.js");
+      else setStatus(false,"Preview","connects to the voucher service once this page is on labxco.com");
+      return;}
+    fetch(cfg.SHEET_ENDPOINT,{redirect:"follow"}).then(function(r){return r.json();}).then(function(j){
+      if(!(j&&j.ok))throw new Error("bad reply");var x=[];
+      if(typeof j.issued==="number"){x.push(j.issued+" issued");}
+      if(typeof j.emailQuotaLeft==="number")x.push(j.emailQuotaLeft+" emails left today");
+      if(j.sender)x.push("sending as "+j.sender);
+      setStatus(true,"Connected",x.join(" · "));
+    }).catch(function(){setStatus(false,"Not responding","check the deployment is a Web app with access set to Anyone");});
+    $("testForm").addEventListener("submit",function(e){e.preventDefault();
+      var v=email.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){note.textContent="Enter a valid email address first.";return;}
+      btn.disabled=true;note.textContent="Issuing…";
+      var lead={action:"issue",game:"Test (info page)",name:"Test Voucher",email:v,result:"sent from the info page",reward:"Demo reward: free soft drink",tierCode:"TEST",timestamp:new Date().toISOString(),device:navigator.userAgent,page:location.href};
+      fetch(cfg.SHEET_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lead),redirect:"follow"})
+      .then(function(r){return r.json();}).then(function(j){
+        if(j.ok)note.textContent="Voucher "+j.code+" issued and "+(j.emailSent?"emailed to "+j.maskedEmail:"logged, but the email failed: "+j.emailError)+". Refresh the sheet to see the row.";
+        else if(j.reason==="duplicate")note.textContent="That email already has voucher "+j.code+(j.resent?". We sent it again.":".")+" One per email, as designed.";
+        else if(j.reason==="cap_reached")note.textContent="Campaign cap reached. No more vouchers.";
+        else note.textContent="The service replied with an error: "+(j.error||j.reason);
+      }).catch(function(){note.textContent="Could not reach the voucher service.";}).then(function(){btn.disabled=false;});
+    });
+  }
+  if(live){var s=document.createElement("script");s.src="leads-config.js";s.onload=init;s.onerror=init;document.head.appendChild(s);}else init();
+})();
+</script>
+
+</body>
+</html>
