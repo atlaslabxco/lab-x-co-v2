@@ -318,17 +318,23 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
     .lxa-win img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover}
     .lxa-phone{position:absolute; right:0; bottom:0; width:24%; padding:7px; border-radius:28px; background:#111; border:1px solid #3a3a3a; box-shadow:0 30px 70px rgba(0,0,0,.7)}
     .lxa-phone img{display:block; width:100%; border-radius:21px; aspect-ratio:390/844; object-fit:cover}
-    .lxa-m{display:none}
     .lxa-cap{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:24px; margin-top:28px}
     .lxa-cap p{margin:0; font-size:15px; line-height:1.5; color:#a9a59c; max-width:44ch}
     .lxa-cap b{display:block; color:#fff; font-size:17px; font-weight:700; margin-bottom:4px}
     .lxa-cap em{font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--ac,#FF4D00); margin-right:8px}
+    .lxa-mrow{display:none}
     @media (max-width:640px){
-      .lxa-stage{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0}
-      .lxa-win{display:none}
-      .lxa-m{display:block}
-      .lxa-phone{position:static; width:auto; padding:5px; border-radius:22px}
-      .lxa-phone img{border-radius:17px}
+      .lxa-stage{padding:0 10% 12% 0}
+      .lxa-bar{padding:6px 9px; gap:5px}
+      .lxa-bar i{width:7px; height:7px}
+      .lxa-bar span{font-size:9px; margin-left:6px}
+      .lxa-win{border-radius:7px}
+      .lxa-stage .lxa-phone{width:31%; padding:4px; border-radius:16px}
+      .lxa-stage .lxa-phone img{border-radius:12px}
+      .lxa-mrow{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px}
+      .lxa-mrow .lxa-phone{position:static; width:auto; padding:5px; border-radius:22px}
+      .lxa-mrow .lxa-phone img{border-radius:17px}
+      .lxa-mrow-k{grid-column:1/-1; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9a968d}
     }
   </style>
   <div class="lxa-stage">
@@ -336,12 +342,14 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
       <div class="lxa-bar"><i></i><i></i><i></i><span>Agent HQ · Office</span></div>
       <img src="assets/labx-agent-office.jpg" alt="Agent HQ on a desktop: a 3D office floor with one room per business, where each AI agent sits at its own desk" loading="lazy">
     </div>
-    <div class="lxa-phone lxa-m">
-      <img src="assets/labx-agent-office-m.jpg" alt="Agent HQ on a phone: the 3D office floor, one room per business" loading="lazy">
-    </div>
     <div class="lxa-phone">
       <img src="assets/labx-agent-chat.jpg" alt="Agent HQ on a phone: a chat with the lead agent listing today's bookings, stock and sales, and the owner approving with one reply" loading="lazy">
     </div>
+  </div>
+  <div class="lxa-mrow">
+    <span class="lxa-mrow-k">On your phone</span>
+    <div class="lxa-phone"><img src="assets/labx-agent-office-m.jpg" alt="Agent HQ on a phone: the 3D office floor, one room per business" loading="lazy"></div>
+    <div class="lxa-phone"><img src="assets/labx-agent-chat.jpg" alt="Agent HQ chat on a phone" loading="lazy"></div>
   </div>
   <div class="lxa-cap">
     <p><em>01</em><b>See your team at work</b>A 3D office with a room for each part of your business. Tap a desk to see what that agent is doing.</p>
