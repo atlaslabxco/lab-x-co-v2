@@ -1539,6 +1539,21 @@ function render(){
   if(S.screen==='hub') attachHero();
   if(S.screen==='addons') attachAddonScroll();
 }
+// ---- dismiss the keyboard: tap outside the field, or swipe down ----
+// iOS keeps the keyboard up when you tap blank space, hiding the button under it.
+(function(){
+  let y0=null;
+  const field=()=>{ const a=document.activeElement; return a && (a.tagName==='INPUT'||a.tagName==='TEXTAREA') ? a : null; };
+  document.addEventListener('touchstart',e=>{
+    const f=field(); y0=e.touches[0].clientY;
+    if(f && e.target!==f && !(e.target.closest && e.target.closest('input,textarea'))) f.blur();
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    const f=field(); if(!f || y0==null) return;
+    if(e.touches[0].clientY - y0 > 40) f.blur();          // swipe down, even when it starts on the field
+  },{passive:true});
+  document.addEventListener('mousedown',e=>{ const f=field(); if(f && e.target!==f && !(e.target.closest && e.target.closest('input,textarea'))) f.blur(); });
+})();
 // ---- boot ----
 // Menu resolves through MenuSource (menu-source.js). With the static snapshot this
 // settles immediately; with ArmLoop it awaits the API, then re-binds the values
