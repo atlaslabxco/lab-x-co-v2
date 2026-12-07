@@ -46,17 +46,20 @@
   var ENV = 'production';   // 'production' | 'sandbox'
 
   var SHOPS = {
-    // Real Sea & Spice shop. Values read from ArmLoop's existing ordering page
-    // config (seanspice.com.au) — ArmLoop to confirm, and to supply siteId.
+    // Real Sea & Spice shop — the DINE-IN ordering point ("Tablet Ordering#2"),
+    // read 2026-12-07 from ArmLoop's own table-ordering page
+    // (order.armpos.com.au/self/6107722732739028, the link in the table sheet).
+    // The earlier values (spot …739039 / T003) were the ONLINE ordering point.
+    // ArmLoop to confirm.
     production: {
       // '' = same origin. The browser calls  https://www.sea-spice-hotpot.com/api/open/v1/...
       // and the server forwards  /api/open/v1/*  ->  <ArmLoop API>/api/open/v1/*
       // adding the X-API-KEY header. The key never appears in these files.
       baseUrl:    '',
       shopId:     '872ea4c06108b147ae0bc5c020c5c364',
-      spotId:     '6107722732739039',
-      siteId:     '1',          // TODO ArmLoop: confirm
-      terminalId: 'T003',
+      spotId:     '6107722732739028',
+      siteId:     '872ea4c06108b147ae0bc5c020c5c364',   // their page reports siteId = shop key
+      terminalId: 'T002',
       ordScan:    4000,
       ordLot:     null,         // optional for the open/closed check (739 in their config)
     },
@@ -74,10 +77,20 @@
     },
   };
 
-  // Tables as customers see them (POS floor plan) -> what is sent as plateNo/tabNo.
-  // Empty = send the table name as-is. Fill in only if ArmLoop uses other numbers,
-  // e.g. { '16A': '22', 'TEST': '99' }.
-  var TABLE_MAP = {};
+  // Table name the customer sees (floor plan / sticker) -> POS table number (tabNo).
+  // From the restaurant's table sheet "sea&spicetable order编号.xlsx" (2026-12-07).
+  // They are NOT the same: the table called "15" is POS table 02.
+  var TABLE_MAP = {
+    '20': '01', '15': '02', '14': '03', '13': '04', '12': '05', '11': '06', '19': '07',
+    '21': '08', '1': '09',  '2': '10',  '3': '11',  '16': '12', '10': '13', '18': '14',
+    '4': '15',  '5': '16',  '6': '17',  '7': '18',  '8': '19',  '17': '20', '9': '21',
+    '16A': '23',
+    // POS table 22 is "Spare" (not a seating table) — used as the test table
+    // until ArmLoop names another one.
+    'TEST': '22',
+  };
+  // POS's own name for a table where it differs from what the customer types.
+  var TABLE_POS_NAME = { '20': '20-包1', '21': '21-包2', 'TEST': 'Spare' };
 
   // Charges in the app that have no POS item yet. Until ArmLoop creates them
   // (and their PLU goes here) the order is sent WITHOUT them and the order
@@ -107,6 +120,7 @@
   } catch (e) { /* no location / storage (Node tests, private mode) */ }
   var SHOP = Object.assign({}, SHOPS[ENV] || SHOPS.production, OVR.SHOP || {});
   if (OVR.TABLE_MAP) TABLE_MAP = OVR.TABLE_MAP;
+  if (ENV === 'sandbox' && !OVR.TABLE_MAP) { TABLE_MAP = {}; TABLE_POS_NAME = {}; }   // the test shop has its own tables
   if (OVR.FEE_PLU) FEE_PLU = Object.assign({}, FEE_PLU, OVR.FEE_PLU);
 
   // --- ArmLoop connection ---------------------------------------------------
@@ -495,6 +509,7 @@
     shop:         SHOP,
     env:          ENV,
     tableMap:     TABLE_MAP,
+    tablePosName: TABLE_POS_NAME,
     feePlu:       FEE_PLU,
     rawPlu:       function (id) { return RAW[String(id)] || null; },
   };

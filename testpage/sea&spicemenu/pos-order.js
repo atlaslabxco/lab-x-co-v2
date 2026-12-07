@@ -63,6 +63,7 @@
     return amount * g / (100 + g);
   }
   function tabNo(table) { return (MS.tableMap && MS.tableMap[table]) || table; }
+  function posName(table) { return (MS.tablePosName && MS.tablePosName[table]) || table; }
   function shop() { return MS.shop; }
 
   /* ------------------------------------------------------------ shop status */
@@ -331,7 +332,7 @@
     var bill = Object.assign(clone(BILL_STATIC), {
       cartId: cartId, deviceId: '', lastUpdated: ts, createdTimestamp: 0,
       originalAmount: total, totalAmount: total, newItemAmount: total,
-      persons: ctx.pax || 1, plateNo: tn, plateName: table,
+      persons: ctx.pax || 1, plateNo: tn, plateName: posName(table),
       gst: r2(gst), tax1: gst, itemList: items, transactionId: uid(),
       notes: notes.filter(Boolean).join(' · '),
       userId: mem ? mem.userId : null,
