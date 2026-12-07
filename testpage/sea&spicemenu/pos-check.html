@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>POS 连线检查 · Sea & Spice</title>
+<script src="menu-data.js"></script>
+<script src="menu-source.js?v=6"></script>
+<style>
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f2ec;color:#2a2320;margin:0;padding:24px 16px;line-height:1.55}
+  main{max-width:720px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:#6b5f57;font-size:14px;margin-bottom:18px}
+  .box{background:#fff;border:1px solid #e3dccf;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+  .row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #efe9dd}
+  .row:first-child{border-top:none}
+  .st{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:#b9b0a4;font-size:15px}
+  .ok .st{background:#2e8b57}.bad .st{background:#c0392b}.warn .st{background:#c98a1b}
+  .nm{font-weight:600}.ep{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#6b5f57;word-break:break-all}
+  .msg{font-size:14px;margin-top:2px}.bad .msg{color:#a5281c}.fix{font-size:13px;color:#6b5f57;margin-top:3px}
+  #sum{font-size:16px;font-weight:700}
+  button{font:inherit;padding:9px 18px;border-radius:8px;border:1px solid #33071b;background:#33071b;color:#fff;cursor:pointer}
+  code{background:#efe9dd;padding:1px 5px;border-radius:4px;font-size:13px}
+  ul{margin:6px 0 0 18px;padding:0;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>POS 连线检查</h1>
+  <div class="sub">检查本网站到 POS 接口的转发是否正常。<b>只读取资料，不会送出任何订单。</b></div>
+
+  <div class="box">
+    <div>转发位址：<code id="base"></code></div>
+    <div>店铺设定：<code id="shop"></code></div>
+    <div style="margin-top:10px"><button onclick="run()">重新检查</button></div>
+  </div>
+
+  <div class="box"><div id="sum">检查中…</div><div id="rows"></div></div>
+
+  <div class="box">
+    <b>全部通过之后</b>
+    <ul>
+      <li>测试点餐：打开 <code>/?table=TEST&amp;pos=1</code>（只有这个浏览器分页会连 POS，其他客人不受影响；<code>?pos=0</code> 关闭）</li>
+      <li>测试桌 TEST 送出的单都会标示「请勿制作」</li>
+      <li>正式开启：<code>menu-source.js</code> 里 <code>USE_ARMLOOP = true</code></li>
+    </ul>
+  </div>
+</main>
+
+<script>
+var MS = window.MenuSource, CFG = MS._config, SHOP = MS.shop;
+var API = (CFG.baseUrl || location.origin) + '/api/open/v1';
+document.getElementById('base').textContent = API + '/*';
+document.getElementById('shop').textContent = 'shopId ' + SHOP.shopId.slice(0, 8) + '… · spotId ' + SHOP.spotId + ' · siteId ' + SHOP.siteId + ' · terminalId ' + SHOP.terminalId;
+
+// Each check: read-only POST. Returns { ok, msg } from the parsed JSON.
+var now = Date.now();
+var CHECKS = [
+  { nm: '菜单目录', ep: '/shop/categories', body: { lang: 'cn', menuGroupNo: '', showType: 2, catType: 3 },
+    test: function (j) { var n = Array.isArray(j.data) ? j.data.length : 0; return { ok: j.code === 200 && n > 0, msg: n + ' 个目录' }; } },
+  { nm: '营业状态', ep: '/pro/lot/openClose', body: { siteId: SHOP.siteId, spotId: SHOP.spotId, date: now, currentTime: now },
+    test: function (j) { var m = j.map || {}; return { ok: j.code === 200 && typeof m.rtn === 'number', msg: (m.rtn === 1 ? '营业中' : '未营业') + '（' + (m.dispMsg || m.disp_msg || '') + '）' }; } },
+  { nm: '桌台账单（TEST 桌）', ep: '/shop/tab/action', body: { action: 1, tabNo: (MS.tableMap && MS.tableMap.TEST) || 'TEST', lang: 'cn' },
+    test: function (j) { var d = j.data || {}; return { ok: j.code === 200, msg: d.billNo ? '有未结账单 ' + d.billNo : '目前没有未结账单' }; } },
+  { nm: '会员积分设定', ep: '/pro/lot/set/getMemberPoints', body: { siteId: SHOP.siteId },
+    test: function (j) { var d = j.data || {}; return { ok: j.code === 200 && typeof d === 'object', msg: d.state === 1 ? '积分已开启：每 $1 积 ' + d.pointsPerDollar + ' 分，' + d.pointsPerDollarWhenRedeem + ' 分抵 $1' : '积分未开启' }; } },
+];
+
+function diagnose(status, text) {
+  var t = (text || '').trim();
+  if (/^<!doctype html|^<html/i.test(t)) return ['转发还没设定：回传的是网页，不是接口资料', '请在服务器把 /api/open/v1/* 转发到正式 API（见 POS-INTEGRATION.md 第一节）'];
+  if (status === 401 || status === 403 || /unauthor|forbidden|api.?key|apikey/i.test(t)) return ['接口拒绝了请求（HTTP ' + status + '）', '请确认转发时有附上正确的 X-API-KEY 请求头'];
+  if (status === 404) return ['找不到路径（HTTP 404）', '请确认转发的目标路径正确，例如 <API 位址>/api/open/v1/…（测试服务器前面还有 /CTCOMM）'];
+  if (status === 405) return ['不允许 POST（HTTP 405）', '请确认转发规则允许 POST 方法（CloudFront 的 Allowed methods 要选含 POST 的那一组）'];
+  if (status >= 500) return ['服务器错误（HTTP ' + status + '）', '转发目标可能无法连线，请检查 API 位址与 HTTPS 设定'];
+  return ['回应不是预期的格式（HTTP ' + status + '）', t.slice(0, 160)];
+}
+
+function row(c) {
+  var d = document.createElement('div'); d.className = 'row';
+  d.innerHTML = '<div class="st">…</div><div><div class="nm">' + c.nm + '</div><div class="ep">POST ' + c.ep + '</div><div class="msg"></div><div class="fix"></div></div>';
+  return d;
+}
+
+function run() {
+  var rows = document.getElementById('rows'), sum = document.getElementById('sum');
+  rows.innerHTML = ''; sum.textContent = '检查中…';
+  var passed = 0, done = 0;
+  CHECKS.forEach(function (c) {
+    var el = row(c); rows.appendChild(el);
+    var set = function (cls, mark, msg, fix) {
+      el.className = 'row ' + cls; el.querySelector('.st').textContent = mark;
+      el.querySelector('.msg').textContent = msg; el.querySelector('.fix').textContent = fix || '';
+      if (cls === 'ok') passed++;
+      if (++done === CHECKS.length) sum.textContent = passed === CHECKS.length ? '✓ 全部通过，可以开始测试点餐' : '通过 ' + passed + ' / ' + CHECKS.length + ' 项';
+    };
+    fetch(API + c.ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c.body) })
+      .then(function (r) { return r.text().then(function (t) { return { status: r.status, text: t }; }); })
+      .then(function (r) {
+        var j = null; try { j = JSON.parse(r.text); } catch (e) {}
+        if (!j || typeof j !== 'object') { var d = diagnose(r.status, r.text); return set('bad', '✗', d[0], d[1]); }
+        var res = c.test(j);
+        if (res.ok) return set('ok', '✓', res.msg);
+        var d2 = diagnose(r.status, r.text);
+        set('bad', '✗', '接口有回应但结果不对：code ' + j.code + ' ' + (j.message || ''), /key|auth|401|403/i.test(r.text) ? d2[1] : r.text.slice(0, 160));
+      })
+      .catch(function (e) { set('bad', '✗', '无法连线：' + e.message, '可能是跨网域（CORS）被浏览器挡下，或网络问题。转发路径需与网站同网域。'); });
+  });
+}
+run();
+</script>
+</body>
+</html>

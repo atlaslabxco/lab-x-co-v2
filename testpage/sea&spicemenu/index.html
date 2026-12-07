@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="menu-data.js?v=33"></script>
-<script src="menu-source.js?v=5"></script>
-<script src="pos-order.js?v=1"></script>
+<script src="menu-source.js?v=6"></script>
+<script src="pos-order.js?v=2"></script>
 <script src="menu-test.js?v=1"></script>  <!-- POS 结构验证用；只在 ?test=1 时载入到菜单 -->
 <style>
   :root{
@@ -516,6 +516,7 @@ const L = {
   bill_total:{cn:'已点合计',en:'Ordered so far'},
   bill_pay:{cn:'用餐完毕请到柜台结账',en:'Please pay at the counter when you\'re done'},
   bill_err:{cn:'暂时无法读取本桌订单',en:'Couldn\'t load this table\'s orders'},
+  pos_testbar:{cn:'POS 连线测试中',en:'POS link test ON'}, pos_testoff:{cn:'关闭',en:'turn off'},
   tbl_testbar:{cn:'测试桌 · 订单会标示「请勿制作」',en:'Test table · orders are marked DO NOT PREPARE'},
   /* hub */
   member_t:{cn:'会员 Member',en:'Member'},
@@ -747,9 +748,10 @@ window.tableInput=function(el){
 }
 function markTestTable(){
   let b=document.getElementById('testtablebar');
-  if(!isTestTable()){ if(b) b.remove(); document.body.classList.toggle('testmode',TESTMODE); return; }
+  const pos=MenuSource.posTest();
+  if(!isTestTable() && !pos){ if(b) b.remove(); document.body.classList.toggle('testmode',TESTMODE); return; }
   if(!b){ b=document.createElement('div'); b.id='testtablebar'; b.className='testbar'; document.body.appendChild(b); }
-  b.textContent=t('tbl_testbar');
+  b.innerHTML=[isTestTable()?t('tbl_testbar'):'', pos?t('pos_testbar')+' <a href="?pos=0">'+t('pos_testoff')+'</a>':''].filter(Boolean).join(' · ');
   document.body.classList.add('testmode');
 }
 window.startOrder=function(){

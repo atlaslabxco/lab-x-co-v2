@@ -95,6 +95,16 @@
   var OVR = (typeof window !== 'undefined' && window.SEASPICE_POS) || {};
   if (typeof OVR.USE_ARMLOOP === 'boolean') USE_ARMLOOP = OVR.USE_ARMLOOP;
   if (OVR.ENV) ENV = OVR.ENV;
+  // Test switch for the live site: open any page with ?pos=1 and the POS link is
+  // on for THAT browser tab only (kept until the tab closes; ?pos=0 turns it off).
+  // Everyone else keeps the built-in menu. Lets the forwarding be tested on the
+  // real domain before USE_ARMLOOP is flipped for all customers.
+  var POS_TEST = false;
+  try {
+    var q = /[?&]pos=([01])\b/.exec(location.search);
+    if (q) { q[1] === '1' ? sessionStorage.setItem('seaspice_pos', '1') : sessionStorage.removeItem('seaspice_pos'); }
+    if (!USE_ARMLOOP && sessionStorage.getItem('seaspice_pos') === '1') { USE_ARMLOOP = true; POS_TEST = true; }
+  } catch (e) { /* no location / storage (Node tests, private mode) */ }
   var SHOP = Object.assign({}, SHOPS[ENV] || SHOPS.production, OVR.SHOP || {});
   if (OVR.TABLE_MAP) TABLE_MAP = OVR.TABLE_MAP;
   if (OVR.FEE_PLU) FEE_PLU = Object.assign({}, FEE_PLU, OVR.FEE_PLU);
@@ -472,6 +482,7 @@
     _norm:        norm,
     // is the live ArmLoop link on? the app skips refreshes when it isn't
     live:         function () { return USE_ARMLOOP; },
+    posTest:      function () { return POS_TEST; },   // on via ?pos=1 only
     // availability cache — the app reads these to decide what to do at checkout
     availAge:     function () { var c = readAvail(); return c ? Date.now() - c.t : null; },
     availStale:   function () { var a = this.availAge(); return a === null || a > AVAIL_MAX_AGE; },
