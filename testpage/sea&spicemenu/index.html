@@ -1418,6 +1418,9 @@ async function sendToPos(){
     if(soldOutInCart().length) return;                         // banner explains
     const st=await PosOrder.shopStatus();
     if(st.open===false){ toast(t('shop_closed'),4000); return; }
+    // No live POS data (connection down / forwarding missing): say so plainly
+    // rather than blaming the items.
+    if(!M._live){ toast(t('order_fail'),4500); return; }
     const cond=cartCondiment();
     let built;
     try{
