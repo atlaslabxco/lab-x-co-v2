@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-zh="互动营销 | LabX Co">Campaigns | LabX Co</title>
-<meta name="description" content="Games, quizzes, vouchers and 3D product showcases that turn players into leads and members. Play the demos. Built for your brand.">
+<title data-zh="互动营销 | LabX Co" data-zht="互動營銷 | LabX Co">Campaigns | LabX Co</title>
+<meta name="description" content="Games, quizzes and vouchers that turn players into leads and members. Play the demos. Built for your brand.">
 <link rel="canonical" href="https://www.labxco.com/campaigns/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LabX Co">
 <meta property="og:url" content="https://www.labxco.com/campaigns/">
 <meta property="og:title" content="Campaigns people actually play | LabX Co">
-<meta property="og:description" content="Games, quizzes, vouchers and 3D product showcases that turn players into leads and members.">
+<meta property="og:description" content="Games, quizzes and vouchers that turn players into leads and members.">
 <meta property="og:image" content="https://www.labxco.com/interactive-marketing/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;600;900&family=Noto+Sans+SC:wght@400;600;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 <style>
@@ -25,7 +25,6 @@
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .jump a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:0 14px;min-height:40px;display:inline-flex;align-items:center}
 .jump a:hover{background:#fff;color:var(--ink)}
-.jump a.new{border-color:var(--ac);color:var(--ac)}
 .grp{padding:clamp(48px,6vw,88px) var(--pad) 0;scroll-margin-top:80px}
 .grp-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px;align-items:end;border-top:1px solid var(--ink);padding-top:20px}
 .grp-head h2{margin:12px 0 0;font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95;font-size:clamp(32px,4vw,60px)}
@@ -55,12 +54,6 @@
 .panel ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .panel li{display:grid;grid-template-columns:36px 1fr;gap:8px;font-size:15px;line-height:1.5}
 .panel li span{font-family:var(--mono);font-size:12px;color:var(--ac);padding-top:2px}
-.show{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:32px;background:var(--ink);color:#fff}
-.show-pic{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
-.show-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.show-t{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(24px,3vw,40px)}
-.show-t ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;color:#c9c9c9}
-.show-t li::before{content:"→ ";color:var(--ac)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:32px;list-style:none;padding:0}
 .how li{background:#fff;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .how b{display:block;font-weight:600;font-size:22px;letter-spacing:-.02em}
@@ -79,82 +72,70 @@
 </head>
 <body>
 <header class="sx-head"><div class="sx-head-in">
-  <a class="sx-logo" href="/" aria-label="LabX Co home" data-zh-aria="LabX Co 首页"><img src="/assets/labx-logo.png" alt="LabX Co" width="77" height="26"></a>
-  <nav class="sx-nav" aria-label="Main" data-zh-aria="主菜单"><a href="/#work" data-zh="作品">Work</a><a href="/systems/" data-zh="定制系统">Systems</a><a href="/campaigns/" aria-current="page" data-zh="互动营销">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a><a href="#contact" data-zh="联系我们">Contact</a></nav>
-  <div class="sx-tools"><div class="sx-lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="zh" aria-pressed="false" lang="zh-Hans">中文</button></div><a class="sx-wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们">WhatsApp us</a></div>
+  <a class="sx-logo" href="/" aria-label="LabX Co home" data-zh-aria="LabX Co 首页" data-zht-aria="LabX Co 首頁"><img src="/assets/labx-logo.png" alt="LabX Co" width="77" height="26"></a>
+  <nav class="sx-nav" aria-label="Main" data-zh-aria="主菜单" data-zht-aria="主菜單"><a href="/#work" data-zh="作品" data-zht="作品">Work</a><a href="/systems/" data-zh="定制系统" data-zht="定製系統">Systems</a><a href="/campaigns/" aria-current="page" data-zh="互动营销" data-zht="互動營銷">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理" data-zht="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a><a href="#contact" data-zh="联系我们" data-zht="聯繫我們">Contact</a></nav>
+  <div class="sx-tools"><div class="sx-lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="zht" aria-pressed="false" lang="zh-Hant">繁體</button><button type="button" data-lang-set="zh" aria-pressed="false" lang="zh-Hans">简体</button></div><a class="sx-wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们" data-zht="WhatsApp 我們">WhatsApp us</a></div>
 </div></header>
 
 <main>
 <section class="top" aria-labelledby="top-h">
-  <div class="sx-row mono" style="color:#9a968d"><span data-zh="02 · 互动营销">02 · Campaigns</span><span data-zh="点击即可试玩">Tap any demo to play</span></div>
-  <h1 id="top-h" data-zh="让人真心想玩的营销活动">Campaigns people actually play</h1>
-  <p data-zh="小游戏、问答、优惠券和 3D 产品展示，吸引现场和线上的注意力。每一次游玩，都换来一个潜在客户。">Games, quizzes, vouchers and 3D showcases that capture attention on-ground and online. Every play ends in a lead.</p>
-  <nav class="jump" aria-label="Campaign types" data-zh-aria="活动类型"><a href="#signup" data-zh="会员注册游戏">Sign-up games</a><a href="#win" data-zh="玩游戏赢奖品">Play to win</a><a href="#quiz" data-zh="问答">Quizzes</a><a href="#voucher" data-zh="优惠券与兑换">Vouchers &amp; redeem</a><a href="#showcase" class="new" data-zh="3D 产品展示 · 新">3D showcases · new</a></nav>
+  <div class="sx-row mono" style="color:#9a968d"><span data-zh="02 · 互动营销" data-zht="02 · 互動營銷">02 · Campaigns</span><span data-zh="点击即可试玩" data-zht="點擊即可試玩">Tap any demo to play</span></div>
+  <h1 id="top-h" data-zh="让人真心想玩的营销活动" data-zht="讓人真心想玩的營銷活動">Campaigns people actually play</h1>
+  <p data-zh="小游戏、问答和优惠券，吸引现场和线上的注意力。每一次游玩，都换来一个潜在客户。" data-zht="小遊戲、問答和優惠券，吸引現場和線上的注意力。每一次遊玩，都換來一個潛在客戶。">Games, quizzes and vouchers that capture attention on-ground and online. Every play ends in a lead.</p>
+  <nav class="jump" aria-label="Campaign types" data-zh-aria="活动类型" data-zht-aria="活動類型"><a href="#signup" data-zh="会员注册游戏" data-zht="會員註冊遊戲">Sign-up games</a><a href="#win" data-zh="玩游戏赢奖品" data-zht="玩遊戲贏獎品">Play to win</a><a href="#quiz" data-zh="问答" data-zht="問答">Quizzes</a><a href="#voucher" data-zh="优惠券与兑换" data-zht="優惠券與兌換">Vouchers &amp; redeem</a></nav>
 </section>
 
 <!-- 01 SIGN-UP GAMES -->
 <section id="signup" class="grp" aria-labelledby="g1">
-  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="01 · 会员注册游戏">01 · Member sign-up games</span><h2 id="g1" data-zh="把玩家变成会员">Turn players into members</h2></div><p data-zh="三款一分钟小游戏。客户留下名字和电子邮件加入你的会员名单，几秒内就收到欢迎优惠券。">Three one-minute games. Customers join your member list with their name and email to claim a welcome voucher, sent to their inbox in seconds.</p></div>
+  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="01 · 会员注册游戏" data-zht="01 · 會員註冊遊戲">01 · Member sign-up games</span><h2 id="g1" data-zh="把玩家变成会员" data-zht="把玩家變成會員">Turn players into members</h2></div><p data-zh="三款一分钟小游戏。客户留下名字和电子邮件加入你的会员名单，几秒内就收到欢迎优惠券。" data-zht="三款一分鐘小遊戲。客戶留下名字和電子郵件加入你的會員名單，幾秒內就收到歡迎優惠券。">Three one-minute games. Customers join your member list with their name and email to claim a welcome voucher, sent to their inbox in seconds.</p></div>
   <div class="feat">
-    <a href="/interactive-marketing/bao-bounce.html"><video src="/interactive-marketing/thumbs/bao-bounce.mp4" poster="/interactive-marketing/thumbs/bao-bounce.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="t"><b>Bao Bounce</b><p data-zh="点击让包子飞过 30 层蒸笼。">Tap to flap a bao bun through 30 stacks of steamer baskets.</p><div class="go mono"><span data-zh="30 关 · 点击">30 gaps · tap</span><b data-zh="试玩 →">Play →</b></div></div></a>
-    <a href="/interactive-marketing/chef-catch.html"><video src="/interactive-marketing/thumbs/chef-catch.mp4" poster="/interactive-marketing/thumbs/chef-catch.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="t"><b>Chef Catch</b><p data-zh="移动厨师，用托盘接住掉下来的食物，避开烧焦的。">Slide the chef to catch falling food on his tray. Dodge anything burnt.</p><div class="go mono"><span data-zh="30 秒 · 滑动">30 s · slide</span><b data-zh="试玩 →">Play →</b></div></div></a>
-    <a href="/interactive-marketing/snack-attack.html"><video src="/interactive-marketing/thumbs/snack-attack.mp4" poster="/interactive-marketing/thumbs/snack-attack.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="t"><b>Snack Attack</b><p data-zh="复古射击游戏。击退三波垃圾食物入侵者，再挑战大汉堡魔王。">A retro shooter. Blast three waves of junk-food invaders, then take on the Big Bun.</p><div class="go mono"><span data-zh="约 60 秒 · 拖动">About 60 s · drag</span><b data-zh="试玩 →">Play →</b></div></div></a>
+    <a href="/interactive-marketing/bao-bounce.html"><video src="/interactive-marketing/thumbs/bao-bounce.mp4" poster="/interactive-marketing/thumbs/bao-bounce.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="t"><b>Bao Bounce</b><p data-zh="点击让包子飞过 30 层蒸笼。" data-zht="點擊讓包子飛過 30 層蒸籠。">Tap to flap a bao bun through 30 stacks of steamer baskets.</p><div class="go mono"><span data-zh="30 关 · 点击" data-zht="30 關 · 點擊">30 gaps · tap</span><b data-zh="试玩 →" data-zht="試玩 →">Play →</b></div></div></a>
+    <a href="/interactive-marketing/chef-catch.html"><video src="/interactive-marketing/thumbs/chef-catch.mp4" poster="/interactive-marketing/thumbs/chef-catch.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="t"><b>Chef Catch</b><p data-zh="移动厨师，用托盘接住掉下来的食物，避开烧焦的。" data-zht="移動廚師，用托盤接住掉下來的食物，避開燒焦的。">Slide the chef to catch falling food on his tray. Dodge anything burnt.</p><div class="go mono"><span data-zh="30 秒 · 滑动" data-zht="30 秒 · 滑動">30 s · slide</span><b data-zh="试玩 →" data-zht="試玩 →">Play →</b></div></div></a>
+    <a href="/interactive-marketing/snack-attack.html"><video src="/interactive-marketing/thumbs/snack-attack.mp4" poster="/interactive-marketing/thumbs/snack-attack.jpg" autoplay muted loop playsinline aria-hidden="true"></video><div class="t"><b>Snack Attack</b><p data-zh="复古射击游戏。击退三波垃圾食物入侵者，再挑战大汉堡魔王。" data-zht="復古射擊遊戲。擊退三波垃圾食物入侵者，再挑戰大漢堡魔王。">A retro shooter. Blast three waves of junk-food invaders, then take on the Big Bun.</p><div class="go mono"><span data-zh="约 60 秒 · 拖动" data-zht="約 60 秒 · 拖動">About 60 s · drag</span><b data-zh="试玩 →" data-zht="試玩 →">Play →</b></div></div></a>
   </div>
-  <p style="margin:20px 0 0"><a class="mono" href="/interactive-marketing/" style="border-bottom:1px solid var(--ink);padding:12px 0 6px;display:inline-block" data-zh="看看会员注册怎么运作：规则、会员名单和现场试用 →">How member sign-up works: rules, member list and a live try →</a></p>
+  <p style="margin:20px 0 0"><a class="mono" href="/interactive-marketing/" style="border-bottom:1px solid var(--ink);padding:12px 0 6px;display:inline-block" data-zh="看看会员注册怎么运作：规则、会员名单和现场试用 →" data-zht="看看會員註冊怎麼運作：規則、會員名單和現場試用 →">How member sign-up works: rules, member list and a live try →</a></p>
 </section>
 
 <!-- 02 PLAY TO WIN + 03 QUIZZES -->
 <section id="win" class="grp" aria-labelledby="g2">
-  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="02 · 玩游戏赢奖品">02 · Play to win</span><h2 id="g2" data-zh="转一转，刮一刮，赢奖品">Spin, scratch, win</h2></div><p data-zh="适合餐厅和活动现场。每一次游玩都留下名字和电话，奖品在下次光临时兑换。">For restaurants and events. Every play captures a name and number, and the prize is redeemed on the next visit.</p></div>
+  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="02 · 玩游戏赢奖品" data-zht="02 · 玩遊戲贏獎品">02 · Play to win</span><h2 id="g2" data-zh="转一转，刮一刮，赢奖品" data-zht="轉一轉，刮一刮，贏獎品">Spin, scratch, win</h2></div><p data-zh="适合餐厅和活动现场。每一次游玩都留下名字和电话，奖品在下次光临时兑换。" data-zht="適合餐廳和活動現場。每一次遊玩都留下名字和電話，獎品在下次光臨時兌換。">For restaurants and events. Every play captures a name and number, and the prize is redeemed on the next visit.</p></div>
   <div class="games">
-    <button type="button" class="game" data-game="0"><span class="game-pic"><span class="mini"><span class="phone" style="display:block"><span class="scr" style="display:block"><iframe loading="lazy" src="/games/restaurant-spinwin.html" title="Spin &amp; Win preview" tabindex="-1" scrolling="no"></iframe></span></span></span><span class="play mono" data-zh="试玩 ▶">Play ▶</span></span><span><b data-zh="转盘抽奖">Spin &amp; Win</b><small data-zh="餐厅 · 堂食奖励">Restaurants · dine-in rewards</small></span></button>
-    <button type="button" class="game" data-game="1"><span class="game-pic"><span class="mini"><span class="phone" style="display:block"><span class="scr" style="display:block"><iframe loading="lazy" src="/games/event-scratch.html" title="Scratch &amp; Win preview" tabindex="-1" scrolling="no"></iframe></span></span></span><span class="play mono" data-zh="试玩 ▶">Play ▶</span></span><span><b data-zh="刮刮卡">Scratch &amp; Win</b><small data-zh="活动 · 即刮即中">Events · instant reveal</small></span></button>
+    <button type="button" class="game" data-game="0"><span class="game-pic"><span class="mini"><span class="phone" style="display:block"><span class="scr" style="display:block"><iframe loading="lazy" src="/games/restaurant-spinwin.html" title="Spin &amp; Win preview" tabindex="-1" scrolling="no"></iframe></span></span></span><span class="play mono" data-zh="试玩 ▶" data-zht="試玩 ▶">Play ▶</span></span><span><b data-zh="转盘抽奖" data-zht="轉盤抽獎">Spin &amp; Win</b><small data-zh="餐厅 · 堂食奖励" data-zht="餐廳 · 堂食獎勵">Restaurants · dine-in rewards</small></span></button>
+    <button type="button" class="game" data-game="1"><span class="game-pic"><span class="mini"><span class="phone" style="display:block"><span class="scr" style="display:block"><iframe loading="lazy" src="/games/event-scratch.html" title="Scratch &amp; Win preview" tabindex="-1" scrolling="no"></iframe></span></span></span><span class="play mono" data-zh="试玩 ▶" data-zht="試玩 ▶">Play ▶</span></span><span><b data-zh="刮刮卡" data-zht="刮刮卡">Scratch &amp; Win</b><small data-zh="活动 · 即刮即中" data-zht="活動 · 即刮即中">Events · instant reveal</small></span></button>
   </div>
 </section>
 
 <section id="quiz" class="grp" aria-labelledby="g3">
-  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="03 · 问答">03 · Quizzes</span><h2 id="g3" data-zh="像性格测验一样的品牌教育">Brand education that feels like a personality test</h2></div><p data-zh="选择式问答把顾客配对到合适的产品，并送上该产品的奖励。适合快消品牌。">A pick-a-path quiz matches shoppers to a product and hands them a reward for it. Made for FMCG brands.</p></div>
+  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="03 · 问答" data-zht="03 · 問答">03 · Quizzes</span><h2 id="g3" data-zh="像性格测验一样的品牌教育" data-zht="像性格測驗一樣的品牌教育">Brand education that feels like a personality test</h2></div><p data-zh="选择式问答把顾客配对到合适的产品，并送上该产品的奖励。适合快消品牌。" data-zht="選擇式問答把顧客配對到合適的產品，並送上該產品的獎勵。適合快消品牌。">A pick-a-path quiz matches shoppers to a product and hands them a reward for it. Made for FMCG brands.</p></div>
   <div class="games">
-    <button type="button" class="game" data-game="2"><span class="game-pic"><span class="mini"><span class="phone" style="display:block"><span class="scr" style="display:block"><iframe loading="lazy" src="/games/fmcg-quiz.html" title="Superfan Quiz preview" tabindex="-1" scrolling="no"></iframe></span></span></span><span class="play mono" data-zh="试玩 ▶">Play ▶</span></span><span><b data-zh="超级粉丝问答">Superfan Quiz</b><small data-zh="快消品 · 产品配对">FMCG · product match</small></span></button>
+    <button type="button" class="game" data-game="2"><span class="game-pic"><span class="mini"><span class="phone" style="display:block"><span class="scr" style="display:block"><iframe loading="lazy" src="/games/fmcg-quiz.html" title="Superfan Quiz preview" tabindex="-1" scrolling="no"></iframe></span></span></span><span class="play mono" data-zh="试玩 ▶" data-zht="試玩 ▶">Play ▶</span></span><span><b data-zh="超级粉丝问答" data-zht="超級粉絲問答">Superfan Quiz</b><small data-zh="快消品 · 产品配对" data-zht="快消品 · 產品配對">FMCG · product match</small></span></button>
   </div>
 </section>
 
 <!-- 04 VOUCHERS -->
 <section id="voucher" class="grp" aria-labelledby="g4">
-  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="04 · 优惠券与兑换">04 · Vouchers &amp; redeem</span><h2 id="g4" data-zh="奖品送得出，也收得回">Rewards that come back to your counter</h2></div><p data-zh="每张优惠券都有自己的编号，通过 WhatsApp 或电子邮件发出，在柜台兑换，并且只能用一次。">Every voucher gets its own number, goes out by WhatsApp or email, is redeemed at the counter, and works only once.</p></div>
+  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="04 · 优惠券与兑换" data-zht="04 · 優惠券與兌換">04 · Vouchers &amp; redeem</span><h2 id="g4" data-zh="奖品送得出，也收得回" data-zht="獎品送得出，也收得回">Rewards that come back to your counter</h2></div><p data-zh="每张优惠券都有自己的编号，通过 WhatsApp 或电子邮件发出，在柜台兑换，并且只能用一次。" data-zht="每張優惠券都有自己的編號，通過 WhatsApp 或電子郵件發出，在櫃檯兌換，並且只能用一次。">Every voucher gets its own number, goes out by WhatsApp or email, is redeemed at the counter, and works only once.</p></div>
   <div class="panel">
     <ol>
-      <li><span>01</span><div data-zh="游戏结束时，系统自动发出带编号的优惠券。">The game ends and the system sends a numbered voucher.</div></li>
-      <li><span>02</span><div data-zh="顾客带着优惠券来店。">The customer brings it in.</div></li>
-      <li><span>03</span><div data-zh="员工在兑换页面输入编号，系统显示是谁的，并标记为已使用。">Staff type the code into the redemption page, which shows whose it is and marks it used.</div></li>
+      <li><span>01</span><div data-zh="游戏结束时，系统自动发出带编号的优惠券。" data-zht="遊戲結束時，系統自動發出帶編號的優惠券。">The game ends and the system sends a numbered voucher.</div></li>
+      <li><span>02</span><div data-zh="顾客带着优惠券来店。" data-zht="顧客帶著優惠券來店。">The customer brings it in.</div></li>
+      <li><span>03</span><div data-zh="员工在兑换页面输入编号，系统显示是谁的，并标记为已使用。" data-zht="員工在兌換頁面輸入編號，系統顯示是誰的，並標記為已使用。">Staff type the code into the redemption page, which shows whose it is and marks it used.</div></li>
     </ol>
     <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
-      <a class="sx-btn" href="/interactive-marketing/redeem.html" data-zh="试试员工兑换页面 →">Try the staff redemption page →</a>
-      <span style="font-size:14px;color:#5d5d5d" data-zh="过期日期、每个电邮限领一张、活动上限，全部由系统把关。">Expiry dates, one per email and campaign caps are all checked by the system.</span>
-    </div>
-  </div>
-</section>
-
-<!-- 05 3D SHOWCASES -->
-<section id="showcase" class="grp" aria-labelledby="g5">
-  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="05 · 3D 产品展示 · 新">05 · 3D product showcases · new</span><h2 id="g5" data-zh="让顾客亲手转动你的产品">Let customers turn your product in their hands</h2></div><p data-zh="在浏览器里旋转、打开、放大你的产品，不用下载应用。适合产品发布、展会和网店。">Spin, open and zoom into your product right in the browser, no app to download. Made for launches, trade shows and online shops.</p></div>
-  <div class="show">
-    <div class="show-pic"><img src="/assets/furutec-3d-anim.webp" alt="A product turning in a 3D viewer on a website" data-zh-alt="网站上可以旋转的 3D 产品展示" loading="lazy"></div>
-    <div class="show-t">
-      <ul><li data-zh="从各个角度看产品细节">See every angle and detail</li><li data-zh="点开部件，看看里面">Open it up to show what's inside</li><li data-zh="放在网站、二维码或展台屏幕上">Put it on your website, a QR code or a booth screen</li></ul>
-      <a class="sx-btn" href="https://wa.me/60143276578" style="align-self:flex-start" data-zh="要一个 3D 展示 →">Ask for a 3D showcase →</a>
+      <a class="sx-btn" href="/interactive-marketing/redeem.html" data-zh="试试员工兑换页面 →" data-zht="試試員工兌換頁面 →">Try the staff redemption page →</a>
+      <span style="font-size:14px;color:#5d5d5d" data-zh="过期日期、每个电邮限领一张、活动上限，全部由系统把关。" data-zht="過期日期、每個電郵限領一張、活動上限，全部由系統把關。">Expiry dates, one per email and campaign caps are all checked by the system.</span>
     </div>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
 <section class="grp" aria-labelledby="how-h" style="padding-bottom:clamp(56px,8vw,120px)">
-  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="活动怎么运作">How a campaign works</span><h2 id="how-h" data-zh="四个步骤">Four steps</h2></div><p data-zh="每一次游玩都留下一个潜在客户。大约两周就能按你的品牌做好。">Every play captures a lead. Built for your brand in about two weeks.</p></div>
+  <div class="grp-head"><div><span class="mono" style="color:var(--ac)" data-zh="活动怎么运作" data-zht="活動怎麼運作">How a campaign works</span><h2 id="how-h" data-zh="四个步骤" data-zht="四個步驟">Four steps</h2></div><p data-zh="每一次游玩都留下一个潜在客户。大约两周就能按你的品牌做好。" data-zht="每一次遊玩都留下一個潛在客戶。大約兩週就能按你的品牌做好。">Every play captures a lead. Built for your brand in about two weeks.</p></div>
   <ol class="how">
-    <li><span class="mono" style="color:var(--ac)">01</span><div><b data-zh="玩">Play</b><p data-zh="桌上、展位或广告上的二维码打开游戏。不用下载应用，也不用先注册。">A QR code on the table, booth or ad opens the game. No app, no sign-up wall.</p></div></li>
-    <li><span class="mono" style="color:var(--ac)">02</span><div><b data-zh="留资料">Capture</b><p data-zh="在领奖的那一刻留下名字和联系方式，这时候大家最乐意分享。">Name and contact are taken at the moment of reward, when people are happiest to share.</p></div></li>
-    <li><span class="mono" style="color:var(--ac)">03</span><div><b data-zh="送奖励">Reward</b><p data-zh="优惠券、奖品或折扣马上送到，下次光临时使用。">A voucher, prize or discount arrives straight away, to use on the next visit.</p></div></li>
-    <li><span class="mono" style="color:var(--ac)">04</span><div><b data-zh="跟进">Follow up</b><p data-zh="潜在客户实时进入你的表格或 CRM，自动跟进让他们再回来。">Leads land in your sheet or CRM in real time. Automated follow-ups bring them back.</p></div></li>
+    <li><span class="mono" style="color:var(--ac)">01</span><div><b data-zh="玩" data-zht="玩">Play</b><p data-zh="桌上、展位或广告上的二维码打开游戏。不用下载应用，也不用先注册。" data-zht="桌上、展位或廣告上的二維碼打開遊戲。不用下載應用，也不用先註冊。">A QR code on the table, booth or ad opens the game. No app, no sign-up wall.</p></div></li>
+    <li><span class="mono" style="color:var(--ac)">02</span><div><b data-zh="留资料" data-zht="留資料">Capture</b><p data-zh="在领奖的那一刻留下名字和联系方式，这时候大家最乐意分享。" data-zht="在領獎的那一刻留下名字和聯繫方式，這時候大家最樂意分享。">Name and contact are taken at the moment of reward, when people are happiest to share.</p></div></li>
+    <li><span class="mono" style="color:var(--ac)">03</span><div><b data-zh="送奖励" data-zht="送獎勵">Reward</b><p data-zh="优惠券、奖品或折扣马上送到，下次光临时使用。" data-zht="優惠券、獎品或折扣馬上送到，下次光臨時使用。">A voucher, prize or discount arrives straight away, to use on the next visit.</p></div></li>
+    <li><span class="mono" style="color:var(--ac)">04</span><div><b data-zh="跟进" data-zht="跟進">Follow up</b><p data-zh="潜在客户实时进入你的表格或 CRM，自动跟进让他们再回来。" data-zht="潛在客戶實時進入你的表格或 CRM，自動跟進讓他們再回來。">Leads land in your sheet or CRM in real time. Automated follow-ups bring them back.</p></div></li>
   </ol>
 </section>
 
@@ -165,7 +146,7 @@
       <span class="mono" style="color:var(--ac)" id="m-use"></span>
       <h3 id="m-name"></h3>
       <p id="m-desc"></p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="sx-btn ghost full" id="m-full" target="_blank" rel="noopener" data-zh="全屏 ↗">Full screen ↗</a><button type="button" class="sx-btn" id="m-close" style="background:#fff;color:var(--ink)" data-zh="关闭 ✕">Close ✕</button></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="sx-btn ghost full" id="m-full" target="_blank" rel="noopener" data-zh="全屏 ↗" data-zht="全屏 ↗">Full screen ↗</a><button type="button" class="sx-btn" id="m-close" style="background:#fff;color:var(--ink)" data-zh="关闭 ✕" data-zht="關閉 ✕">Close ✕</button></div>
     </div>
   </div>
 </div>
@@ -173,38 +154,38 @@
 
 <section id="contact" class="sx-contact" aria-labelledby="contact-h"><div class="sx-contact-in">
   <div>
-    <h2 id="contact-h" data-zh="有想法？<br>我们帮你实现。">Have an idea?<br>Let's build it.</h2>
-    <p data-zh="告诉我们是什么在拖慢你的生意。我们会规划解决它的方案（软件、营销活动或 AI 助理），并给你清楚的范围和报价。免费咨询，不需承诺。">Tell us what's slowing your business down. We'll map the system that fixes it (software, campaign or AI agent) and send you a clear scope and quote. Free consult, no obligation.</p>
-    <div class="sx-ways"><a class="sx-btn wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们 →">WhatsApp us →</a><a class="line" href="tel:+60143276578"><span data-zh="致电">Call</span> 014-327 6578</a><a class="line" href="mailto:hello@labxco.com">hello@labxco.com</a></div>
+    <h2 id="contact-h" data-zh="有想法？<br>我们帮你实现。" data-zht="有想法？<br>我們幫你實現。">Have an idea?<br>Let's build it.</h2>
+    <p data-zh="告诉我们是什么在拖慢你的生意。我们会规划解决它的方案（软件、营销活动或 AI 助理），并给你清楚的范围和报价。免费咨询，不需承诺。" data-zht="告訴我們是什麼在拖慢你的生意。我們會規劃解決它的方案（軟件、營銷活動或 AI 助理），並給你清楚的範圍和報價。免費諮詢，不需承諾。">Tell us what's slowing your business down. We'll map the system that fixes it (software, campaign or AI agent) and send you a clear scope and quote. Free consult, no obligation.</p>
+    <div class="sx-ways"><a class="sx-btn wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们 →" data-zht="WhatsApp 我們 →">WhatsApp us →</a><a class="line" href="tel:+60143276578"><span data-zh="致电" data-zht="致電">Call</span> 014-327 6578</a><a class="line" href="mailto:hello@labxco.com">hello@labxco.com</a></div>
   </div>
   <div class="sx-faq">
-    <p class="mono" style="color:#8a877f;margin:0 0 6px" data-zh="常见问题">Questions</p>
-    <details><summary data-zh="做一个项目要多久？">How long does a build take?</summary><p data-zh="看项目范围。一个营销小游戏大约两周就能完成；网站或系统通常需要更久。报价时会附上时间表。">It depends on the scope. A campaign game can be ready in about two weeks; a website or system usually takes longer. Your quote comes with a timeline.</p></details>
-    <details><summary data-zh="费用是多少？">How much does it cost?</summary><p data-zh="每个项目都按范围报价。免费咨询后，我们会给你一份清楚的报价。">Every project is quoted on its scope. After a free consult we send you a clear quote.</p></details>
-    <details><summary data-zh="游戏能用我们的品牌吗？">Can the games use our brand?</summary><p data-zh="可以。角色、颜色、奖品和文字都可以换成你的品牌。">Yes. Characters, colours, prizes and wording are all made in your brand.</p></details>
-    <details><summary data-zh="资料归谁？">Who owns the data?</summary><p data-zh="你。每个潜在客户和会员都进入你自己的表格或系统。">You do. Every lead and member goes into your own sheet or system.</p></details>
+    <p class="mono" style="color:#8a877f;margin:0 0 6px" data-zh="常见问题" data-zht="常見問題">Questions</p>
+    <details><summary data-zh="做一个项目要多久？" data-zht="做一個項目要多久？">How long does a build take?</summary><p data-zh="看项目范围。一个营销小游戏大约两周就能完成；网站或系统通常需要更久。报价时会附上时间表。" data-zht="看項目範圍。一個營銷小遊戲大約兩週就能完成；網站或系統通常需要更久。報價時會附上時間表。">It depends on the scope. A campaign game can be ready in about two weeks; a website or system usually takes longer. Your quote comes with a timeline.</p></details>
+    <details><summary data-zh="费用是多少？" data-zht="費用是多少？">How much does it cost?</summary><p data-zh="每个项目都按范围报价。免费咨询后，我们会给你一份清楚的报价。" data-zht="每個項目都按範圍報價。免費諮詢後，我們會給你一份清楚的報價。">Every project is quoted on its scope. After a free consult we send you a clear quote.</p></details>
+    <details><summary data-zh="游戏能用我们的品牌吗？" data-zht="遊戲能用我們的品牌嗎？">Can the games use our brand?</summary><p data-zh="可以。角色、颜色、奖品和文字都可以换成你的品牌。" data-zht="可以。角色、顏色、獎品和文字都可以換成你的品牌。">Yes. Characters, colours, prizes and wording are all made in your brand.</p></details>
+    <details><summary data-zh="资料归谁？" data-zht="資料歸誰？">Who owns the data?</summary><p data-zh="你。每个潜在客户和会员都进入你自己的表格或系统。" data-zht="你。每個潛在客戶和會員都進入你自己的表格或系統。">You do. Every lead and member goes into your own sheet or system.</p></details>
   </div>
 </div></section>
 
 <footer class="sx-foot">
   <div class="sx-foot-logo" aria-hidden="true">LABX CO</div>
   <div class="sx-foot-grid">
-    <nav class="sx-foot-links" aria-label="Footer" data-zh-aria="页脚"><a href="/" data-zh="首页">Home</a><a href="/#work" data-zh="作品">Work</a><a href="/systems/" data-zh="定制系统">Custom Systems</a><a href="/campaigns/" style="color:var(--ac)" data-zh="互动营销">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a></nav>
-    <a href="https://wa.me/60143276578" data-zh="聊聊吧 ↗">Let's talk ↗</a>
+    <nav class="sx-foot-links" aria-label="Footer" data-zh-aria="页脚" data-zht-aria="頁腳"><a href="/" data-zh="首页" data-zht="首頁">Home</a><a href="/#work" data-zh="作品" data-zht="作品">Work</a><a href="/systems/" data-zh="定制系统" data-zht="定製系統">Custom Systems</a><a href="/campaigns/" style="color:var(--ac)" data-zh="互动营销" data-zht="互動營銷">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理" data-zht="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a></nav>
+    <a href="https://wa.me/60143276578" data-zh="聊聊吧 ↗" data-zht="聊聊吧 ↗">Let's talk ↗</a>
   </div>
-  <div class="sx-foot-base"><span data-zh="© 2026 LabX Co · 为规模而生的系统">© 2026 LabX Co · Systems for scale</span><span data-zh="马来西亚 · 吉隆坡">Kuala Lumpur, Malaysia</span></div>
+  <div class="sx-foot-base"><span data-zh="© 2026 LabX Co · 为规模而生的系统" data-zht="© 2026 LabX Co · 為規模而生的系統">© 2026 LabX Co · Systems for scale</span><span data-zh="马来西亚 · 吉隆坡" data-zht="馬來西亞 · 吉隆坡">Kuala Lumpur, Malaysia</span></div>
 </footer>
 
 <script>
 (function () {
   var games = [
-    { src: '/games/restaurant-spinwin.html', en: ['Spin & Win', 'Restaurants · dine-in rewards', 'A prize wheel guests spin at the table or after checkout. Every spin captures a name and number, and the reward is redeemed on the next visit.'], zh: ['转盘抽奖', '餐厅 · 堂食奖励', '客人在餐桌上或结账后转动的奖品转盘。每一次转动都留下名字和电话，奖品在下次光临时兑换。'] },
-    { src: '/games/event-scratch.html', en: ['Scratch & Win', 'Events · instant reveal', 'A digital scratch card for booths and launches. Scan a QR, scratch, reveal a prize, and leads land in your sheet in real time.'], zh: ['刮刮卡', '活动 · 即刮即中', '适合展位和发布会的电子刮刮卡。扫码、刮开、揭晓奖品，潜在客户实时进入你的表格。'] },
-    { src: '/games/fmcg-quiz.html', en: ['Superfan Quiz', 'FMCG · product match', 'A pick-a-path quiz that matches shoppers to a product and hands them a reward for it: brand education that feels like a personality test.'], zh: ['超级粉丝问答', '快消品 · 产品配对', '选择式问答，把顾客配对到合适的产品并送上奖励。像性格测验一样的品牌教育。'] }
+    { src: '/games/restaurant-spinwin.html', en: ['Spin & Win', 'Restaurants · dine-in rewards', 'A prize wheel guests spin at the table or after checkout. Every spin captures a name and number, and the reward is redeemed on the next visit.'], zh: ['转盘抽奖', '餐厅 · 堂食奖励', '客人在餐桌上或结账后转动的奖品转盘。每一次转动都留下名字和电话，奖品在下次光临时兑换。'], zht: ['轉盤抽獎', '餐廳 · 堂食獎勵', '客人在餐桌上或結帳後轉動的獎品轉盤。每一次轉動都留下名字和電話，獎品在下次光臨時兌換。'] },
+    { src: '/games/event-scratch.html', en: ['Scratch & Win', 'Events · instant reveal', 'A digital scratch card for booths and launches. Scan a QR, scratch, reveal a prize, and leads land in your sheet in real time.'], zh: ['刮刮卡', '活动 · 即刮即中', '适合展位和发布会的电子刮刮卡。扫码、刮开、揭晓奖品，潜在客户实时进入你的表格。'], zht: ['刮刮卡', '活動 · 即刮即中', '適合展位和發佈會的電子刮刮卡。掃碼、刮開、揭曉獎品，潛在客戶實時進入你的表格。'] },
+    { src: '/games/fmcg-quiz.html', en: ['Superfan Quiz', 'FMCG · product match', 'A pick-a-path quiz that matches shoppers to a product and hands them a reward for it: brand education that feels like a personality test.'], zh: ['超级粉丝问答', '快消品 · 产品配对', '选择式问答，把顾客配对到合适的产品并送上奖励。像性格测验一样的品牌教育。'], zht: ['超級粉絲問答', '快消品 · 產品配對', '選擇式問答，把顧客配對到合適的產品並送上獎勵。像性格測驗一樣的品牌教育。'] }
   ];
   var m = document.getElementById('modal'), f = document.getElementById('m-frame'), last;
   function open(i) {
-    var g = games[i], t = g[window.labxLang && window.labxLang() === 'zh' ? 'zh' : 'en'];
+    var g = games[i], t = g[(window.labxLang && window.labxLang()) || 'en'] || g.en;
     document.getElementById('m-name').textContent = t[0];
     document.getElementById('m-use').textContent = '0' + (i + 1) + ' — ' + t[1];
     document.getElementById('m-desc').textContent = t[2];

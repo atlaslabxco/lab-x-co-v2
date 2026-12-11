@@ -1,26 +1,30 @@
-/* LabX Co: English / Chinese switch, shared by every page.
-   Mark text with data-zh="中文" (may hold simple HTML). Optional: data-zh-alt, data-zh-aria, data-zh-placeholder, data-zh-content (meta).
-   The choice is remembered on this device; ?lang=zh or ?lang=en in the address also sets it. */
+/* LabX Co: English / Traditional Chinese / Simplified Chinese switch, shared by every page.
+   Mark text with data-zh="简体" (may hold simple HTML). Optional: data-zh-alt, data-zh-aria, data-zh-placeholder, data-zh-content, data-zh-title.
+   Traditional Chinese lives in matching data-zht... attributes, made by tools/zh-hant.py (run it after changing Chinese text).
+   Language codes: en, zht (繁體), zh (简体). The choice is remembered on this device; ?lang=en|zht|zh in the address also sets it. */
 (function () {
-  var KEY = 'labx-lang';
+  var KEY = 'labx-lang', LANGS = ['en', 'zht', 'zh'];
+  var HTML_LANG = { en: 'en', zht: 'zh-Hant', zh: 'zh-Hans' };
   function pick() {
-    var q = /[?&]lang=(zh|en)\b/.exec(location.search);
+    var q = /[?&]lang=(zht|zh|en)\b/.exec(location.search);
     if (q) { try { localStorage.setItem(KEY, q[1]); } catch (e) {} return q[1]; }
-    try { return localStorage.getItem(KEY) === 'zh' ? 'zh' : 'en'; } catch (e) { return 'en'; }
+    try { var s = localStorage.getItem(KEY); return LANGS.indexOf(s) >= 0 ? s : 'en'; } catch (e) { return 'en'; }
   }
-  var ATTRS = [['data-zh-alt', 'alt'], ['data-zh-aria', 'aria-label'], ['data-zh-placeholder', 'placeholder'], ['data-zh-content', 'content'], ['data-zh-title', 'title']];
+  var ATTRS = [['-alt', 'alt'], ['-aria', 'aria-label'], ['-placeholder', 'placeholder'], ['-content', 'content'], ['-title', 'title']];
   function apply(lang) {
-    var zh = lang === 'zh';
-    document.documentElement.lang = zh ? 'zh-Hans' : 'en';
+    var pre = lang === 'en' ? null : 'data-' + lang; // data-zh or data-zht
+    document.documentElement.lang = HTML_LANG[lang];
     document.querySelectorAll('[data-zh]').forEach(function (el) {
       if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
-      el.innerHTML = zh ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+      var v = pre && (el.getAttribute(pre) || el.getAttribute('data-zh'));
+      el.innerHTML = pre ? v : el.getAttribute('data-en');
     });
     ATTRS.forEach(function (pair) {
-      document.querySelectorAll('[' + pair[0] + ']').forEach(function (el) {
+      document.querySelectorAll('[data-zh' + pair[0] + ']').forEach(function (el) {
         var keep = 'data-en-' + pair[1];
         if (!el.hasAttribute(keep)) el.setAttribute(keep, el.getAttribute(pair[1]) || '');
-        el.setAttribute(pair[1], zh ? el.getAttribute(pair[0]) : el.getAttribute(keep));
+        var v = pre && (el.getAttribute(pre + pair[0]) || el.getAttribute('data-zh' + pair[0]));
+        el.setAttribute(pair[1], pre ? v : el.getAttribute(keep));
       });
     });
     document.querySelectorAll('[data-lang-set]').forEach(function (b) {
@@ -28,7 +32,11 @@
     });
     document.dispatchEvent(new CustomEvent('labx-lang', { detail: lang }));
   }
-  window.labxLang = function () { return document.documentElement.lang === 'zh-Hans' ? 'zh' : 'en'; };
+  /* Returns 'en', 'zht' or 'zh'. */
+  window.labxLang = function () {
+    var l = document.documentElement.lang;
+    return l === 'zh-Hant' ? 'zht' : l === 'zh-Hans' ? 'zh' : 'en';
+  };
   function init() {
     apply(pick());
     document.addEventListener('click', function (e) {
