@@ -1,0 +1,71 @@
+/* LabX Co shared styles: header, menu, language switch, contact block, footer, buttons.
+   Used by every page (Home, Systems, Campaigns, LabX Flow, LabX Agent, Member sign-up games). */
+:root{--ac:#FF4D00;--ink:#0B0B0B;--paper:#F3F1EC;--line:#d9d6cf;--muted:#3a3a3a;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Archivo','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+/* Chinese: no negative tracking, no uppercase tricks */
+:lang(zh-Hans) h1,:lang(zh-Hans) h2,:lang(zh-Hans) h3,:lang(zh-Hans) .big{letter-spacing:0!important}
+:lang(zh-Hans) .mono{letter-spacing:.08em}
+
+/* header */
+.sx-head{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid #222}
+.sx-head-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px var(--pad)}
+.sx-logo{display:inline-flex}.sx-logo img{display:block;height:26px;width:auto}
+.sx-nav{display:flex;flex-wrap:wrap;gap:4px clamp(14px,2.2vw,32px);flex:1 1 auto;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.sx-nav a{color:#c9c5bc;padding:12px 0}.sx-nav a:hover,.sx-nav a[aria-current="page"]{color:var(--ac)}
+.sx-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.sx-lang{display:flex;border:1px solid rgba(255,255,255,.45);border-radius:2px}
+.sx-lang button{border:0;background:transparent;color:#c9c5bc;font:500 12px var(--mono);letter-spacing:.08em;padding:0 12px;min-height:40px;min-width:44px;cursor:pointer}
+.sx-lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.sx-wa{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);padding:0 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:2px;white-space:nowrap}
+.sx-wa:hover{background:#fff;color:var(--ink)}
+@media (max-width:900px){.sx-nav{order:3;flex-basis:100%}.sx-nav a{padding:8px 0}}
+@media (max-width:420px){.sx-wa{display:none}}
+
+/* shared building blocks */
+.sx-sec{padding:clamp(48px,6vw,96px) var(--pad)}
+.sx-dark{background:var(--ink);color:#fff}
+.sx-row{display:flex;justify-content:space-between;gap:16px}
+.sx-h2{margin:0;font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95;font-size:clamp(36px,5vw,76px);text-wrap:balance}
+.sx-lede{margin:0;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:var(--muted);max-width:42ch;text-wrap:pretty}
+.sx-dark .sx-lede{color:#c9c9c9}
+.sx-btn{display:inline-flex;align-items:center;gap:12px;background:var(--ac);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:0 22px;min-height:46px;border:0;cursor:pointer;transition:background .15s,color .15s}
+.sx-btn:hover{background:var(--ink);color:#fff}
+.sx-dark .sx-btn:hover{background:#fff;color:var(--ink)}
+.sx-btn.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+.sx-btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sx-dark .sx-btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.sx-btn.wa{background:#25D366;color:var(--ink)}
+.sx-btn.wa:hover{background:#fff;color:var(--ink)}
+
+/* contact block (same on every page) */
+.sx-contact{padding:0 var(--pad) clamp(56px,8vw,120px)}
+.sx-contact-in{background:var(--ink);color:#fff;padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,72px)}
+.sx-contact h2{margin:0;font-size:clamp(32px,4.4vw,72px);line-height:1;letter-spacing:-.035em;font-weight:900;font-stretch:112%;text-wrap:balance}
+.sx-contact p{margin:20px 0 28px;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:#c9c9c9;max-width:38ch}
+.sx-ways{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.sx-ways a.line{font-size:18px;color:#fff;border-bottom:1px solid #444;padding:6px 0}
+.sx-ways a.line:hover{color:var(--ac);border-color:var(--ac)}
+.sx-faq details{border-bottom:1px solid #333}
+.sx-faq summary{list-style:none;cursor:pointer;padding:18px 32px 18px 0;font-weight:600;font-size:18px;position:relative}
+.sx-faq summary::-webkit-details-marker{display:none}
+.sx-faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-family:var(--mono);font-size:22px;color:var(--ac)}
+.sx-faq details[open] summary::after{content:"\2013"}
+.sx-faq p{margin:0 0 18px;font-size:15px;line-height:1.55;color:#a9a59c;max-width:56ch}
+
+/* footer */
+.sx-foot{background:var(--ink);color:#fff;padding:clamp(32px,4vw,56px) var(--pad) 28px;overflow:hidden}
+.sx-foot-logo{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.8;font-size:clamp(72px,17vw,300px);color:var(--ac);white-space:nowrap}
+.sx-foot-grid{display:grid;grid-template-columns:1fr auto;gap:32px;margin-top:clamp(40px,6vw,96px);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:2.2}
+.sx-foot-links{display:flex;flex-direction:column}
+.sx-foot-links a,.sx-foot-grid>a{padding:6px 0;line-height:1.6}
+.sx-foot-links a:hover,.sx-foot-grid>a:hover{color:var(--ac)}
+.sx-foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:64px;padding-top:20px;border-top:1px solid #2a2a2a;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a}
+@media (max-width:640px){.sx-foot-logo{font-size:15.5vw}}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-zh="定制系统 | LabX Co">Custom Systems | LabX Co</title>
+<meta name="description" content="Websites, apps, portals and internal tools built around how your business runs, and yours outright. See our projects. Free consult and quote.">
+<link rel="canonical" href="https://www.labxco.com/systems/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<style>
+.top{background:var(--ink);color:#fff;padding:clamp(56px,8vw,120px) var(--pad) clamp(48px,6vw,88px)}
+.top h1{margin:clamp(24px,3vw,40px) 0 0;font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.86;font-size:clamp(48px,8vw,140px)}
+.top p{margin:clamp(20px,2.4vw,32px) 0 0;font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:36ch;color:#e6e3dc}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;margin-top:clamp(32px,4vw,48px)}
+.kinds div{background:#fff;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.kinds b{font-weight:600;font-size:22px;letter-spacing:-.02em}
+.kinds p{margin:8px 0 0;font-size:14px;line-height:1.55;color:#5d5d5d}
+.proj{display:grid;grid-template-columns:minmax(0,3fr) minmax(min(100%,280px),2fr);gap:clamp(24px,4vw,64px);border-top:1px solid var(--ink);padding-top:24px;scroll-margin-top:90px}
+.stage{position:relative;aspect-ratio:4/3;background:#e6e3dc;overflow:hidden}
+.scr{position:absolute;inset:0;background-size:cover;background-position:top center;transition:opacity .35s}
+.phone{position:relative;aspect-ratio:71.5/149.6;border-radius:14cqw;background:linear-gradient(160deg,#4a4a4e,#1c1c1e 45%,#2c2c2e);box-shadow:0 30px 50px -25px rgba(0,0,0,.6),inset 0 0 0 .8cqw #5a5a5e;padding:3.4cqw}
+.phone-in{position:relative;width:100%;height:100%;background:#0B0B0B;border-radius:11cqw;overflow:hidden;box-shadow:inset 0 0 0 .5cqw #000}
+.phone-in::after{content:"";position:absolute;top:2.8cqw;left:50%;transform:translateX(-50%);width:31cqw;height:9cqw;border-radius:9cqw;background:#000}
+.laptop-scr{aspect-ratio:16/10;background:#0B0B0B;border:clamp(6px,1vw,12px) solid #161616;border-bottom-width:clamp(10px,1.6vw,18px);border-radius:14px 14px 6px 6px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.laptop-base{height:clamp(8px,1.2vw,14px);margin:0 -5%;background:linear-gradient(#2c2c2c,#161616);border-radius:0 0 12px 12px}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.ctrl button{width:44px;height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.ctrl button:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.thumbs button{position:relative;aspect-ratio:4/3;background:#0B0B0B center/cover no-repeat;border:0;padding:0;cursor:pointer;outline:2px solid transparent;outline-offset:2px}
+.thumbs button[aria-current="true"]{outline-color:var(--ac)}
+.thumbs.contain button{background-size:contain}
+.info{display:flex;flex-direction:column;gap:20px;min-width:0}
+.info h2{margin:0;font-size:clamp(26px,2.6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.info p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:6px 10px}
+@media (max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="sx-head"><div class="sx-head-in">
+  <a class="sx-logo" href="/" aria-label="LabX Co home" data-zh-aria="LabX Co 首页"><img src="/assets/labx-logo.png" alt="LabX Co" width="77" height="26"></a>
+  <nav class="sx-nav" aria-label="Main" data-zh-aria="主菜单"><a href="/#work" data-zh="作品">Work</a><a href="/systems/" aria-current="page" data-zh="定制系统">Systems</a><a href="/campaigns/" data-zh="互动营销">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a><a href="#contact" data-zh="联系我们">Contact</a></nav>
+  <div class="sx-tools"><div class="sx-lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="zh" aria-pressed="false" lang="zh-Hans">中文</button></div><a class="sx-wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们">WhatsApp us</a></div>
+</div></header>
+
+<main>
+<section class="top" aria-labelledby="top-h">
+  <div class="sx-row mono" style="color:#9a968d"><span data-zh="01 · 核心业务">01 · Core business</span><span data-zh="网站 · 应用 · 门户 · 内部工具">Web · App · Portals · Tools</span></div>
+  <h1 id="top-h" data-zh="定制系统">Custom Systems</h1>
+  <p data-zh="网站、应用、门户和内部工具，按你的生意实际运作方式打造。完全归你所有，无需订阅。">Websites, apps, portals and internal tools, built around how your business actually runs. Yours outright, no subscriptions.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="sx-btn" href="https://wa.me/60143276578" data-zh="免费咨询和报价 →">Free consult and quote →</a><a class="sx-btn ghost" href="#projects" data-zh="看项目">See projects</a></div>
+</section>
+
+<section class="sx-sec" aria-labelledby="kinds-h">
+  <div class="sx-row mono"><span id="kinds-h" data-zh="我们做什么">What we build</span><span data-zh="+ 4 类">+ 04 kinds</span></div>
+  <div class="kinds">
+    <div><span class="mono" style="color:var(--ac)">01</span><div><b data-zh="网站">Websites</b><p data-zh="带后台的企业网站，你自己就能更新内容和产品，不需要找开发人员。">Company websites with a back end, so you update content and products yourself, no developer needed.</p></div></div>
+    <div><span class="mono" style="color:var(--ac)">02</span><div><b data-zh="应用">Apps</b><p data-zh="点餐、预约和会员应用，客户在手机上打开就能用。">Ordering, booking and member apps your customers open on their phone.</p></div></div>
+    <div><span class="mono" style="color:var(--ac)">03</span><div><b data-zh="门户">Portals</b><p data-zh="给员工、客户或合作伙伴用的登录门户，各自只看到自己该看的。">Sign-in portals for staff, clients or partners, each seeing only what they should.</p></div></div>
+    <div><span class="mono" style="color:var(--ac)">04</span><div><b data-zh="内部工具">Internal tools</b><p data-zh="追踪、报表和自动化，取代表格和重复的手工活。">Tracking, dashboards and automations that replace spreadsheets and repeat work.</p></div></div>
+  </div>
+</section>
+
+<section id="projects" class="sx-sec" style="padding-top:0" aria-labelledby="proj-h">
+  <div class="sx-row mono" style="border-top:1px solid var(--ink);padding-top:20px"><span data-zh="项目">Projects</span><span>+ 2026</span></div>
+  <h2 class="sx-h2" id="proj-h" style="margin:clamp(24px,3vw,40px) 0;max-width:16ch" data-zh="为客户定制的网站、应用和系统">Custom websites, apps and systems for our clients</h2>
+  <div style="display:flex;flex-direction:column;gap:clamp(48px,6vw,96px)">
+
+    <article class="proj" id="p-seaspice" data-images="seaspice-home-anim.webp,seaspice-addons-anim.webp,seaspice-fish.webp,seaspice-broth.webp" data-kind="phone">
+      <div style="min-width:0">
+        <div class="stage"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:30%;container-type:inline-size"><div class="phone"><div class="phone-in" data-screens></div></div></div></div></div>
+        <div class="ctrl"><div style="display:flex;gap:8px"><button type="button" data-prev aria-label="Previous picture" data-zh-aria="上一张">←</button><button type="button" data-next aria-label="Next picture" data-zh-aria="下一张">→</button></div><span class="mono" data-count></span></div>
+        <div class="thumbs contain" data-thumbs></div>
+      </div>
+      <div class="info">
+        <div class="sx-row mono"><span data-zh="01 — 网页应用">01 — Web app</span><span>2026/</span></div>
+        <h2 data-zh="餐厅点餐系统">Restaurant Ordering System</h2>
+        <p data-zh="客人在餐桌上用手机打开的双语菜单：浏览套餐、选口味和加料，几下就能下单。每张订单都通过 API 直接进入餐厅的 POS 系统。">A bilingual mobile menu guests open at the table: browse sets, pick options and add-ons, and order in a few taps. Every order goes straight into the restaurant's POS through an API connection.</p>
+        <div class="tags"><span data-zh="手机菜单">Mobile menu</span><span data-zh="POS 对接">POS API</span><span data-zh="桌边点餐">Table ordering</span></div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-furutec" data-images="furutec-editor-anim.webp,furutec-home.webp,furutec-diagram-anim.webp,furutec-3d-anim.webp" data-kind="laptop">
+      <div style="min-width:0">
+        <div class="stage"><div style="position:absolute;left:12%;right:12%;bottom:15%"><div class="laptop-scr" data-screens></div><div class="laptop-base"></div></div></div>
+        <div class="ctrl"><div style="display:flex;gap:8px"><button type="button" data-prev aria-label="Previous picture" data-zh-aria="上一张">←</button><button type="button" data-next aria-label="Next picture" data-zh-aria="下一张">→</button></div><span class="mono" data-count></span></div>
+        <div class="thumbs" data-thumbs></div>
+      </div>
+      <div class="info">
+        <div class="sx-row mono"><span data-zh="02 — 网站">02 — Website</span><span>2026/</span></div>
+        <h2 data-zh="带定制后台的网站">Website with Custom Backend</h2>
+        <p data-zh="企业网站加上专门打造的后台：互动图解、3D 产品展示，以及让客户自己更新内容和产品的编辑器，不需要开发人员。">A corporate website paired with a custom-built backend: interactive diagrams, 3D product viewers, and an editor that lets the client update content and products themselves, no developer needed.</p>
+        <div class="tags"><span data-zh="网站">Website</span><span data-zh="定制后台">Custom backend</span><span data-zh="3D 展示">3D viewer</span></div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-construct" data-images="construct-phone-1.webp,construct-phone-2.webp" data-phones="construct-3d-1.webp,construct-3d-2.webp" data-kind="both">
+      <div style="min-width:0">
+        <div class="stage"><div style="position:absolute;left:6%;right:8%;bottom:15%;display:flex;align-items:flex-end">
+          <div style="position:relative;z-index:2;width:16%;flex:none;margin-right:-5%;container-type:inline-size"><div class="phone"><div class="phone-in" data-phone-screens></div></div></div>
+          <div style="flex:1;min-width:0"><div class="laptop-scr" data-screens></div><div class="laptop-base"></div></div>
+        </div></div>
+        <div class="ctrl"><div style="display:flex;gap:8px"><button type="button" data-prev aria-label="Previous picture" data-zh-aria="上一张">←</button><button type="button" data-next aria-label="Next picture" data-zh-aria="下一张">→</button></div><span class="mono" data-count></span></div>
+        <div class="thumbs" data-thumbs></div>
+      </div>
+      <div class="info">
+        <div class="sx-row mono"><span data-zh="03 — 系统">03 — System</span><span>2024/</span></div>
+        <h2 data-zh="建筑追踪系统">Construction Tracking System</h2>
+        <p data-zh="每块预制板都有一个二维码。工地团队用手机扫码，就能以三种语言查看规格、订单和认证资料，还能直接跳到它在 3D 建筑模型里的位置。">Every precast panel gets a QR code. Site teams scan it on their phone to see specs, order and certification in three languages, and jump straight to the panel's position in the 3D building model.</p>
+        <div class="tags"><span data-zh="二维码追踪">QR tracking</span><span data-zh="3D 模型">3D model</span><span data-zh="多语言">Multilingual</span></div>
+      </div>
+    </article>
+
+    <div class="proj" style="align-items:end">
+      <div class="big" style="font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95;font-size:clamp(36px,5vw,76px)" data-zh="……还有<br>更多项目。">…and more<br>projects.</div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted)" data-zh="我们做的大部分东西都在幕后运行：内部工具、销售系统和自动化，不能公开展示。问我们，我们会给你看相关的案例。">Most of what we build runs behind closed doors: internal tools, sales systems and automations we can't show publicly. Ask and we'll walk you through the relevant ones.</p>
+        <a href="https://wa.me/60143276578" class="mono" style="border-bottom:1px solid var(--ink);padding:12px 0 6px;align-self:flex-start" data-zh="预约私下演示 →">Ask for a private walkthrough →</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section id="contact" class="sx-contact" aria-labelledby="contact-h"><div class="sx-contact-in">
+  <div>
+    <h2 id="contact-h" data-zh="有想法？<br>我们帮你实现。">Have an idea?<br>Let's build it.</h2>
+    <p data-zh="告诉我们是什么在拖慢你的生意。我们会规划解决它的方案（软件、营销活动或 AI 助理），并给你清楚的范围和报价。免费咨询，不需承诺。">Tell us what's slowing your business down. We'll map the system that fixes it (software, campaign or AI agent) and send you a clear scope and quote. Free consult, no obligation.</p>
+    <div class="sx-ways"><a class="sx-btn wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们 →">WhatsApp us →</a><a class="line" href="tel:+60143276578"><span data-zh="致电">Call</span> 014-327 6578</a><a class="line" href="mailto:hello@labxco.com">hello@labxco.com</a></div>
+  </div>
+  <div class="sx-faq">
+    <p class="mono" style="color:#8a877f;margin:0 0 6px" data-zh="常见问题">Questions</p>
+    <details><summary data-zh="做一个项目要多久？">How long does a build take?</summary><p data-zh="看项目范围。一个营销小游戏大约两周就能完成；网站或系统通常需要更久。报价时会附上时间表。">It depends on the scope. A campaign game can be ready in about two weeks; a website or system usually takes longer. Your quote comes with a timeline.</p></details>
+    <details><summary data-zh="费用是多少？">How much does it cost?</summary><p data-zh="每个项目都按范围报价。免费咨询后，我们会给你一份清楚的报价。">Every project is quoted on its scope. After a free consult we send you a clear quote.</p></details>
+    <details><summary data-zh="上线后有支持吗？">Do you support it after launch?</summary><p data-zh="有。如果你需要，我们可以在上线后继续修复、更新和加新功能，并在报价里写清楚。">Yes. If you want it, we keep fixing, updating and adding to it after launch, and we put that in your quote.</p></details>
+    <details><summary data-zh="系统和数据归谁？">Who owns the system and the data?</summary><p data-zh="你。我们为你打造的东西完全归你所有，不需要订阅才能继续使用。">You do. What we build for you is yours outright, with no subscription needed to keep using it.</p></details>
+  </div>
+</div></section>
+
+<footer class="sx-foot">
+  <div class="sx-foot-logo" aria-hidden="true">LABX CO</div>
+  <div class="sx-foot-grid">
+    <nav class="sx-foot-links" aria-label="Footer" data-zh-aria="页脚"><a href="/" data-zh="首页">Home</a><a href="/#work" data-zh="作品">Work</a><a href="/systems/" style="color:var(--ac)" data-zh="定制系统">Custom Systems</a><a href="/campaigns/" data-zh="互动营销">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a></nav>
+    <a href="https://wa.me/60143276578" data-zh="聊聊吧 ↗">Let's talk ↗</a>
+  </div>
+  <div class="sx-foot-base"><span data-zh="© 2026 LabX Co · 为规模而生的系统">© 2026 LabX Co · Systems for scale</span><span data-zh="马来西亚 · 吉隆坡">Kuala Lumpur, Malaysia</span></div>
+</footer>
+
+<script>
+/* Project galleries: big screen + arrows + thumbnails. Moving pictures (-anim.webp) only play on the picture shown. */
+document.querySelectorAll('article.proj[data-images]').forEach(function (art) {
+  var A = '/assets/';
+  var imgs = art.dataset.images.split(','), phones = (art.dataset.phones || '').split(',').filter(Boolean);
+  var still = function (f) { return f.replace(/-anim\.webp$/, '-poster.webp'); };
+  var box = art.querySelector('[data-screens]'), pbox = art.querySelector('[data-phone-screens]');
+  var count = art.querySelector('[data-count]'), thumbs = art.querySelector('[data-thumbs]');
+  var cur = 0, seen = false;
+  var layers = imgs.map(function (f) { var d = document.createElement('div'); d.className = 'scr'; box.appendChild(d); return d; });
+  var players = phones.map(function (f) { var d = document.createElement('div'); d.className = 'scr'; pbox && pbox.appendChild(d); return d; });
+  var tbs = imgs.map(function (f, i) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.style.backgroundImage = 'url("' + A + still(f) + '")';
+    b.setAttribute('aria-label', 'Picture ' + (i + 1));
+    b.addEventListener('click', function () { show(i); });
+    thumbs.appendChild(b); return b;
+  });
+  function show(i) {
+    cur = (i + imgs.length) % imgs.length;
+    layers.forEach(function (d, k) {
+      var f = k === cur && seen ? imgs[k] : still(imgs[k]);
+      var u = 'url("' + A + f + '")';
+      if (d.style.backgroundImage !== u) d.style.backgroundImage = u;
+      d.style.opacity = k === cur ? 1 : 0;
+    });
+    players.forEach(function (d, k) { d.style.backgroundImage = 'url("' + A + phones[k] + '")'; d.style.opacity = k === cur % players.length ? 1 : 0; });
+    tbs.forEach(function (b, k) { b.setAttribute('aria-current', String(k === cur)); });
+    count.textContent = '0' + (cur + 1) + ' / 0' + imgs.length;
+  }
+  art.querySelector('[data-prev]').addEventListener('click', function () { show(cur - 1); });
+  art.querySelector('[data-next]').addEventListener('click', function () { show(cur + 1); });
+  new IntersectionObserver(function (en) { en.forEach(function (x) { seen = x.isIntersecting; show(cur); }); }, { threshold: .35 }).observe(art);
+  show(0);
+});
+</script>
+</body>
+</html>

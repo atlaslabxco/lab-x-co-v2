@@ -1,525 +1,174 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-zh="LabX Co · 定制系统、互动营销与 AI 助理">LabX Co · Custom systems, campaigns and AI agents</title>
+<meta name="description" content="LabX Co designs and builds custom systems, interactive campaigns and AI agents for SME owners and corporate teams in Malaysia. Free consult and quote.">
+<link rel="canonical" href="https://www.labxco.com/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="module" src="/hero-orbit.js"></script>
+<script type="module" src="/service-object.js"></script>
+<script>
+/* Old links into the one long homepage now go to the new pages */
+(function(){var m={'#campaigns':'/campaigns/','#services':'/systems/','#labx-flow':'/flow/','#labx-agent':'/labx-agent/'};var t=m[location.hash];if(t)location.replace(t);})();
+</script>
+<style>
+.hero{position:relative;background:var(--ink);color:#fff;min-height:calc(100svh - 70px);display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.hero-tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 65% 45%,rgba(255,77,0,.35) 0%,rgba(11,11,11,0) 70%)}
+.hero-orbit-wrap{position:absolute;z-index:1;right:0;top:2%;width:min(60vw,760px);height:92%;pointer-events:none}
+.hero-meta{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;padding:28px var(--pad) 0;line-height:2}
+.hero-main{position:relative;z-index:2;padding:24px var(--pad) clamp(32px,5vw,56px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px)}
+.hero h1{margin:0;font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.82;font-size:clamp(40px,7.6vw,160px);white-space:nowrap}
+.hero-lede{margin:0;font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:34ch;color:#e6e3dc;text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.what-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:clamp(32px,4vw,56px)}
+.what{display:flex;flex-direction:column;background:var(--ink);color:#fff;min-height:100%;transition:transform .25s}
+.what:hover{transform:translateY(-4px);color:#fff}
+.what-3d{position:relative;aspect-ratio:4/3;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(255,77,0,.22),#0B0B0B 75%);border-bottom:1px solid #222}
+.what-3d service-object{display:block;position:absolute;inset:0}
+.what-body{display:flex;flex-direction:column;gap:12px;padding:22px 22px 24px;flex:1}
+.what-body b{font-size:clamp(24px,2.2vw,30px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.05}
+.what-body p{margin:0;font-size:15px;line-height:1.5;color:#a9a59c}
+.what-go{margin-top:auto;padding-top:12px;color:var(--ac)}
+.what.core{outline:2px solid var(--ac);outline-offset:-2px}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:clamp(32px,4vw,56px)}
+.cover{display:flex;flex-direction:column;gap:14px}
+.cover-img{position:relative;aspect-ratio:4/3;background:#e6e3dc;overflow:hidden}
+.cover-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s}
+.cover:hover .cover-img img{transform:scale(1.03)}
+.cover b{font-size:clamp(20px,1.8vw,26px);font-weight:600;letter-spacing:-.02em}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 64px;align-items:end;border-top:1px solid var(--ink);padding-top:24px;margin-top:clamp(40px,5vw,64px)}
+.more p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+.tlink{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding:12px 0 6px;align-self:flex-start;display:inline-block}
+.inds{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,3vw,40px)}
+.inds span{border:1px solid var(--ink);padding:12px 20px;font-size:clamp(17px,1.6vw,22px);font-weight:600}
+.steps{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+.steps li{background:#fff;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.steps b{display:block;font-weight:600;font-size:22px;letter-spacing:-.02em}
+.steps p{margin:10px 0 0;font-size:14px;line-height:1.55;color:#5d5d5d}
+.steps .n{font-family:var(--mono);font-size:11px;color:var(--ac)}
+@media (max-width:640px){.hero-orbit-wrap{left:0;width:100%;top:6%;height:70%}.hero h1{font-size:8.6vw}.hero-meta-side{display:none}.hero-meta{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="icon" type="image/png" href="./assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="./image-slot.js"></script>
-<script type="module" src="./hero-orbit.js"></script>
-<script type="module" src="./service-object.js"></script>
-<style>
-html{scroll-behavior:smooth}
-html,body{margin:0;background:#F3F1EC;color:#0B0B0B;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}a:hover{color:var(--ac,#FF4D00)}
-*{box-sizing:border-box}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (max-width:640px){.hero-links{gap:0 clamp(10px,3.2vw,16px)!important;flex-wrap:wrap}.hero-links a{white-space:nowrap;padding:14px 0;letter-spacing:.06em}.m-foot-links a,footer a{padding:10px 0}.m-tap{padding-top:14px}.m-modal{padding:12px 16px!important}.m-modal-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;justify-items:center;width:100%}.m-modal-phone{width:min(84vw,calc((100svh - 110px) * .478))!important}.m-modal-info{order:-1;flex-direction:row!important;align-items:center;justify-content:space-between;width:100%;gap:12px!important}.m-modal-info>span,.m-modal-info>p,.m-modal-info>div:not(.m-modal-btns),.m-hide{display:none!important}.m-modal-info h3{font-size:22px!important}.m-modal-btns button{padding:14px 18px!important}.hero-meta{grid-template-columns:minmax(0,1fr)!important}.hero-meta-side{display:none}.hero-orbit-wrap{left:0!important;width:100%!important;top:8%!important;height:92%!important}.hero-h1{font-size:8.4vw!important}html,body{overflow-x:clip}.m-stack{grid-template-columns:minmax(0,1fr)!important}.m-footer-logo{font-size:15.5vw!important}}
-</style>
-</helmet>
-<div style="--ac: {{ accent }}; min-height:100vh; background:#F3F1EC">
+<header class="sx-head"><div class="sx-head-in">
+  <a class="sx-logo" href="/" aria-label="LabX Co home" data-zh-aria="LabX Co 首页"><img src="/assets/labx-logo.png" alt="LabX Co" width="77" height="26"></a>
+  <nav class="sx-nav" aria-label="Main" data-zh-aria="主菜单"><a href="/#work" data-zh="作品">Work</a><a href="/systems/" data-zh="定制系统">Systems</a><a href="/campaigns/" data-zh="互动营销">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a><a href="#contact" data-zh="联系我们">Contact</a></nav>
+  <div class="sx-tools"><div class="sx-lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="zh" aria-pressed="false" lang="zh-Hans">中文</button></div><a class="sx-wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们">WhatsApp us</a></div>
+</div></header>
 
-<!-- HERO -->
-<section data-screen-label="Hero" style="position:relative; background:#0B0B0B; color:#fff; min-height:100vh; display:grid; grid-template-rows:auto 1fr auto; grid-template-columns:minmax(0,1fr); overflow:hidden">
-  <sc-if value="{{ heroTint }}" hint-placeholder-val="{{ true }}">
-    <div style="position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 70% 60% at 65% 45%, rgba(255,77,0,.35) 0%, rgba(11,11,11,0) 70%)"></div>
-  </sc-if>
-  <div class="hero-orbit-wrap" style="position:absolute; z-index:1; right:0; top:4%; width:min(60vw,760px); height:92%; pointer-events:none">
-    <hero-orbit accent="{{ accent }}" style="display:block; width:100%; height:100%"></hero-orbit>
+<main>
+<!-- 01 HERO -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-tint"></div>
+  <div class="hero-orbit-wrap"><hero-orbit accent="#FF4D00" style="display:block;width:100%;height:100%"></hero-orbit></div>
+  <div class="hero-meta mono">
+    <div><div data-zh="定制系统：网站与应用">Custom systems — web &amp; app</div><div data-zh="互动营销活动">Interactive campaigns</div><div data-zh="AI 助理">AI agents</div><div data-zh="LabX Flow：AI 设计软件">LabX Flow — AI design software</div></div>
+    <div class="hero-meta-side" style="text-align:right"><div data-zh="马来西亚 · 吉隆坡">Kuala Lumpur, MY</div><div data-zh="系统工作室 · 成立于 2024">Systems studio · est. 2024</div></div>
   </div>
-
-  <nav style="position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; min-width:0; padding:28px clamp(20px,4vw,56px); pointer-events:none">
-    <a href="#" style="pointer-events:auto; display:inline-flex"><img src="assets/labx-logo.png" alt="LabX Co" style="display:block; height:30px; width:auto"></a>
-    <div class="hero-links" style="display:flex; gap:clamp(16px,3vw,40px); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; pointer-events:auto">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Interactive Marketing</a><a href="labx-agent/">LabX Agent</a><a href="#labx-flow">LabX Flow</a><a href="#contact">Contact</a>
-    </div>
-    <a href="https://wa.me/60143276578" style="pointer-events:auto; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; border:1px solid rgba(255,255,255,.5); padding:10px 16px; border-radius:2px" style-hover="background:#fff; color:#0B0B0B">WhatsApp us</a>
-  </nav>
-
-  <div class="hero-meta" style="position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:end; min-width:0; gap:24px; padding:0 clamp(20px,4vw,56px); pointer-events:none; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; line-height:2">
-    <div>
-      <div>Custom systems — web &amp; app</div>
-      <div>Interactive campaigns</div>
-      <div>AI agents</div>
-      <div>LabX Flow — AI design software</div>
-    </div>
-    <div class="hero-meta-side" style="text-align:center; opacity:.9">[ © 2026 LABX CO ]</div>
-    <div class="hero-meta-side" style="text-align:right">
-      <div>Kuala Lumpur, MY</div>
-      <div>Systems studio · est. 2024</div>
-    </div>
-  </div>
-
-  <div style="position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:32px; padding:24px clamp(20px,4vw,56px) 36px; pointer-events:none; min-width:0">
-    <h1 class="hero-h1" style="margin:0; font-weight:900; font-stretch:125%; letter-spacing:-.045em; line-height:.82; font-size:clamp(40px,7.6vw,160px); white-space:nowrap; min-width:0; max-width:100%; overflow:hidden">DESIGN. BUILD.<br>AUTOMATE.</h1>
+  <div class="hero-main">
+    <h1 id="hero-h">DESIGN. BUILD.<br>AUTOMATE.</h1>
+    <p class="hero-lede" data-zh="帮你的生意扩大规模的系统：为中小企业老板和企业团队打造软件、互动营销和 AI 助理。">Systems built to scale your business: software, campaigns and AI agents for SME owners and corporate teams.</p>
+    <div class="hero-cta"><a class="sx-btn" href="https://wa.me/60143276578" data-zh="WhatsApp 我们 →">WhatsApp us →</a><a class="sx-btn ghost" href="#work" data-zh="看看我们的作品">See our work</a></div>
   </div>
 </section>
 
-<!-- STATEMENT -->
-<section data-screen-label="Statement" style="padding:clamp(56px,8vw,120px) clamp(20px,4vw,56px) clamp(40px,6vw,80px)">
-  <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3fr); gap:32px">
-    <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase">[ About us ]</span>
-    <p style="margin:0; font-size:clamp(24px,3vw,44px); line-height:1.15; letter-spacing:-.02em; font-weight:500; max-width:22ch; text-wrap:pretty">Systems built to scale your business. Software, campaigns and AI agents that bring in leads, close them and keep them coming back.</p>
+<!-- 02 WHAT WE DO -->
+<section class="sx-sec" aria-labelledby="what-h">
+  <div class="sx-row mono"><span data-zh="我们做什么">What we do</span><span data-zh="+ 4 项服务">+ 04 offerings</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px;margin-top:clamp(24px,3vw,40px);align-items:end">
+    <h2 class="sx-h2" id="what-h" style="max-width:14ch" data-zh="我们帮你的四种方式">Four ways we help your business</h2>
+    <p class="sx-lede" data-zh="每一项都有自己的页面。不确定哪个适合？WhatsApp 我们，我们帮你判断。">Each one has its own page. Not sure which fits? WhatsApp us and we'll tell you.</p>
+  </div>
+  <div class="what-grid">
+    <a class="what core" href="/systems/">
+      <div class="what-3d"><service-object kind="systems" accent="#FF4D00"></service-object></div>
+      <div class="what-body"><span class="mono" style="color:var(--ac)" data-zh="01 · 核心业务">01 · Core business</span><b data-zh="定制系统">Custom Systems</b><p data-zh="网站、应用、门户和内部工具，按你的生意实际运作方式打造。完全归你所有，无需订阅。">Websites, apps, portals and internal tools, built around how your business actually runs. Yours outright, no subscriptions.</p><span class="what-go mono" data-zh="打开页面 →">Open page →</span></div>
+    </a>
+    <a class="what" href="/campaigns/">
+      <div class="what-3d"><service-object kind="campaigns" accent="#FF4D00"></service-object></div>
+      <div class="what-body"><span class="mono" style="color:#8a877f">02</span><b data-zh="互动营销">Campaigns</b><p data-zh="小游戏、问答、优惠券和 3D 产品展示，把玩家变成潜在客户和会员。">Games, quizzes, vouchers and 3D product showcases that turn players into leads and members.</p><span class="what-go mono" data-zh="打开页面 →">Open page →</span></div>
+    </a>
+    <a class="what" href="/labx-agent/">
+      <div class="what-3d"><service-object kind="agents" accent="#FF4D00"></service-object></div>
+      <div class="what-body"><span class="mono" style="color:#8a877f">03</span><b data-zh="AI 助理">AI Agents</b><p data-zh="围绕你的生意打造的 AI 团队，在你的办公室运行，听你指挥。">Your own AI team, built around your business: running in your office, answering to you.</p><span class="what-go mono" data-zh="打开页面 →">Open page →</span></div>
+    </a>
+    <a class="what" href="/flow/">
+      <div class="what-3d"><service-object kind="software" accent="#FF4D00"></service-object></div>
+      <div class="what-body"><span class="mono" style="color:#8a877f">04</span><b>LabX Flow</b><p data-zh="我们自家的 AI 设计软件：在节点画布上生成图片、视频和音频。">Our in-house AI design software: generate image, video and audio on a node canvas.</p><span class="what-go mono" data-zh="打开页面 →">Open page →</span></div>
+    </a>
   </div>
 </section>
 
-<!-- WORK -->
-<section id="work" data-screen-label="Work" style="padding:clamp(40px,6vw,80px) clamp(20px,4vw,56px)">
-  <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase"><span>Our projects</span><span>+ 2026</span></div>
-  <h2 style="margin:clamp(24px,3vw,40px) 0; text-align:left; font-weight:900; font-stretch:112%; letter-spacing:-.03em; line-height:.95; font-size:clamp(36px,5vw,76px); max-width:16ch; text-wrap:balance">Our custom built website, app and system for our clients</h2>
-  <div style="display:flex; flex-direction:column; gap:clamp(48px,6vw,96px)">
-    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="5">
-      <article class="m-stack" data-project="{{ p.id }}" style="display:grid; grid-template-columns:minmax(0,3fr) minmax(min(100%,280px),2fr); gap:clamp(24px,4vw,64px); border-top:1px solid #0B0B0B; padding-top:24px">
-        <div style="display:flex; flex-direction:column; gap:12px; min-width:0">
-          <div style="position:relative; aspect-ratio:4/3; background:#e6e3dc; overflow:hidden">
-            <sc-if value="{{ p.phoneOnly }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center">
-              <div style="width:30%; container-type:inline-size">
-                <div style="position:relative; aspect-ratio:71.5/149.6; border-radius:14cqw; background:linear-gradient(160deg,#4a4a4e,#1c1c1e 45%,#2c2c2e); box-shadow:0 30px 50px -25px rgba(0,0,0,.6), inset 0 0 0 0.8cqw #5a5a5e; padding:3.4cqw">
-                  <div style="position:absolute; left:-1.2cqw; top:16%; width:1.2cqw; height:4.5%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-                  <div style="position:absolute; left:-1.2cqw; top:24%; width:1.2cqw; height:10%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-                  <div style="position:absolute; left:-1.2cqw; top:36.5%; width:1.2cqw; height:10%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-                  <div style="position:absolute; right:-1.2cqw; top:27%; width:1.2cqw; height:16%; background:#2c2c2e; border-radius:0 1cqw 1cqw 0"></div>
-                  <div style="position:absolute; right:-1cqw; top:60%; width:1cqw; height:8%; background:#3a3a3c; border-radius:0 1cqw 1cqw 0"></div>
-                  <div style="position:relative; width:100%; height:100%; background: {{ p.screenBg }}; border-radius:11cqw; overflow:hidden; box-shadow:inset 0 0 0 0.5cqw #000">
-                    <sc-for list="{{ p.layers }}" as="L" hint-placeholder-count="4"><div style="position:absolute; inset:0; background-image: {{ L.bg }}; background-size:cover; background-position:top center; opacity: {{ L.op }}"></div></sc-for>
-                    <div style="position:absolute; top:2.8cqw; left:50%; transform:translateX(-50%); width:31cqw; height:9cqw; border-radius:9cqw; background:#000; pointer-events:none"></div>
-                    <div style="position:absolute; bottom:2cqw; left:50%; transform:translateX(-50%); width:36cqw; height:1.3cqw; border-radius:2cqw; background:rgba(255,255,255,.75); pointer-events:none"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            </sc-if>
-            <sc-if value="{{ p.hasLaptop }}" hint-placeholder-val="{{ true }}">
-            <div style="position:absolute; left: {{ p.stageLeft }}; right: {{ p.stageRight }}; bottom:15%; display:flex; align-items:flex-end">
-            <!-- iPhone -->
-            <sc-if value="{{ p.hasPhone }}" hint-placeholder-val="{{ true }}">
-            <div style="position:relative; z-index:2; width:16%; flex:none; margin-right:-5%; container-type:inline-size">
-              <div style="position:relative; aspect-ratio:71.5/149.6; border-radius:14cqw; background:linear-gradient(160deg,#4a4a4e,#1c1c1e 45%,#2c2c2e); box-shadow:0 30px 50px -25px rgba(0,0,0,.6), inset 0 0 0 0.8cqw #5a5a5e; padding:3.4cqw">
-                <div style="position:absolute; left:-1.2cqw; top:16%; width:1.2cqw; height:4.5%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-                <div style="position:absolute; left:-1.2cqw; top:24%; width:1.2cqw; height:10%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-                <div style="position:absolute; left:-1.2cqw; top:36.5%; width:1.2cqw; height:10%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-                <div style="position:absolute; right:-1.2cqw; top:27%; width:1.2cqw; height:16%; background:#2c2c2e; border-radius:0 1cqw 1cqw 0"></div>
-                <div style="position:absolute; right:-1cqw; top:60%; width:1cqw; height:8%; background:#3a3a3c; border-radius:0 1cqw 1cqw 0"></div>
-                <div style="position:relative; width:100%; height:100%; background:#25D366; border-radius:11cqw; overflow:hidden; box-shadow:inset 0 0 0 0.5cqw #000">
-                  <image-slot id="{{ p.phoneId }}" shape="rect" placeholder="Phone" src="{{ p.phoneSrc }}"></image-slot>
-                  <div style="position:absolute; top:2.8cqw; left:50%; transform:translateX(-50%); width:31cqw; height:9cqw; border-radius:9cqw; background:#000; pointer-events:none"></div>
-                  <div style="position:absolute; bottom:2cqw; left:50%; transform:translateX(-50%); width:36cqw; height:1.3cqw; border-radius:2cqw; background:rgba(255,255,255,.75); pointer-events:none"></div>
-                </div>
-              </div>
-            </div>
-            </sc-if>
-            <!-- laptop -->
-            <div style="flex:1; min-width:0">
-              <div style="aspect-ratio:16/10; background:#0B0B0B; border:clamp(6px,1vw,12px) solid #161616; border-bottom-width:clamp(10px,1.6vw,18px); border-radius:14px 14px 6px 6px; position:relative; overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.45)">
-                <sc-for list="{{ p.layers }}" as="L" hint-placeholder-count="4"><div style="position:absolute; inset:0; background-image: {{ L.bg }}; background-size:cover; background-position:top center; opacity: {{ L.op }}"></div></sc-for>
-                <sc-if value="{{ p.empty }}" hint-placeholder-val="{{ true }}">
-                  <div style="position:absolute; inset:0; display:grid; place-items:center; font-family:'IBM Plex Mono',monospace; font-size:clamp(8px,.9vw,11px); letter-spacing:.12em; text-transform:uppercase; color:#0B0B0B; text-align:center; padding:24px; background:#25D366">Laptop screen — drop into thumbnails below</div>
-                </sc-if>
-                <div style="position:absolute; top:5px; left:50%; transform:translateX(-50%); width:6px; height:6px; border-radius:50%; background:#2a2a2a"></div>
-              </div>
-              <div style="height:clamp(8px,1.2vw,14px); margin:0 -5%; background:linear-gradient(#2c2c2c,#161616); border-radius:0 0 12px 12px; position:relative">
-                <div style="position:absolute; left:50%; top:0; transform:translateX(-50%); width:14%; height:35%; background:#0B0B0B; border-radius:0 0 6px 6px"></div>
-              </div>
-            </div>
-            </div>
-            </sc-if>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px">
-            <div style="display:flex; gap:8px">
-              <button onClick="{{ p.prev }}" style="width:44px; height:44px; border:1px solid #0B0B0B; background:transparent; color:#0B0B0B; font-size:18px; cursor:pointer; display:grid; place-items:center" style-hover="background:var(--ac,#FF4D00); border-color:var(--ac,#FF4D00); color:#fff">←</button>
-              <button onClick="{{ p.next }}" style="width:44px; height:44px; border:1px solid #0B0B0B; background:transparent; color:#0B0B0B; font-size:18px; cursor:pointer; display:grid; place-items:center" style-hover="background:var(--ac,#FF4D00); border-color:var(--ac,#FF4D00); color:#fff">→</button>
-            </div>
-            <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em">{{ p.counter }}</span>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px">
-            <sc-for list="{{ p.gallery }}" as="g" hint-placeholder-count="4">
-              <div onClick="{{ g.select }}" style="position:relative; aspect-ratio: {{ p.thumbRatio }}; background:#0B0B0B; cursor:pointer; outline:2px solid {{ g.outline }}; outline-offset:2px">
-                <image-slot id="{{ g.id }}" shape="rect" fit="{{ p.thumbFit }}" placeholder="{{ g.label }}" src="{{ g.src }}"></image-slot>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:20px; min-width:0">
-          <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase"><span>0{{ p.n }} — {{ p.kind }}</span><span>{{ p.year }}/</span></div>
-          <h3 style="margin:0; font-size:clamp(26px,2.6vw,40px); font-weight:600; letter-spacing:-.03em; line-height:1.05; text-wrap:balance">{{ p.name }}</h3>
-          <p style="margin:0; font-size:15px; line-height:1.6; color:#3a3a3a; text-wrap:pretty">{{ p.desc }}</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px">
-            <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3">
-              <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border:1px solid #0B0B0B; padding:6px 10px">{{ t }}</span>
-            </sc-for>
-          </div>
-          <div style="display:flex; flex-direction:column; border-top:1px solid {{ p.impactLine }}">
-            <sc-for list="{{ p.impact }}" as="im" hint-placeholder-count="3">
-              <div style="display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #d9d6cf; font-size:14px"><span>{{ im.label }}</span><span style="color:var(--ac,#FF4D00); font-family:'IBM Plex Mono',monospace">{{ im.dir }}</span></div>
-            </sc-for>
-          </div>
-          <sc-if value="{{ p.hasLink }}" hint-placeholder-val="{{ false }}">
-            <a href="{{ p.href }}" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; border-bottom:1px solid #0B0B0B; padding-bottom:6px; align-self:flex-start; color:#0B0B0B">{{ p.linkLabel }} →</a>
-          </sc-if>
-        </div>
-      </article>
-    </sc-for>
-    <div class="m-stack" style="border-top:1px solid #0B0B0B; padding-top:24px; display:grid; grid-template-columns:minmax(0,3fr) minmax(min(100%,280px),2fr); gap:clamp(24px,4vw,64px); align-items:end">
-      <div style="font-weight:900; font-stretch:112%; letter-spacing:-.03em; line-height:.95; font-size:clamp(36px,5vw,76px)">…and more<br>projects.</div>
-      <div style="display:flex; flex-direction:column; gap:20px">
-        <p style="margin:0; font-size:15px; line-height:1.6; color:#3a3a3a; text-wrap:pretty">Most of what we build runs behind closed doors — internal tools, sales systems and automations we can't show publicly. Ask and we'll walk you through the relevant ones.</p>
-        <a class="m-tap" href="https://wa.me/60143276578" style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; border-bottom:1px solid #0B0B0B; padding-bottom:6px; align-self:flex-start; color:#0B0B0B">Ask for a private walkthrough →</a>
-      </div>
+<!-- 03 SELECTED WORK -->
+<section id="work" class="sx-sec" style="border-top:1px solid var(--ink)" aria-labelledby="work-h">
+  <div class="sx-row mono"><span data-zh="精选作品">Selected work</span><span>+ 2026</span></div>
+  <h2 class="sx-h2" id="work-h" style="margin-top:clamp(24px,3vw,40px);max-width:16ch" data-zh="为客户定制的网站、应用和系统">Custom websites, apps and systems for our clients</h2>
+  <div class="work-grid">
+    <a class="cover" href="/systems/#p-seaspice"><div class="cover-img"><img src="/assets/seaspice-home-poster.webp" alt="A restaurant's mobile ordering menu on a phone" data-zh-alt="手机上的餐厅点餐菜单" loading="lazy"></div><span class="mono" style="color:#5d5d5d" data-zh="01 · 网页应用">01 · Web app</span><b data-zh="餐厅点餐系统">Restaurant Ordering System</b></a>
+    <a class="cover" href="/systems/#p-furutec"><div class="cover-img"><img src="/assets/furutec-home.webp" alt="A corporate website home page" data-zh-alt="企业网站首页" loading="lazy"></div><span class="mono" style="color:#5d5d5d" data-zh="02 · 网站">02 · Website</span><b data-zh="带定制后台的网站">Website with Custom Backend</b></a>
+    <a class="cover" href="/systems/#p-construct"><div class="cover-img"><img src="/assets/construct-phone-1.webp" alt="A construction panel tracking system" data-zh-alt="建筑构件追踪系统" loading="lazy"></div><span class="mono" style="color:#5d5d5d" data-zh="03 · 系统">03 · System</span><b data-zh="建筑追踪系统">Construction Tracking System</b></a>
+  </div>
+  <div class="more">
+    <div class="big" style="font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95;font-size:clamp(32px,4vw,60px)" data-zh="……还有更多项目。">…and more projects.</div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p data-zh="我们做的大部分东西都在幕后运行：内部工具、销售系统和自动化，不能公开展示。问我们，我们会给你看相关的案例。">Most of what we build runs behind closed doors: internal tools, sales systems and automations we can't show publicly. Ask and we'll walk you through the relevant ones.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 28px"><a class="tlink" href="/systems/" data-zh="查看全部项目 →">See all projects →</a><a class="tlink" href="https://wa.me/60143276578" data-zh="预约私下演示 →">Ask for a private walkthrough →</a></div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section id="services" data-screen-label="Services" style="background:#0B0B0B; color:#fff; padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px)">
-  <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.7"><span>Our services</span><span>+ 2026</span></div>
-  <div class="m-stack" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(32px,5vw,96px); margin-top:clamp(40px,5vw,72px); align-items:start">
-    <div style="display:flex; flex-direction:column; gap:20px; max-width:380px">
-      <div style="aspect-ratio:4/3; position:relative; background:radial-gradient(ellipse 70% 60% at 50% 55%, rgba(255,77,0,.22), #0B0B0B 75%); border:1px solid #222">
-        <service-object kind="{{ activeService.kind }}" accent="{{ accent }}" style="display:block; position:absolute; inset:0"></service-object>
-      </div>
-      <div style="font-weight:600; font-size:18px">{{ activeService.name }}</div>
-      <p style="margin:0; font-size:14px; line-height:1.6; color:#a9a9a9; text-wrap:pretty">{{ activeService.desc }}</p>
-      <div style="display:flex; flex-wrap:wrap; gap:8px">
-        <sc-for list="{{ activeService.tags }}" as="t" hint-placeholder-count="3">
-          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border:1px solid #333; padding:6px 10px">{{ t }}</span>
-        </sc-for>
-      </div>
-    </div>
-    <div style="display:flex; flex-direction:column">
-      <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
-        <div onMouseEnter="{{ s.select }}" onClick="{{ s.select }}" style="display:grid; grid-template-columns:32px 1fr auto; align-items:baseline; gap:12px; padding:14px 0; cursor:pointer; border-bottom:1px solid {{ s.line }}; color: {{ s.color }}; transition:color .25s">
-          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:.6">0{{ s.n }}</span>
-          <span style="font-size:clamp(34px,5.4vw,84px); font-weight:400; letter-spacing:-.035em; line-height:1.05">{{ s.name }}</span>
-          <span style="font-size:clamp(24px,3vw,44px); color:var(--ac,#FF4D00); opacity: {{ s.arrow }}">→</span>
-        </div>
-      </sc-for>
-      <a href="https://wa.me/60143276578" style="align-self:flex-start; margin-top:40px; background:var(--ac,#FF4D00); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:14px 22px">Start a project ↗</a>
-    </div>
+<!-- 04 WHO WE WORK WITH -->
+<section class="sx-sec sx-dark" aria-labelledby="who-h">
+  <div class="sx-row mono" style="color:#9a968d"><span data-zh="我们的客户">Who we work with</span><span data-zh="+ 4 个行业">+ 04 industries</span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px;margin-top:clamp(24px,3vw,40px);align-items:end">
+    <h2 class="sx-h2" id="who-h" style="max-width:15ch" data-zh="服务中小企业老板<br>和企业团队">For SME owners and corporate teams</h2>
+    <p class="sx-lede" data-zh="从老板亲自管理的店铺，到有多个部门的企业，我们按你的规模和做事方式来打造。">From owner-run shops to companies with several departments, we build for your size and the way you work.</p>
   </div>
+  <div class="inds"><span style="border-color:#fff" data-zh="建筑">Construction</span><span style="border-color:#fff" data-zh="餐饮">Food &amp; beverage</span><span style="border-color:#fff" data-zh="企业">Corporate</span><span style="border-color:#fff" data-zh="零售">Retail</span></div>
 </section>
 
-<!-- INTERACTIVE MARKETING -->
-<section id="campaigns" data-screen-label="Interactive marketing" style="padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px); border-top:1px solid #0B0B0B">
-  <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase"><span>Interactive marketing</span><span>+ 03 playable demos · click to play</span></div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:32px; margin-top:clamp(24px,3vw,40px); align-items:end">
-    <h2 style="margin:0; font-weight:900; font-stretch:112%; letter-spacing:-.03em; line-height:.95; font-size:clamp(36px,5vw,76px); max-width:14ch; text-wrap:balance">Campaigns people actually play</h2>
-    <p style="margin:0; font-size:clamp(16px,1.4vw,20px); line-height:1.4; color:#3a3a3a; max-width:40ch; text-wrap:pretty">Games, quizzes and reward mechanics that capture attention on-ground and online — every play ends in a lead on WhatsApp. Try them below.</p>
-  </div>
-  <a href="interactive-marketing/" class="im-feature" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); margin-top:clamp(40px,5vw,72px); background:#0B0B0B; color:#fff; border:1px solid #0B0B0B" style-hover="color:#fff">
-    <div style="position:relative; aspect-ratio:16/9; overflow:hidden; background:#0B0B0B"><img src="interactive-marketing/banner.jpg" alt="The chef, the winged bao bun and the rocket ship from LabX Co's three member sign-up games" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block"></div>
-    <div style="display:flex; flex-direction:column; justify-content:space-between; gap:24px; padding:clamp(24px,3vw,40px)">
-      <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ac,#FF4D00)">New · Member sign-up games</span>
-      <div>
-        <div style="font-weight:900; font-stretch:112%; letter-spacing:-.03em; line-height:.95; font-size:clamp(32px,4vw,56px)">Turn players into members.</div>
-        <p style="margin:16px 0 0; font-size:clamp(15px,1.2vw,17px); line-height:1.5; color:#c9c9c9; max-width:44ch; text-wrap:pretty">Three one-minute games. Customers join your member list with their name and email to claim a welcome voucher, sent to their inbox in seconds.</p>
-      </div>
-      <span style="align-self:flex-start; background:var(--ac,#FF4D00); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:14px 22px">Play the three games →</span>
-    </div>
-  </a>
-  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:20px; margin-top:clamp(40px,5vw,72px)">
-    <sc-for list="{{ games }}" as="g" hint-placeholder-count="3">
-      <div onClick="{{ g.open }}" style="display:flex; flex-direction:column; gap:14px; cursor:pointer; color:#0B0B0B">
-        <div style="position:relative; aspect-ratio:4/3; background:#0B0B0B; overflow:hidden; display:flex; justify-content:center; align-items:flex-end">
-          <div style="position:absolute; inset:0; background:radial-gradient(ellipse 70% 60% at 50% 70%, rgba(255,77,0,.4), transparent 70%); pointer-events:none"></div>
-          <div style="width:46%; margin-bottom:-38%; container-type:inline-size; position:relative; transition:transform .35s" style-hover="transform:translateY(-10%)">
-            <div style="position:relative; aspect-ratio:71.5/149.6; border-radius:14cqw; background:linear-gradient(160deg,#4a4a4e,#1c1c1e 45%,#2c2c2e); box-shadow:0 30px 50px -25px rgba(0,0,0,.8), inset 0 0 0 0.8cqw #5a5a5e; padding:3.4cqw">
-              <div style="position:relative; width:100%; height:100%; background:#fff; border-radius:11cqw; overflow:hidden; box-shadow:inset 0 0 0 0.5cqw #000">
-                <div style="position:absolute; inset:0; container-type:size">
-                  <sc-if value="{{ g.src }}" hint-placeholder-val="{{ false }}">
-                  <iframe loading="lazy" src="{{ g.src }}" title="{{ g.name }}" tabIndex="-1" scrolling="no" style="position:absolute; top:0; left:0; width:390px; height:844px; border:0; transform-origin:0 0; transform:scale(calc(100cqw / 390px)); pointer-events:none"></iframe>
-                  </sc-if>
-                </div>
-                <div style="position:absolute; top:2.8cqw; left:50%; transform:translateX(-50%); width:31cqw; height:9cqw; border-radius:9cqw; background:#000; pointer-events:none"></div>
-              </div>
-            </div>
-          </div>
-          <div style="position:absolute; top:14px; right:14px; background:#fff; color:#0B0B0B; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:6px 10px">Play ▶</div>
-        </div>
-        <div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline">
-          <div><div style="font-size:20px; font-weight:600; letter-spacing:-.02em">{{ g.name }}</div><div style="font-size:13px; color:#6b6b6b; margin-top:4px">{{ g.use }}</div></div>
-          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:.6">0{{ g.n }}</span>
-        </div>
-      </div>
-    </sc-for>
-  </div>
-  <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; border-top:1px solid #0B0B0B; padding-top:20px; margin-top:clamp(48px,6vw,96px)"><span>How a campaign works</span><span>+ 04 steps</span></div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(clamp(150px,20vw,240px),1fr)); gap:20px; margin-top:32px">
-    <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
-      <div style="background:#fff; padding:24px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between">
-        <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ac,#FF4D00)">0{{ st.n }}</span>
-        <div><div style="font-weight:600; font-size:22px; letter-spacing:-.02em">{{ st.name }}</div><p style="margin:10px 0 0; font-size:14px; line-height:1.55; color:#5d5d5d; text-wrap:pretty">{{ st.desc }}</p></div>
-      </div>
-    </sc-for>
-  </div>
-  <div style="margin-top:40px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; border-top:1px solid #0B0B0B; padding-top:24px">
-    <span style="font-size:15px; color:#3a3a3a">Every play captures a lead. Built for your brand in two weeks.</span>
-    <a href="https://wa.me/60143276578" style="background:var(--ac,#FF4D00); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:14px 22px">Build one like this</a>
-  </div>
-  <sc-if value="{{ gameOpen }}" hint-placeholder-val="{{ false }}">
-    <div class="m-modal" onClick="{{ closeGame }}" style="position:fixed; inset:0; z-index:100; background:rgba(11,11,11,.9); display:grid; place-items:center; padding:24px">
-      <div class="m-modal-grid" onClick="{{ stop }}" style="display:grid; grid-template-columns:auto minmax(220px,300px); gap:32px; align-items:center; max-width:100%">
-        <div class="m-modal-phone" style="width:min(380px, 42vh); container-type:inline-size">
-          <div style="position:relative; aspect-ratio:71.5/149.6; border-radius:14cqw; background:linear-gradient(160deg,#4a4a4e,#1c1c1e 45%,#2c2c2e); box-shadow:0 40px 80px -30px rgba(0,0,0,.9), inset 0 0 0 0.8cqw #5a5a5e; padding:3.4cqw">
-            <div style="position:absolute; left:-1.2cqw; top:16%; width:1.2cqw; height:4.5%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-            <div style="position:absolute; left:-1.2cqw; top:24%; width:1.2cqw; height:10%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-            <div style="position:absolute; left:-1.2cqw; top:36.5%; width:1.2cqw; height:10%; background:#2c2c2e; border-radius:1cqw 0 0 1cqw"></div>
-            <div style="position:absolute; right:-1.2cqw; top:27%; width:1.2cqw; height:16%; background:#2c2c2e; border-radius:0 1cqw 1cqw 0"></div>
-            <div style="position:relative; width:100%; height:100%; background:#fff; border-radius:11cqw; overflow:hidden; box-shadow:inset 0 0 0 0.5cqw #000">
-              <iframe src="{{ activeGame.src }}" title="{{ activeGame.name }}" style="position:absolute; inset:0; width:100%; height:100%; border:0; display:block"></iframe>
-              <div style="position:absolute; top:2.8cqw; left:50%; transform:translateX(-50%); width:31cqw; height:9cqw; border-radius:9cqw; background:#000; pointer-events:none"></div>
-            </div>
-          </div>
-        </div>
-        <div class="m-modal-info" style="color:#fff; display:flex; flex-direction:column; gap:20px">
-          <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ac,#FF4D00)">0{{ activeGame.n }} — {{ activeGame.use }}</span>
-          <h3 style="margin:0; font-size:clamp(28px,3vw,44px); font-weight:600; letter-spacing:-.03em; line-height:1">{{ activeGame.name }}</h3>
-          <p style="margin:0; font-size:15px; line-height:1.6; color:#c9c9c9; text-wrap:pretty">{{ activeGame.desc }}</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px">
-            <sc-for list="{{ activeGame.tags }}" as="t" hint-placeholder-count="3">
-              <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border:1px solid #444; padding:6px 10px">{{ t }}</span>
-            </sc-for>
-          </div>
-          <div class="m-modal-btns" style="display:flex; gap:12px; flex-wrap:wrap">
-            <a class="m-hide" href="{{ activeGame.src }}" target="_blank" style="border:1px solid #fff; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:12px 18px; color:#fff">Full screen ↗</a>
-            <button onClick="{{ closeGame }}" style="background:#fff; color:#0B0B0B; border:0; cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:12px 18px">Close ✕</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </sc-if>
+<!-- 05 HOW WE WORK -->
+<section class="sx-sec" aria-labelledby="how-h">
+  <div class="sx-row mono"><span data-zh="合作方式">How we work</span><span data-zh="+ 4 个步骤">+ 04 steps</span></div>
+  <h2 class="sx-h2" id="how-h" style="margin-top:clamp(24px,3vw,40px);max-width:16ch" data-zh="从第一次聊天到交付">From first chat to handover</h2>
+  <ol class="steps">
+    <li><span class="n">01</span><div><b data-zh="免费咨询">Free consult</b><p data-zh="告诉我们是什么在拖慢你的生意。不收费，也不需要承诺。">Tell us what's slowing your business down. No charge, no obligation.</p></div></li>
+    <li><span class="n">02</span><div><b data-zh="清楚的范围和报价">Clear scope and quote</b><p data-zh="你会清楚知道我们要做什么、需要多久、费用多少。">You see exactly what we'll build, how long it takes and what it costs.</p></div></li>
+    <li><span class="n">03</span><div><b data-zh="开发">Build</b><p data-zh="我们一边做一边给你看，你可以边试边给意见。">We show you as we go, so you can try it and give feedback along the way.</p></div></li>
+    <li><span class="n">04</span><div><b data-zh="交付">Handover</b><p data-zh="系统完全归你所有，无需订阅。">You own it outright, with no subscription.</p></div></li>
+  </ol>
 </section>
+</main>
 
-<!-- LABX AGENT -->
-<section id="labx-agent" data-screen-label="LabX Agent" style="background:#0B0B0B; color:#fff; padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px)">
-  <div style="display:flex; justify-content:space-between; gap:16px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase"><span>LabX Agent</span><span style="color:#9a968d">+ Your own AI team</span></div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:32px; margin-top:clamp(24px,3vw,40px); align-items:end">
-    <h2 style="margin:0; font-weight:900; font-stretch:112%; letter-spacing:-.03em; line-height:.95; font-size:clamp(36px,5vw,76px); max-width:15ch; text-wrap:balance">Your own AI team, built around <span style="color:var(--ac,#FF4D00)">your business.</span></h2>
-    <div>
-      <p style="margin:0; font-size:clamp(16px,1.4vw,20px); line-height:1.45; color:#c9c9c9; max-width:42ch; text-wrap:pretty">No two businesses need the same agents. We sit with you, find the jobs that eat your week, and build a team that does them: running in your office, answering to you.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px">
-        <a href="tel:+60143276578" style="background:var(--ac,#FF4D00); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; padding:15px 22px" style-hover="background:#fff; color:#0B0B0B">Call 014-327 6578</a>
-        <a href="https://wa.me/60143276578" style="border:1px solid rgba(255,255,255,.5); color:#fff; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; padding:14px 20px" style-hover="background:#fff; color:#0B0B0B">WhatsApp us</a>
-      </div>
-    </div>
+<!-- 06 CONTACT + FAQ -->
+<section id="contact" class="sx-contact" aria-labelledby="contact-h"><div class="sx-contact-in">
+  <div>
+    <h2 id="contact-h" data-zh="有想法？<br>我们帮你实现。">Have an idea?<br>Let's build it.</h2>
+    <p data-zh="告诉我们是什么在拖慢你的生意。我们会规划解决它的方案（软件、营销活动或 AI 助理），并给你清楚的范围和报价。免费咨询，不需承诺。">Tell us what's slowing your business down. We'll map the system that fixes it (software, campaign or AI agent) and send you a clear scope and quote. Free consult, no obligation.</p>
+    <div class="sx-ways"><a class="sx-btn wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们 →">WhatsApp us →</a><a class="line" href="tel:+60143276578"><span data-zh="致电">Call</span> 014-327 6578</a><a class="line" href="mailto:hello@labxco.com">hello@labxco.com</a></div>
   </div>
-  <style>
-    .lxa-stage{position:relative; margin-top:clamp(32px,4vw,56px); padding:0 15% 7% 0}
-    .lxa-win{border-radius:10px; overflow:hidden; background:#1c1c1c; border:1px solid #333; box-shadow:0 30px 80px rgba(0,0,0,.6)}
-    .lxa-bar{display:flex; align-items:center; gap:6px; padding:9px 12px; background:#1c1c1c; border-bottom:1px solid #2a2a2a}
-    .lxa-bar i{width:9px; height:9px; border-radius:50%; background:#444; display:block}
-    .lxa-bar span{margin-left:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; color:#8a877f}
-    .lxa-win img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover}
-    .lxa-phone{position:absolute; right:0; bottom:0; width:24%; padding:7px; border-radius:28px; background:#111; border:1px solid #3a3a3a; box-shadow:0 30px 70px rgba(0,0,0,.7)}
-    .lxa-phone img{display:block; width:100%; border-radius:21px; aspect-ratio:390/844; object-fit:cover}
-    .lxa-cap{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:24px; margin-top:28px}
-    .lxa-cap p{margin:0; font-size:15px; line-height:1.5; color:#a9a59c; max-width:44ch}
-    .lxa-cap b{display:block; color:#fff; font-size:17px; font-weight:700; margin-bottom:4px}
-    .lxa-cap em{font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--ac,#FF4D00); margin-right:8px}
-    .lxa-mrow{display:none}
-    @media (max-width:640px){
-      .lxa-stage{padding:0 10% 12% 0}
-      .lxa-bar{padding:6px 9px; gap:5px}
-      .lxa-bar i{width:7px; height:7px}
-      .lxa-bar span{font-size:9px; margin-left:6px}
-      .lxa-win{border-radius:7px}
-      .lxa-stage .lxa-phone{width:31%; padding:4px; border-radius:16px}
-      .lxa-stage .lxa-phone img{border-radius:12px}
-      .lxa-mrow{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px}
-      .lxa-mrow .lxa-phone{position:static; width:auto; padding:5px; border-radius:22px}
-      .lxa-mrow .lxa-phone img{border-radius:17px}
-      .lxa-mrow-k{grid-column:1/-1; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9a968d}
-    }
-  </style>
-  <div class="lxa-stage">
-    <div class="lxa-win">
-      <div class="lxa-bar"><i></i><i></i><i></i><span>Agent HQ · Office</span></div>
-      <img src="assets/labx-agent-office.jpg" alt="Agent HQ on a desktop: a 3D office floor with one room per business, where each AI agent sits at its own desk" loading="lazy">
-    </div>
-    <div class="lxa-phone">
-      <img src="assets/labx-agent-chat.jpg" alt="Agent HQ on a phone: a chat with the lead agent listing today's bookings, stock and sales, and the owner approving with one reply" loading="lazy">
-    </div>
+  <div class="sx-faq">
+    <p class="mono" style="color:#8a877f;margin:0 0 6px" data-zh="常见问题">Questions</p>
+    <details><summary data-zh="做一个项目要多久？">How long does a build take?</summary><p data-zh="看项目范围。一个营销小游戏大约两周就能完成；网站或系统通常需要更久。报价时会附上时间表。">It depends on the scope. A campaign game can be ready in about two weeks; a website or system usually takes longer. Your quote comes with a timeline.</p></details>
+    <details><summary data-zh="费用是多少？">How much does it cost?</summary><p data-zh="每个项目都按范围报价。免费咨询后，我们会给你一份清楚的报价。">Every project is quoted on its scope. After a free consult we send you a clear quote.</p></details>
+    <details><summary data-zh="上线后有支持吗？">Do you support it after launch?</summary><p data-zh="有。如果你需要，我们可以在上线后继续修复、更新和加新功能，并在报价里写清楚。">Yes. If you want it, we keep fixing, updating and adding to it after launch, and we put that in your quote.</p></details>
+    <details><summary data-zh="系统和数据归谁？">Who owns the system and the data?</summary><p data-zh="你。我们为你打造的东西完全归你所有，不需要订阅才能继续使用。">You do. What we build for you is yours outright, with no subscription needed to keep using it.</p></details>
   </div>
-  <div class="lxa-mrow">
-    <span class="lxa-mrow-k">On your phone</span>
-    <div class="lxa-phone"><img src="assets/labx-agent-office-m.jpg" alt="Agent HQ on a phone: the 3D office floor, one room per business" loading="lazy"></div>
-    <div class="lxa-phone"><img src="assets/labx-agent-chat.jpg" alt="Agent HQ chat on a phone" loading="lazy"></div>
-  </div>
-  <div class="lxa-cap">
-    <p><em>01</em><b>See your team at work</b>A 3D office with a room for each part of your business. Tap a desk to see what that agent is doing.</p>
-    <p><em>02</em><b>Run it from your phone</b>Chat with any agent like a colleague. They report back, you approve in one reply.</p>
-  </div>
+</div></section>
 
-  <a href="labx-agent/" style="margin-top:clamp(32px,4vw,48px); display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid #333; border-bottom:1px solid #333; padding:22px 0; font-weight:700; font-size:clamp(20px,2.2vw,28px); letter-spacing:-.02em" style-hover="color:var(--ac,#FF4D00)"><span>See how LabX Agent works</span><span style="font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ac,#FF4D00)">Open page →</span></a>
-</section>
-
-<!-- LABX FLOW -->
-<section id="labx-flow" data-screen-label="LabX Flow" style="padding:clamp(48px,6vw,96px) clamp(20px,4vw,56px)">
-  <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase"><span>In-house software</span><span>canvas.labxco.com</span></div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:32px; margin-top:clamp(28px,4vw,56px); align-items:end">
-    <div>
-      <h2 style="margin:0"><img src="assets/labx-flow-logo.webp" alt="LabX Flow" style="display:block; width:clamp(220px,28vw,420px); height:auto"></h2>
-      <p style="margin:24px 0 0; font-size:clamp(18px,1.6vw,22px); line-height:1.35; max-width:30ch; text-wrap:pretty">Generate image, video and audio on a node canvas. Finish it in a vector editor. Or hand the brief to an agent.</p>
-      <div style="display:flex; gap:12px; margin-top:28px; flex-wrap:wrap">
-        <a href="https://canvas.labxco.com" style="background:#0B0B0B; color:#fff; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:14px 22px">Open the app ↗</a>
-      </div>
-    </div>
-    <div style="padding:0 4%">
-      <div style="aspect-ratio:16/10; background:#0B0B0B; border:clamp(6px,1vw,12px) solid #161616; border-bottom-width:clamp(10px,1.6vw,18px); border-radius:14px 14px 6px 6px; position:relative; overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,.45)">
-        <img src="assets/flow-canvas.webp" alt="LabX Flow node canvas" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top left; display:block">
-        <div style="position:absolute; top:5px; left:50%; transform:translateX(-50%); width:6px; height:6px; border-radius:50%; background:#2a2a2a"></div>
-      </div>
-      <div style="height:clamp(8px,1.2vw,14px); margin:0 -5%; background:linear-gradient(#2c2c2c,#161616); border-radius:0 0 12px 12px; position:relative">
-        <div style="position:absolute; left:50%; top:0; transform:translateX(-50%); width:14%; height:35%; background:#0B0B0B; border-radius:0 0 6px 6px"></div>
-      </div>
-    </div>
+<footer class="sx-foot">
+  <div class="sx-foot-logo" aria-hidden="true">LABX CO</div>
+  <div class="sx-foot-grid">
+    <nav class="sx-foot-links" aria-label="Footer" data-zh-aria="页脚"><a href="/" style="color:var(--ac)" data-zh="首页">Home</a><a href="/#work" data-zh="作品">Work</a><a href="/systems/" data-zh="定制系统">Custom Systems</a><a href="/campaigns/" data-zh="互动营销">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a></nav>
+    <a href="https://wa.me/60143276578" data-zh="聊聊吧 ↗">Let's talk ↗</a>
   </div>
-  <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; border-top:1px solid #0B0B0B; padding-top:20px; margin-top:clamp(40px,5vw,72px)"><span>Made with LabX Flow</span><span>+ 01 sample</span></div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:20px; margin-top:24px">
-    <sc-for list="{{ flowSamples }}" as="v" hint-placeholder-count="1">
-      <sc-if value="{{ v.src }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex; flex-direction:column; gap:12px">
-        <div style="position:relative; aspect-ratio: {{ v.ratio }}; background:#0B0B0B; overflow:hidden">
-          <video data-autoplay="1" data-vid="{{ v.id }}" data-src="{{ v.src }}" muted="{{ true }}" playsInline="{{ true }}" preload="metadata" onEnded="{{ v.onEnded }}" onPlay="{{ v.onPlay }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block"></video>
-          <sc-if value="{{ v.ended }}" hint-placeholder-val="{{ false }}">
-            <div onClick="{{ v.replay }}" style="position:absolute; inset:0; display:grid; place-items:center; background:rgba(11,11,11,.55); cursor:pointer">
-              <div style="display:flex; align-items:center; gap:12px; background:#fff; color:#0B0B0B; padding:12px 18px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase">↻ Replay</div>
-            </div>
-          </sc-if>
-          <button onClick="{{ v.toggleMute }}" style="position:absolute; right:12px; bottom:12px; border:0; background:#fff; color:#0B0B0B; width:40px; height:40px; cursor:pointer; font-size:14px; display:grid; place-items:center" title="Toggle sound">{{ v.muteIcon }}</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase"><span>{{ v.name }}</span><span>{{ v.tag }}</span></div>
-      </div>
-      </sc-if>
-    </sc-for>
-  </div>
-</section>
-
-<!-- TESTIMONIAL / CTA -->
-<section id="contact" data-screen-label="Contact" style="padding:0 clamp(20px,4vw,56px) clamp(56px,8vw,120px)">
-  <div style="background:#0B0B0B; color:#fff; padding:clamp(32px,5vw,72px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:40px; align-items:end">
-    <h2 style="margin:0; font-size:clamp(32px,4.4vw,72px); line-height:1; letter-spacing:-.035em; font-weight:900; font-stretch:112%; text-wrap:balance">Have an idea?<br>Let's build it.</h2>
-    <div style="display:flex; flex-direction:column; gap:28px">
-      <p style="margin:0; font-size:clamp(16px,1.4vw,20px); line-height:1.45; color:#c9c9c9; max-width:38ch; text-wrap:pretty">Tell us what's slowing your business down. We'll map the system that fixes it — software, campaign or AI agent — and send you a clear scope and quote.</p>
-      <div style="display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap">
-        <div style="font-size:14px; line-height:1.5; color:#8a8a8a">Free consult, no obligation.<br>Chat with us directly on WhatsApp.</div>
-        <a href="https://wa.me/60143276578" style="display:inline-flex; align-items:center; gap:16px; background:var(--ac,#FF4D00); color:#fff; padding:18px 24px; font-weight:600; font-size:15px">WhatsApp us <span>→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer data-screen-label="Footer" style="background:#0B0B0B; color:#fff; padding:clamp(32px,4vw,56px) clamp(20px,4vw,56px) 28px; overflow:hidden">
-  <div class="m-footer-logo" style="font-weight:900; font-stretch:125%; letter-spacing:-.045em; line-height:.8; font-size:clamp(72px,17vw,300px); color:var(--ac,#FF4D00); text-wrap:nowrap">LABX CO</div>
-  <div style="display:grid; grid-template-columns:1fr auto; gap:32px; margin-top:clamp(40px,6vw,96px); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; line-height:2.2">
-    <div class="m-foot-links" style="display:flex; flex-direction:column">
-      <a href="#" style="color:var(--ac,#FF4D00)">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#campaigns">Interactive Marketing</a><a href="labx-agent/">LabX Agent</a><a href="#labx-flow">LabX Flow</a><a href="https://www.betasocial.my">BETA Social ↗</a>
-    </div>
-    <a href="https://wa.me/60143276578">Let's talk ↗</a>
-  </div>
-  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:64px; padding-top:20px; border-top:1px solid #2a2a2a; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#8a8a8a">
-    <span>© 2026 LabX Co · Systems for scale</span><span>Kuala Lumpur · Instagram · LinkedIn</span>
-  </div>
+  <div class="sx-foot-base"><span data-zh="© 2026 LabX Co · 为规模而生的系统">© 2026 LabX Co · Systems for scale</span><span data-zh="马来西亚 · 吉隆坡">Kuala Lumpur, Malaysia</span></div>
 </footer>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FF4D00&quot;,&quot;options&quot;:[&quot;#FF4D00&quot;,&quot;#1E6FEB&quot;,&quot;#C8FF00&quot;,&quot;#E8452C&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;},&quot;heroTint&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;}}">
-class Component extends DCLogic {
-  state = { active: 0, stat: 0 };
-  services = [
-    { name: 'Custom Systems', kind: 'systems', desc: 'Websites, apps, portals and internal tools built around how your business actually runs — owned outright, no subscriptions.', tags: ['Web & app', 'CRM & portals', 'Dashboards'] },
-    { name: 'Interactive Campaigns', kind: 'campaigns', desc: 'Quizzes, mini-games and on-ground activations that capture attention and turn it into qualified leads on WhatsApp.', tags: ['Gamified', 'Quizzes', 'Lead capture'] },
-    { name: 'AI Agents', kind: 'agents', desc: 'Agents that reply, qualify, book and follow up — on WhatsApp and inside your systems, 24/7.', tags: ['WhatsApp', 'Automation', 'Follow-up'] },
-    { name: 'AI Design Software', kind: 'software', desc: 'LabX Flow — our in-house creative studio. Generate image, video and audio on a node canvas, then finish it in a full vector editor. One workspace, one asset library.', tags: ['Node canvas', 'Design studio', 'Agent API'] },
-  ];
-  projects = [
-    { id: 'p-seaspice', name: 'Restaurant Ordering System', kind: 'Web app', year: '2026', phoneOnly: true, images: ['assets/seaspice-home-anim.webp', 'assets/seaspice-addons-anim.webp', 'assets/seaspice-fish.webp', 'assets/seaspice-broth.webp'], desc: 'A bilingual mobile menu guests open at the table — browse sets, pick options and add-ons, and order in a few taps. Every order goes straight into the restaurant\'s POS through an API connection.', tags: ['Mobile menu', 'POS API', 'Table ordering'], impact: [], href: '', linkLabel: '' },
-    { id: 'p-furutec', name: 'Website with Custom Backend', kind: 'Website', year: '2026', laptopOnly: true, images: ['assets/furutec-editor-anim.webp', 'assets/furutec-home.webp', 'assets/furutec-diagram-anim.webp', 'assets/furutec-3d-anim.webp'], desc: 'A corporate website paired with a custom-built backend — interactive diagrams, 3D product viewers, and an editor that lets the client update content and products themselves, no developer needed.', tags: ['Website', 'Custom backend', '3D viewer'], impact: [], href: '', linkLabel: '' },
-    { id: 'p-construct', name: 'Construction Tracking System', kind: 'System', year: '2024', images: ['assets/construct-phone-1.webp', 'assets/construct-phone-2.webp'], phoneImages: ['assets/construct-3d-1.webp', 'assets/construct-3d-2.webp'], desc: 'Every precast panel gets a QR code. Site teams scan it on their phone to see specs, order and certification in three languages — and jump straight to the panel\'s position in the 3D building model.', tags: ['QR tracking', '3D model', 'Multilingual'], impact: [], href: '', linkLabel: '' },
-  ];
-  componentDidMount() {
-    // mirror each thumbnail slot's image into the big frame
-    this._io = new IntersectionObserver(entries => {
-      const inView = { ...(this.state.inView || {}) };
-      entries.forEach(en => { inView[en.target.getAttribute('data-project')] = en.isIntersecting; });
-      this.setState({ inView });
-    }, { threshold: 0.35 });
-    this._observed = new Set();
-    this._poll = setInterval(() => {
-      if (!this._io) { this._observed = new Set(); this._io = new IntersectionObserver(entries => { const inView = { ...(this.state.inView || {}) }; entries.forEach(en => { inView[en.target.getAttribute('data-project')] = en.isIntersecting; }); this.setState({ inView }); }, { threshold: 0.35 }); }
-      document.querySelectorAll('video[data-autoplay]').forEach(v => { const ds = v.getAttribute('data-src'); if (!ds || ds.includes('{{')) return; if (!v.getAttribute('src')) v.setAttribute('src', ds); if (v._ap) return; v._ap = true; v.muted = true; v.setAttribute('muted', ''); const io = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { if (!v.ended) v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.3 }); io.observe(v); });
-      document.querySelectorAll('article[data-project]').forEach(el => { if (!this._observed.has(el)) { this._observed.add(el); this._io.observe(el); } });
-      const imgs = {};
-      let changed = false;
-      this.projects.forEach(p => { for (let i = 0; i < 4; i++) {
-        const el = document.getElementById(p.id + '-' + (i + 1));
-        const src = el && el._img && el._img.src && el._img.complete && el._img.naturalWidth ? el._img.src : '';
-        const key = p.id + '-' + (i + 1); imgs[key] = src;
-        if ((this.state.imgs || {})[key] !== src) changed = true;
-      } });
-      if (changed) this.setState({ imgs });
-    }, 600);
-  }
-  componentWillUnmount() { clearInterval(this._poll); this._io && this._io.disconnect(); }
-  games = [
-    { name: 'Spin & Win', use: 'Restaurants · dine-in rewards', src: 'games/restaurant-spinwin.html', desc: 'A prize wheel guests spin at the table or after checkout. Every spin captures a name and number, and the reward is redeemed on the next visit.', tags: ['Prize wheel', 'Lead capture', 'Repeat visits'] },
-    { name: 'Superfan Quiz', use: 'FMCG · product quiz', src: 'games/fmcg-quiz.html', desc: 'A pick-a-path quiz that matches shoppers to a product and hands them a reward for it — brand education that feels like a personality test.', tags: ['Quiz', 'Product match', 'Education'] },
-    { name: 'Scratch & Win', use: 'Events · instant reveal', src: 'games/event-scratch.html', desc: 'A digital scratch card for booths and launches. Scan a QR, scratch, reveal a prize — leads land in your sheet in real time.', tags: ['Scratch card', 'QR on-ground', 'Instant win'] },
-  ];
-  steps = [
-    { n: 1, name: 'Play', desc: 'A QR code on the table, booth or ad opens the game — no app, no signup wall.' },
-    { n: 2, name: 'Capture', desc: 'Name and WhatsApp number are taken at the moment of reward, when people are happiest to share.' },
-    { n: 3, name: 'Reward', desc: 'A voucher, prize or discount delivered instantly to WhatsApp — redeemable on the next visit.' },
-    { n: 4, name: 'Follow up', desc: 'Leads land in your sheet or CRM in real time. Automated follow-ups bring them back.' },
-  ];
-  renderVals() {
-    const a = this.state.active;
-    return {
-      accent: this.props.accent ?? '#FF4D00',
-      heroTint: this.props.heroTint ?? true,
-      statIndex: String(this.state.stat + 1).padStart(2, '0'),
-      prevStat: () => this.setState(s => ({ stat: (s.stat + 2) % 3 })),
-      nextStat: () => this.setState(s => ({ stat: (s.stat + 1) % 3 })),
-      services: this.services.map((s, i) => ({ ...s, n: i + 1, color: i === a ? '#fff' : '#4a4a4a', line: i === a ? '#fff' : '#222', arrow: i === a ? 1 : 0, select: () => this.setState({ active: i }) })),
-      activeService: this.services[a],
-      flowSamples: [{ id: 'fs1', src: 'assets/flow-sample-1.mp4', ratio: '1168/576', name: 'Generated video', tag: 'Video node' }].map(v => {
-        const st = (this.state.vids || {})[v.id] || {};
-        const el = () => document.querySelector('video[data-vid="' + v.id + '"]');
-        const set = (patch) => this.setState(s => ({ vids: { ...(s.vids || {}), [v.id]: { ...((s.vids || {})[v.id] || {}), ...patch } } }));
-        return { ...v, ended: !!st.ended, muteIcon: st.unmuted ? '🔊' : '🔇',
-          onEnded: () => set({ ended: true }), onPlay: () => set({ ended: false }),
-          replay: () => { const e = el(); if (e) { e.currentTime = 0; e.play().catch(() => {}); } set({ ended: false }); },
-          toggleMute: (ev) => { ev.stopPropagation(); const e = el(); if (!e) return; e.muted = !e.muted; if (e.muted) e.setAttribute('muted', ''); else e.removeAttribute('muted'); set({ unmuted: !e.muted }); } };
-      }),
-      games: this.games.map((g, i) => ({ ...g, n: i + 1, scale: 'var(--s)', open: () => this.setState({ game: i, gameOpen: true }) })),
-      activeGame: { ...this.games[this.state.game || 0], n: (this.state.game || 0) + 1 },
-      gameOpen: !!this.state.gameOpen,
-      closeGame: () => this.setState({ gameOpen: false }),
-      stop: (e) => e.stopPropagation(),
-      projects: this.projects.map((p, pi) => {
-        const cur = (this.state.slides || {})[p.id] || 0;
-        const imgs = this.state.imgs || {};
-        const src = (p.images || [])[cur] || imgs[p.id + '-' + (cur + 1)] || '';
-        const count = p.images ? Math.max(1, p.images.length) : 4;
-        const setSlide = (i) => this.setState(s => ({ slides: { ...(s.slides || {}), [p.id]: (i + count) % count } }));
-        return { ...p, n: pi + 1, hasLink: !!p.href, empty: !src, phoneId: p.id + '-phone', phoneSrc: (p.phoneImages || [])[cur % ((p.phoneImages || []).length || 1)] || '', impactLine: p.impact.length ? '#d9d6cf' : 'transparent', phoneOnly: !!p.phoneOnly, hasLaptop: !p.phoneOnly, hasPhone: !p.phoneOnly && !p.laptopOnly, stageLeft: p.laptopOnly ? '12%' : '6%', stageRight: p.laptopOnly ? '12%' : '8%', screenBg: src ? '#0B0B0B' : '#25D366', thumbRatio: '4/3', thumbFit: p.phoneOnly ? 'contain' : 'cover',
-          bigImage: src ? `url("${src}")` : 'none',
-          layers: [0, 1, 2, 3].map(i => { const authored = (p.images || [])[i] || ''; const mirrored = imgs[p.id + '-' + (i + 1)] || ''; let s = authored && (!mirrored || mirrored.indexOf(authored.replace(/-anim\.webp$/, '-poster.webp')) !== -1) ? authored : (mirrored || authored); if (i !== cur || !(this.state.inView || {})[p.id]) s = s.replace(/-anim\.webp$/, '-poster.webp'); return { bg: s ? `url("${s}")` : 'none', op: i === cur ? 1 : 0 }; }),
-          counter: `0${cur + 1} / 0${count}`,
-          prev: () => setSlide(cur - 1), next: () => setSlide(cur + 1),
-          gallery: [0, 1, 2, 3].filter(i => !p.images || i < p.images.length || !!imgs[p.id + '-' + (i + 1)]).map(i => ({ id: `${p.id}-${i + 1}`, label: `0${i + 1}`, src: ((p.images || [])[i] || '').replace(/-anim\.webp$/, '-poster.webp'), outline: i === cur ? 'var(--ac,#FF4D00)' : 'transparent', select: () => setSlide(i) })) };
-      }),
-      steps: this.steps,
-    };
-  }
-}
-</script>
 </body>
 </html>

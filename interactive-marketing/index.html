@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<title>Member Sign-up Games | LabX Co</title>
+<title data-zh="会员注册游戏 | LabX Co">Member Sign-up Games | LabX Co</title>
 <meta name="description" content="Three one-minute games that turn customers into members: they play, join with their name and email, and get a welcome voucher by email in seconds.">
 <link rel="canonical" href="https://www.labxco.com/interactive-marketing/">
 <meta property="og:type" content="website">
@@ -25,11 +25,13 @@
 <meta name="twitter:description" content="Three one-minute games that turn customers into members, with a welcome voucher by email in seconds.">
 <meta name="twitter:image" content="https://www.labxco.com/interactive-marketing/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 <style>
 /* Layout: one printed sheet. Black masthead, then paper: headline beside a real-looking voucher ticket, the three games (one large, two small), the steps as a receipt, the rules as fine print, the data as a spreadsheet, a counter to try it. Single theme by choice: ink on paper. */
 :root{--ink:#0B0B0B;--paper:#F3F1EC;--white:#FFFFFF;--rule:#0B0B0B;--soft:#D9D6CF;--grey:#5A5A5E;--orange:#FF4D00;--ok:#1E8E5A;--warn:#A24A00;
-  --f:'Archivo',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:light}
+  --f:'Archivo','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 .in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -76,7 +78,7 @@ h1 em{font-style:normal;color:var(--orange)}
 #status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:8px;vertical-align:1px}
 #status.ok .dot{background:var(--ok)}#status.ok b{color:var(--ok)}#status b{color:var(--warn);font-weight:600}
 /* sections */
-section{padding-block:52px 8px}
+.in>section{padding-block:52px 8px}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--rule);padding-bottom:10px;margin-bottom:22px}
 h2{margin:0;font-weight:900;font-stretch:112%;font-size:clamp(24px,4.4vw,34px);line-height:1.05;letter-spacing:-.02em}
 .sh .mono{color:var(--grey);white-space:nowrap}
@@ -131,9 +133,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .links a span{font-family:var(--m);font-weight:500;color:var(--orange)}
 .links a:hover{color:var(--orange)}
 .links a.off{opacity:.4;pointer-events:none}
-footer{margin-top:64px;background:var(--ink);color:#B9B5AC}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:18px;font-family:var(--m);font-size:11.5px}
-footer b{color:var(--orange);font-weight:500}
+.sx-contact{margin-top:64px}
 @media (prefers-reduced-motion:reduce){.tk-wrap{transform:none}}
 </style>
 <style>[hidden]{display:none!important}</style>
@@ -141,63 +141,65 @@ footer b{color:var(--orange);font-weight:500}
 <body>
 
 
-<div class="mast"><div class="in">
-  <a href="../"><img src="../assets/labx-logo.png" alt="LabX Co home" width="89" height="30"></a>
-  <div class="mono"><a href="../#campaigns" style="text-decoration:none">Interactive marketing</a><br><b>Member sign-up games</b></div>
-</div></div>
+<header class="sx-head"><div class="sx-head-in">
+  <a class="sx-logo" href="/" aria-label="LabX Co home" data-zh-aria="LabX Co 首页"><img src="/assets/labx-logo.png" alt="LabX Co" width="77" height="26"></a>
+  <nav class="sx-nav" aria-label="Main" data-zh-aria="主菜单"><a href="/#work" data-zh="作品">Work</a><a href="/systems/" data-zh="定制系统">Systems</a><a href="/campaigns/" aria-current="page" data-zh="互动营销">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a><a href="#contact" data-zh="联系我们">Contact</a></nav>
+  <div class="sx-tools"><div class="sx-lang" role="group" aria-label="Language"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="zh" aria-pressed="false" lang="zh-Hans">中文</button></div><a class="sx-wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们">WhatsApp us</a></div>
+</div></header>
 
-<div class="ban"><img src="banner.jpg" width="1920" height="1072" alt="The three game heroes burst out of a cosmic kitchen: the chef with his tray of food, the winged bao bun, and the rocket ship firing at the Big Bun burger"></div>
+<div class="ban"><img src="banner.jpg" width="1920" height="1072" alt="The three game heroes burst out of a cosmic kitchen: the chef with his tray of food, the winged bao bun, and the rocket ship firing at the Big Bun burger" data-zh-alt="三款游戏的主角从宇宙厨房冲出来：端着食物托盘的厨师、长翅膀的包子，以及朝大汉堡开火的火箭"></div>
 
 <div class="in hero">
   <div>
-    <h1>Turn players into <em>members.</em></h1>
-    <p class="lede" id="intro">People will sign up for a prize when they won't fill in a form. Your customers play a one-minute game, join as members with their name and email, and get a welcome voucher in their inbox seconds later. Every new member lands in your Google Sheet, ready for your next promotion.</p>
+    <p class="mono" style="margin:0 0 16px"><a href="/campaigns/" style="text-decoration:none;color:var(--grey)" data-zh="← 互动营销">← Campaigns</a></p>
+    <h1 data-zh="把玩家变成<em>会员。</em>">Turn players into <em>members.</em></h1>
+    <p class="lede" id="intro" data-zh="人们不愿意填表格，但愿意为了奖品注册。你的客户玩一分钟小游戏，留下名字和电子邮件成为会员，几秒后就在邮箱里收到欢迎优惠券。每位新会员都会进入你的 Google 表格，随时可以用来做下一次促销。">People will sign up for a prize when they won't fill in a form. Your customers play a one-minute game, join as members with their name and email, and get a welcome voucher in their inbox seconds later. Every new member lands in your Google Sheet, ready for your next promotion.</p>
   </div>
 </div>
 
 <div class="in">
 <section>
-  <div class="sh"><h2>Three games that sign people up</h2><span class="mono">Tap one to play</span></div>
+  <div class="sh"><h2 data-zh="三款帮你招会员的游戏">Three games that sign people up</h2><span class="mono" data-zh="点击试玩">Tap one to play</span></div>
   <div class="games">
     <a class="g" href="snack-attack.html" data-preview="https://claude.ai/artifact/UckNsVaxRqn45pUcqwgi2h">
       <div class="v"><video src="thumbs/snack-attack.mp4" poster="thumbs/snack-attack.jpg" autoplay muted loop playsinline aria-label="Snack Attack in play"></video></div>
-      <div class="gt"><h3>Snack Attack</h3><p>A retro shooter. Blast three waves of junk-food invaders, then take on the Big Bun.</p><div class="meta"><span>About 60 s · drag</span><b>Play →</b></div></div>
+      <div class="gt"><h3>Snack Attack</h3><p data-zh="复古射击游戏。击退三波垃圾食物入侵者，再挑战大汉堡魔王。">A retro shooter. Blast three waves of junk-food invaders, then take on the Big Bun.</p><div class="meta"><span data-zh="约 60 秒 · 拖动">About 60 s · drag</span><b data-zh="试玩 →">Play →</b></div></div>
     </a>
     <a class="g" href="bao-bounce.html" data-preview="https://claude.ai/artifact/MrMffQYGHFrLsDkAKq5QNz">
       <div class="v"><video src="thumbs/bao-bounce.mp4" poster="thumbs/bao-bounce.jpg" autoplay muted loop playsinline aria-label="Bao Bounce in play"></video></div>
-      <div class="gt"><h3>Bao Bounce</h3><p>Tap to flap a bao bun through 30 stacks of steamer baskets.</p><div class="meta"><span>30 gaps · tap</span><b>Play →</b></div></div>
+      <div class="gt"><h3>Bao Bounce</h3><p data-zh="点击让包子飞过 30 层蒸笼。">Tap to flap a bao bun through 30 stacks of steamer baskets.</p><div class="meta"><span data-zh="30 关 · 点击">30 gaps · tap</span><b data-zh="试玩 →">Play →</b></div></div>
     </a>
     <a class="g" href="chef-catch.html" data-preview="https://claude.ai/artifact/6sNob53tYDUdb6kir1wqBG">
       <div class="v"><video src="thumbs/chef-catch.mp4" poster="thumbs/chef-catch.jpg" autoplay muted loop playsinline aria-label="Chef Catch in play"></video></div>
-      <div class="gt"><h3>Chef Catch</h3><p>Slide the chef to catch falling food on his tray. Dodge anything burnt.</p><div class="meta"><span>30 s · slide</span><b>Play →</b></div></div>
+      <div class="gt"><h3>Chef Catch</h3><p data-zh="移动厨师，用托盘接住掉下来的食物，避开烧焦的。">Slide the chef to catch falling food on his tray. Dodge anything burnt.</p><div class="meta"><span data-zh="30 秒 · 滑动">30 s · slide</span><b data-zh="试玩 →">Play →</b></div></div>
     </a>
   </div>
 </section>
 
 <section>
-  <div class="sh"><h2>From first game to member</h2><span class="mono">5 steps</span></div>
+  <div class="sh"><h2 data-zh="从第一次游戏到成为会员">From first game to member</h2><span class="mono" data-zh="5 个步骤">5 steps</span></div>
   <ol class="rc">
-    <li><div class="row"><b>Scan and play</b><i></i><span>30–60 s</span></div><p>The customer opens a game on their phone from a QR code on the table, a receipt or a social post.</p></li>
-    <li><div class="row"><b>Join as a member</b><i></i><span>1 short form</span></div><p>To claim their prize they enter a name and an email, and tick a consent box to hear from you.</p></li>
-    <li><div class="row"><b>Welcome voucher by email</b><i></i><span>seconds</span></div><p>The system checks they are a new member, gives the voucher its own number (LX-0001, LX-0002 and so on) and emails it from your business Gmail.</p></li>
-    <li><div class="row"><b>First visit as a member</b><i></i><span>staff page</span></div><p>They bring the voucher in. Staff type the code into the redemption page, which shows whose it is and marks it used.</p></li>
-    <li><div class="row"><b>Your member list grows</b><i></i><span>1 row each</span></div><p>Every new member is a row in your Google Sheet: name, email, when they joined, which game, and whether they came in.</p></li>
+    <li><div class="row"><b data-zh="扫码游玩">Scan and play</b><i></i><span data-zh="30–60 秒">30–60 s</span></div><p data-zh="客户用手机扫描桌上、收据或社交媒体贴文上的二维码，打开游戏。">The customer opens a game on their phone from a QR code on the table, a receipt or a social post.</p></li>
+    <li><div class="row"><b data-zh="加入会员">Join as a member</b><i></i><span data-zh="1 个简短表格">1 short form</span></div><p data-zh="领奖时填写名字和电子邮件，并勾选同意接收你的消息。">To claim their prize they enter a name and an email, and tick a consent box to hear from you.</p></li>
+    <li><div class="row"><b data-zh="电邮发送欢迎优惠券">Welcome voucher by email</b><i></i><span data-zh="几秒">seconds</span></div><p data-zh="系统确认是新会员后，给优惠券一个专属编号（LX-0001、LX-0002 等），并从你公司的 Gmail 发出。">The system checks they are a new member, gives the voucher its own number (LX-0001, LX-0002 and so on) and emails it from your business Gmail.</p></li>
+    <li><div class="row"><b data-zh="以会员身份第一次光临">First visit as a member</b><i></i><span data-zh="员工页面">staff page</span></div><p data-zh="客户带着优惠券来店。员工在兑换页面输入编号，系统显示是谁的，并标记为已使用。">They bring the voucher in. Staff type the code into the redemption page, which shows whose it is and marks it used.</p></li>
+    <li><div class="row"><b data-zh="会员名单越来越长">Your member list grows</b><i></i><span data-zh="每人 1 行">1 row each</span></div><p data-zh="每位新会员都是 Google 表格里的一行：名字、电子邮件、加入时间、玩了哪款游戏，以及是否已来店。">Every new member is a row in your Google Sheet: name, email, when they joined, which game, and whether they came in.</p></li>
   </ol>
 </section>
 
 <section>
-  <div class="sh"><h2>The fine print, built in</h2><span class="mono">Enforced by the system</span></div>
+  <div class="sh"><h2 data-zh="细则，系统自动把关">The fine print, built in</h2><span class="mono" data-zh="由系统执行">Enforced by the system</span></div>
   <ol class="fine">
-    <li><b>One sign-up per email.</b> Gmail tricks such as dots and “+tags” count as the same address, so your list stays clean. A repeat player gets their original voucher sent again.</li>
-    <li><b>A running number on every voucher.</b> Numbers are never reused, even if rows are deleted from the sheet.</li>
-    <li><b>Expires 30 days after issue.</b> The date is printed in the email and checked at redemption.</li>
-    <li><b>Single use.</b> Redeeming marks the row. A second attempt is refused.</li>
-    <li><b>Optional cap.</b> Set how many welcome vouchers a campaign gives out and the system stops there.</li>
+    <li data-zh="<b>每个电子邮件只能注册一次。</b>Gmail 的“加点”和“+标签”都算同一个地址，名单保持干净。重复玩的人会再次收到原来的优惠券。"><b>One sign-up per email.</b> Gmail tricks such as dots and “+tags” count as the same address, so your list stays clean. A repeat player gets their original voucher sent again.</li>
+    <li data-zh="<b>每张优惠券都有流水号。</b>即使从表格删除行，编号也不会重复使用。"><b>A running number on every voucher.</b> Numbers are never reused, even if rows are deleted from the sheet.</li>
+    <li data-zh="<b>发出后 30 天到期。</b>日期写在电邮里，兑换时也会检查。"><b>Expires 30 days after issue.</b> The date is printed in the email and checked at redemption.</li>
+    <li data-zh="<b>只能用一次。</b>兑换后会标记该行，第二次兑换会被拒绝。"><b>Single use.</b> Redeeming marks the row. A second attempt is refused.</li>
+    <li data-zh="<b>可设上限。</b>设定一个活动最多发出多少张欢迎优惠券，达到后系统自动停止。"><b>Optional cap.</b> Set how many welcome vouchers a campaign gives out and the system stops there.</li>
   </ol>
 </section>
 
 <section>
-  <div class="sh"><h2>Your member list</h2><span class="mono">Example rows</span></div>
+  <div class="sh"><h2 data-zh="你的会员名单">Your member list</h2><span class="mono" data-zh="示例">Example rows</span></div>
   <div class="sheet" tabindex="0" role="region" aria-label="Example rows from the voucher sheet"><table>
     <tr class="abc"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th></tr>
     <tr class="hd"><td class="n">1</td><th>No</th><th>Code</th><th>Tier</th><th>Reward</th><th>Name</th><th>Email</th><th>Game</th><th>Result</th><th>Issued</th><th>Expires</th><th>Email</th><th>Redeemed</th><th>Device</th></tr>
@@ -205,31 +207,51 @@ footer b{color:var(--orange);font-weight:500}
     <tr><td class="n">3</td><td>43</td><td class="code">LX-0043</td><td>BAO10</td><td>10% off your next order</td><td>Daniel Lim</td><td>daniel@example.com</td><td>Bao Bounce</td><td>17 gaps</td><td>16 Oct 2026 20:05</td><td>15 Nov 2026</td><td>Sent</td><td></td><td>Android · Chrome</td></tr>
     <tr><td class="n">4</td><td>44</td><td class="code">LX-0044</td><td>CATCH10</td><td>10% off your next order</td><td>Priya Nair</td><td>priya@example.com</td><td>Chef Catch</td><td>186 pts</td><td>16 Oct 2026 20:31</td><td>15 Nov 2026</td><td>Sent</td><td></td><td>iPhone · Safari</td></tr>
   </table></div>
-  <p class="cap">One row per member. Scroll sideways to see every column. Names and emails here are examples.</p>
+  <p class="cap" data-zh="每位会员一行。左右滑动可看到所有栏位。这里的名字和电邮都是示例。">One row per member. Scroll sideways to see every column. Names and emails here are examples.</p>
 </section>
 
 <section>
-  <div class="sh"><h2>Try it at the counter</h2><span class="mono">Live</span></div>
+  <div class="sh"><h2 data-zh="在柜台试试看">Try it at the counter</h2><span class="mono" data-zh="实时">Live</span></div>
   <div class="ct">
     <div>
-      <p>Sign yourself up without playing. It takes exactly the same path as a real member: new-member check, voucher number, welcome email, sheet row.</p>
+      <p data-zh="不用玩游戏也能直接注册。流程和真正的会员完全一样：新会员检查、优惠券编号、欢迎电邮、表格新行。">Sign yourself up without playing. It takes exactly the same path as a real member: new-member check, voucher number, welcome email, sheet row.</p>
       <p id="status" class="svc"><span class="dot"></span><span id="statusText">Checking the voucher service…</span></p>
       <form class="fld" id="testForm" novalidate>
         <input type="email" id="testEmail" placeholder="your@email.com" autocomplete="email" aria-label="Your email">
-        <button type="submit" id="testBtn">Sign me up</button>
+        <button type="submit" id="testBtn" data-zh="帮我注册">Sign me up</button>
       </form>
       <p id="testNote" aria-live="polite"></p>
     </div>
     <ul class="links">
-      <li><a class="off" id="sheetLink" href="#" target="_blank" rel="noopener">Open the Google Sheet <span>↗</span></a></li>
-      <li><a href="redeem.html">Staff redemption page <span>→</span></a></li>
-      <li><a href="https://wa.me/60143276578">Set this up for your business <span>↗</span></a></li>
+      <li><a class="off" id="sheetLink" href="#" target="_blank" rel="noopener" data-zh="打开 Google 表格 <span>↗</span>">Open the Google Sheet <span>↗</span></a></li>
+      <li><a href="redeem.html" data-zh="员工兑换页面 <span>→</span>">Staff redemption page <span>→</span></a></li>
+      <li><a href="https://wa.me/60143276578" data-zh="为你的生意设置这套系统 <span>↗</span>">Set this up for your business <span>↗</span></a></li>
     </ul>
   </div>
 </section>
 </div>
 
-<footer><div class="in"><span>Built by <b>LabX Co</b></span><a href="../" style="text-decoration:none">labxco.com</a></div></footer>
+<section id="contact" class="sx-contact" aria-labelledby="contact-h"><div class="sx-contact-in">
+  <div>
+    <h2 id="contact-h" data-zh="有想法？<br>我们帮你实现。">Have an idea?<br>Let's build it.</h2>
+    <p data-zh="告诉我们是什么在拖慢你的生意。我们会规划解决它的方案（软件、营销活动或 AI 助理），并给你清楚的范围和报价。免费咨询，不需承诺。">Tell us what's slowing your business down. We'll map the system that fixes it (software, campaign or AI agent) and send you a clear scope and quote. Free consult, no obligation.</p>
+    <div class="sx-ways"><a class="sx-btn wa" href="https://wa.me/60143276578" data-zh="WhatsApp 我们 →">WhatsApp us →</a><a class="line" href="tel:+60143276578"><span data-zh="致电">Call</span> 014-327 6578</a><a class="line" href="mailto:hello@labxco.com">hello@labxco.com</a></div>
+  </div>
+  <div class="sx-faq">
+    <p class="mono" style="color:#8a877f;margin:0 0 6px" data-zh="常见问题">Questions</p>
+    <details><summary data-zh="游戏能用我们的品牌吗？">Can the games use our brand?</summary><p data-zh="可以。角色、颜色、奖品和文字都可以换成你的品牌。">Yes. Characters, colours, prizes and wording are all made in your brand.</p></details>
+    <details><summary data-zh="会员资料归谁？">Who owns the member list?</summary><p data-zh="你。每位会员都进入你自己的 Google 表格。">You do. Every member goes into your own Google Sheet.</p></details>
+  </div>
+</div></section>
+
+<footer class="sx-foot">
+  <div class="sx-foot-logo" aria-hidden="true">LABX CO</div>
+  <div class="sx-foot-grid">
+    <nav class="sx-foot-links" aria-label="Footer" data-zh-aria="页脚"><a href="/" data-zh="首页">Home</a><a href="/#work" data-zh="作品">Work</a><a href="/systems/" data-zh="定制系统">Custom Systems</a><a href="/campaigns/" style="color:var(--ac)" data-zh="互动营销">Campaigns</a><a href="/labx-agent/" data-zh="AI 助理">AI Agents</a><a href="/flow/">LabX Flow</a></nav>
+    <a href="https://wa.me/60143276578" data-zh="聊聊吧 ↗">Let's talk ↗</a>
+  </div>
+  <div class="sx-foot-base"><span data-zh="© 2026 LabX Co · 为规模而生的系统">© 2026 LabX Co · Systems for scale</span><span data-zh="马来西亚 · 吉隆坡">Kuala Lumpur, Malaysia</span></div>
+</footer>
 
 <script>
 (function(){
