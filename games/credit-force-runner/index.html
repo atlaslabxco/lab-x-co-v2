@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#3aa0ff">
+<title>Credit Force Runner</title>
+<style>
+/* =========================================================
+   CREDIT FORCE RUNNER — single-file gate runner
+   Canvas draws the road; DOM draws the HUD and screens.
+   ========================================================= */
+:root{--ink:#fff;--deep:#14305c;--gold:#ffd23f;--gold-dk:#d39b00;--good:#2fd66b;--good-dk:#17a548;--bad:#ff4d5e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0d2a52}
+body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:var(--ink);
+  overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#app{position:relative;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:linear-gradient(#3aa0ff 0%,#cfeaff 30%,#cfeaff 100%)}
+#gl,#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{pointer-events:none}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:grid;gap:8px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.top{display:flex;align-items:center;gap:8px}
+.brand{font-weight:900;font-size:12px;line-height:1;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.brand b{display:block;font-size:17px;color:var(--gold)}
+.sp{flex:1}
+.pill{display:flex;align-items:center;gap:7px;background:rgba(10,30,70,.55);border-radius:999px;padding:5px 12px 5px 5px}
+.coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2 0 15%,var(--gold) 40%,var(--gold-dk));border:2px solid #fff;display:grid;place-items:center;font-size:12px;font-weight:900;color:#7a5200}
+.pill b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+.pill small{font-size:10px;font-weight:700;opacity:.85;margin-left:3px}
+.pulse{animation:pulse .45s}
+.ib{width:38px;height:38px;border-radius:50%;background:rgba(10,30,70,.55);font-size:16px;font-weight:900;display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px}
+.stat{background:rgba(10,30,70,.55);border-radius:14px;padding:6px 10px}
+.stat span{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.stat b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat.m b{color:var(--gold);font-size:22px}
+.stat.m.up b{color:#7dffad}.stat.m.down b{color:#ff9aa4}
+
+/* ---------- bottom: cash out ---------- */
+.bottom{position:absolute;left:0;right:0;bottom:0;padding:0 14px calc(env(safe-area-inset-bottom) + 14px);display:grid;gap:6px;text-align:center}
+.hint{font-size:12px;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.3);opacity:.95;min-height:16px}
+.cash{border-radius:20px;padding:13px 10px;font-weight:900;font-size:21px;line-height:1.05;background:var(--gold);color:#5a3a00;
+  box-shadow:0 7px 0 var(--gold-dk);transition:transform .08s,box-shadow .08s,filter .2s}
+.cash small{display:block;font-size:12px;font-weight:800;margin-top:3px}
+.cash:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gold-dk)}
+.cash[disabled]{filter:grayscale(.85) brightness(.8);cursor:default}
+.cash.live{animation:breathe 1s infinite}
+.rk{justify-self:end;border-radius:16px;padding:8px 14px;font-weight:900;font-size:14px;line-height:1.1;background:#ff7a1a;color:#fff;box-shadow:0 5px 0 #c2540a}
+.rk small{display:block;font-size:10px;font-weight:800}
+.rk[disabled]{filter:grayscale(.8) brightness(.85)}
+.rk.armed{background:#c2185b;box-shadow:0 5px 0 #8a0f3f;filter:none}
+.rk[hidden]{display:none}
+
+/* ---------- overlays ---------- */
+.ov{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(8,24,56,.6)}
+.ov[hidden]{display:none}
+.card{width:min(100%,380px);max-height:88dvh;overflow:auto;background:#fff;color:var(--deep);border-radius:26px;padding:22px 20px;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);animation:cardIn .4s cubic-bezier(.2,1.5,.4,1);touch-action:pan-y}
+.card h2{margin:0 0 4px;font-size:29px;font-weight:900;line-height:1.05}
+.card h3{margin:14px 0 6px;font-size:15px;font-weight:900;text-align:left}
+.card p{margin:6px 0;font-size:14px;line-height:1.4}
+.card ul{text-align:left;padding-left:18px;margin:6px 0;font-size:14px;line-height:1.45}
+.num{font-size:46px;font-weight:900;line-height:1;margin:10px 0 2px}
+.num.win{color:var(--good-dk)}.num.lose{color:#c2185b}
+.row{display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:6px 2px;border-bottom:1px dashed #dfe6f3}
+.stakes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.stakes button{border-radius:14px;padding:11px 0;font-weight:900;font-size:17px;background:#e9effa;color:var(--deep);box-shadow:0 4px 0 #cbd6ea}
+.stakes button.on{background:var(--gold);color:#5a3a00;box-shadow:0 4px 0 var(--gold-dk)}
+.stakes button[disabled]{opacity:.4}
+.load{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}
+.load button{border-radius:14px;padding:8px 4px;background:#e9effa;color:var(--deep);box-shadow:0 4px 0 #cbd6ea;line-height:1.15}
+.load svg{display:block;width:52px;height:22px;margin:0 auto 3px;fill:currentColor}
+.load button b{display:block;font-size:13px;font-weight:900}
+.load button small{display:block;font-size:10px;font-weight:700;opacity:.8;min-height:23px}
+.load button i{display:block;font-style:normal;font-size:13px;font-weight:900;color:#b06a00}
+.load button.on{background:var(--gold);color:#5a3a00;box-shadow:0 4px 0 var(--gold-dk)}
+.btn{display:block;width:100%;border-radius:18px;padding:14px 10px;font-weight:900;font-size:20px;line-height:1.05;margin-top:10px}
+.btn small{display:block;font-size:12px;font-weight:800;margin-top:3px}
+.btn.go{background:var(--good);color:#fff;box-shadow:0 6px 0 var(--good-dk);animation:breathe 1.5s infinite}
+.btn.alt{background:#e9effa;color:var(--deep);box-shadow:0 5px 0 #cbd6ea;font-size:16px}
+.btn:active{transform:translateY(4px)}
+.fine{font-size:11.5px!important;color:#7386a8}
+.tag{display:inline-block;padding:2px 8px;border-radius:8px;color:#fff;font-weight:900}
+.tag.g{background:var(--good-dk)}.tag.r{background:var(--bad)}
+
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes cardIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>   <!-- 3D world (Three.js) -->
+  <canvas id="cv"></canvas>   <!-- 2D overlay: numbers, tracers, particles (and the whole game if 3D is unavailable) -->
+
+  <div class="hud">
+    <div class="top">
+      <div class="brand">Credit<b>Force Runner</b></div><div class="sp"></div>
+      <div class="pill" id="balPill"><div class="coin">C</div><div><b id="bal">0</b><small>Credits</small></div></div>
+      <button class="ib" id="rulesBtn" aria-label="How to play">?</button>
+      <button class="ib" id="muteBtn" aria-label="Sound on or off">🔊</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Staked</span><b id="stake">0</b></div>
+      <div class="stat m" id="mStat"><span>Multiplier</span><b id="mult">x0.80</b></div>
+      <div class="stat"><span>Stage</span><b id="stageN">1</b></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="hint" id="hint"></div>
+    <button class="rk" id="rocketBtn" hidden></button>
+    <button class="cash" id="cashBtn" disabled>CASH OUT<small id="cashSub">—</small></button>
+  </div>
+
+  <div class="ov" id="ov"><div class="card" id="card"></div></div>
+</div>
+
+<!-- Three.js draws the 3D world. If it can't load, the game falls back to the flat 2D drawing. -->
+<script src="three.min.js"></script>
+<script>
+/* =========================================================
+   1. ECONOMY CONFIG — every balance number lives here
+   ========================================================= */
+const FORCE_PER_X  = 10;     // 10 force = x1.00
+const START_FORCE  = 8;      // every run starts at x0.80: you must grow before a cash-out pays
+const MAX_FORCE    = 500;    // x50 cap: the run cashes out by itself
+const START_BAL    = 1000;   // Credits for a new player
+const STAKES       = [10, 25, 50, 100];
+const REFILL       = 300;    // free top-up when you can't afford the smallest stake
+const EARLY_STAGES = 3;      // stages 1-3 use the generous table, later stages the tough one
+
+/* Outcome table for ONE stage, for a player who always picks the better lane.
+   Each row: [chance, lowest factor, highest factor]; the force is multiplied by a factor in that range.
+   The missing chance (1 - sum) is a WIPE-OUT stage: both lanes end the run.
+   Early stage average ≈ x1.04   → three stages lift x0.80 to about x0.90.
+   Late stage average  ≈ x0.98, then falling → carrying on past stage 3 loses on average. */
+const EARLY = [[.24, .55, .85], [.42, 1.0, 1.2], [.18, 1.2, 1.4], [.08, 1.4, 1.8], [.02, 2, 3]];   // wipe-out 6%
+const LATE  = [[.28, .55, .85], [.35, 1.0, 1.2], [.17, 1.2, 1.4], [.08, 1.4, 1.8], [.02, 2, 3]];   // wipe-out 10%
+const LATE_RAMP_FROM = 6;    // from the stage after this one, wipe-outs get more likely
+const LATE_WIPE_STEP = 0.02; // each stage moves 2% from the "small gain" row to wipe-out
+const LATE_WIPE_MAX  = 0.12; // ...up to 12% extra (22% wipe-out from stage 12)
+
+/* COMBAT. After the gate your squad shoots the charging horde: it kills (force at the start of the stage × firepower)
+   enemies before contact. Every enemy that still reaches the squad takes down one soldier.
+   WEAPONS are a loadout bought with Credits before each run; the price is a share of the stake.
+   The stage generator ignores the loadout (hordes are sized for the free rifle), so a weapon is a real advantage.
+   The edge is kept by PRICE: each item costs more Credits than it brings back on average. Check with simulate(). */
+const RIFLE_FP = 0.5;
+const WEAPONS = {
+  rifle: { name: 'Rifle',       fp: RIFLE_FP, ammo: Infinity, price: 0,   note: 'Standard fire' },
+  mg:    { name: 'Machine gun', fp: 0.58,     ammo: 3,        price: .35, note: 'More kills for 3 stages' },
+};
+const ROCKET = { price: .25, blast: .2 };   // one rocket per run: kills (force at the start of the stage × blast) enemies at once
+const killsFor = (F, fp) => Math.ceil(F * fp);
+/* What a lane leaves you with: gate result minus the enemies that survive your fire (and the rocket, if used). */
+const laneResult = (L, K, blast = 0) => Math.max(0, L.after - Math.max(0, L.horde - K - blast));
+
+/* =========================================================
+   2. STAGE GENERATOR — this is where the edge is made
+   ========================================================= */
+const rnd  = (a, b) => a + Math.random() * (b - a);
+const rint = (a, b) => Math.floor(rnd(a, b + 1));
+const sround = x => Math.floor(x) + (Math.random() < x - Math.floor(x) ? 1 : 0);   // unbiased rounding
+
+/* Pick the force factor of the best lane for stage k (0 = wipe-out). */
+function pickFactor(k) {
+  const rows = (k <= EARLY_STAGES ? EARLY : LATE).map(r => r.slice());
+  if (k > LATE_RAMP_FROM) rows[1][0] -= Math.min(LATE_WIPE_MAX, LATE_WIPE_STEP * (k - LATE_RAMP_FROM));
+  let u = Math.random();
+  for (const [p, lo, hi] of rows) { if (u < p) return rnd(lo, hi); u -= p; }
+  return 0;
+}
+
+/* Build one lane (a gate, then an enemy group) that turns force F into `result` (0 = the lane ends the run).
+   `juicy` lanes prefer the big green labels, so a tempting x3 gate can hide a heavy enemy group: the trap lanes. */
+function makeLane(F, result, juicy) {
+  const opts = [{ l: '×3', A: F * 3, w: juicy ? 6 : 1 }, { l: '×2', A: F * 2, w: juicy ? 6 : 2 }];
+  if (F % 2 === 0) opts.push({ l: '×1.5', A: F * 1.5, w: juicy ? 4 : 2 }, { l: '÷2', A: F / 2, w: juicy ? 0 : 1 });
+  const up = rint(1, Math.max(2, Math.round(F * .5))), dn = rint(1, Math.max(1, Math.floor(F * .4)));
+  opts.push({ l: '+' + up, A: F + up, w: juicy ? 2 : 4 });
+  if (F - dn >= 1) opts.push({ l: '−' + dn, A: F - dn, w: juicy ? 0 : 2 });
+  let ok = opts.filter(o => o.w > 0 && (result === 0 ? true : o.A - result >= 1));
+  let g;
+  if (ok.length) {                                  // weighted pick among the gates that can reach the result
+    let u = Math.random() * ok.reduce((s, o) => s + o.w, 0);
+    g = ok.find(o => (u -= o.w) < 0) || ok[0];
+  } else {                                          // no stock gate fits: make an exact +n / −n gate
+    const e = rint(1, Math.max(1, Math.round(F * .3))), d = result + e - F;
+    g = d === 0 ? { l: '+1', A: F + 1 } : { l: (d > 0 ? '+' : '−') + Math.abs(d), A: F + d };
+  }
+  const enemy = result === 0 ? g.A + rint(0, Math.ceil(g.A * .4)) : g.A - result;
+  return { label: g.l, good: g.A > F, after: g.A, enemy, result };
+}
+
+/* Build stage k for a squad of force F: two lanes, one better than the other. */
+function genStage(F, k) {
+  const best = sround(F * pickFactor(k));           // 0 means both lanes wipe the squad out
+  let worse = 0;
+  if (best > 1 && Math.random() > .35) worse = Math.min(best - 1, Math.floor(best * rnd(.3, .85)));
+  const a = makeLane(F, best, Math.random() < .35), b = makeLane(F, worse, Math.random() < .7);
+  const K = killsFor(F, RIFLE_FP);                  // `enemy` = soldiers lost with the rifle; the horde is that plus the rifle's kills
+  a.horde = a.enemy + K; b.horde = b.enemy + K;
+  return Math.random() < .5 ? { lanes: [a, b], best: 0 } : { lanes: [b, a], best: 1 };
+}
+
+/* Developer tool: measure the return (Credits returned ÷ Credits spent on stake + loadout).
+   In the browser console: simulate(200000, 3)  or  simulate(200000, 4, { weapon: 'mg', rocket: true, useBelow: .6 })
+   policy = number → cash out after that many stages; or a function (force, stagesCleared, rocketLeft) → true to cash out.
+   useBelow: fire the rocket in the first stage that would otherwise leave less than this share of the force. */
+function simulate(runs = 100000, policy = 3, load = {}) {
+  const w = WEAPONS[load.weapon || 'rifle'], cost = 1 + w.price + (load.rocket ? ROCKET.price : 0), thr = load.useBelow == null ? .6 : load.useBelow;
+  let back = 0, wipes = 0, big = 0;
+  const stop = typeof policy === 'function' ? policy : (F, n) => n >= policy;
+  for (let r = 0; r < runs; r++) {
+    let F = START_FORCE, n = 0, rocket = !!load.rocket;
+    while (F > 0 && F < MAX_FORCE) {
+      const s = genStage(F, n + 1), K = killsFor(F, n < w.ammo ? w.fp : RIFLE_FP);
+      let res = Math.max(laneResult(s.lanes[0], K), laneResult(s.lanes[1], K));
+      if (rocket && res < F * thr) { const B = Math.ceil(F * ROCKET.blast); res = Math.max(laneResult(s.lanes[0], K, B), laneResult(s.lanes[1], K, B)); rocket = false; }
+      F = res; n++; if (F > 0 && stop(F, n, rocket)) break;
+    }
+    F = Math.min(F, MAX_FORCE); if (F <= 0) wipes++; if (F >= 80) big++;
+    back += F / FORCE_PER_X;
+  }
+  return { rtp: +(back / runs / cost * 100).toFixed(1) + '%', wipedOut: +(wipes / runs * 100).toFixed(1) + '%', x8plus: +(big / runs * 100).toFixed(2) + '%' };
+}
+
+/* =========================================================
+   3. STATE
+   ========================================================= */
+const KEY = 'credit-force-runner-v1';
+let save = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.balance === 'number') return s; } catch (e) {}
+  return { balance: START_BAL, best: 0, runs: 0, staked: 0, returned: 0, stake: 25, muted: false }; })();
+if (!WEAPONS[save.weapon]) save.weapon = 'rifle';
+const loadCost = stake => Math.ceil(stake * WEAPONS[save.weapon].price) + (save.rocket ? Math.ceil(stake * ROCKET.price) : 0);
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+
+let G = null;            // the current run (null on the menu)
+let demoPos = 0;         // road scroll on the menu
+const GATE_AT = 30, ENEMY_AT = 50, STAGE_LEN = 56, SAFE_LEN = 36;   // distances inside one stage
+
+function newRun(stake, cost) {
+  return { stake, cost, weapon: save.weapon, ammo: WEAPONS[save.weapon].ammo, rocket: save.rocket ? 1 : 0, armed: false, boom: 0, fight: 0, F: START_FORCE, shownF: START_FORCE, k: 1, cleared: 0, pos: 0, lane: 0, px: -1,
+    line: 12, safeFrom: -5, st: null, gateDone: false, enemyDone: false, over: false, peak: START_FORCE };
+}
+const FIGHT_RANGE = 18, CHARGE = 1.5;  // shooting starts this far from the horde; the horde's charge speed
+const curFp = () => G.ammo > 0 ? WEAPONS[G.weapon].fp : RIFLE_FP;
+/* enemies of lane i still standing right now: shots land one by one as the horde charges, a rocket lands at once */
+function hordeLeft(i) { const L = G.st.lanes[i]; if (i !== G.lane || !G.gateDone) return L.horde;
+  return Math.max(0, L.horde - Math.floor(G.st.K * G.fight) - G.boom); }
+const figs = i => { const L = G.st.lanes[i]; return Math.ceil(hordeLeft(i) / L.horde * Math.min(L.horde, BLOB.length)); };   // soldiers to draw for a horde
+const multOf = F => F / FORCE_PER_X;
+const payout = () => Math.floor(G.stake * multOf(G.F));
+const canCash = () => G && !G.over && !G.st && G.cleared >= 1;
+
+/* =========================================================
+   4. DOM + HUD
+   ========================================================= */
+let R3 = null;           // the 3D renderer (section 8b), or null when the game runs in flat 2D
+const $ = s => document.querySelector(s);
+const app = $('#app'), cv = $('#cv'), cx = cv.getContext('2d'), ov = $('#ov'), card = $('#card');
+let W = 0, H = 0;
+function resize() { const d = Math.min(2, devicePixelRatio || 1); W = app.clientWidth; H = app.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); if (R3) R3.size(); }
+addEventListener('resize', resize); resize();
+const full = n => Math.round(n).toLocaleString('en-US');
+function bump(sel) { const el = $(sel); el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+
+function hud() {
+  $('#bal').textContent = full(save.balance);
+  $('#muteBtn').textContent = save.muted ? '🔇' : '🔊';
+  const btn = $('#cashBtn'), rb = $('#rocketBtn');
+  rb.hidden = !(G && !G.over && (G.rocket > 0 || G.armed));
+  if (!rb.hidden) { rb.disabled = G.armed || !G.st || G.enemyDone; rb.classList.toggle('armed', G.armed);
+    rb.innerHTML = G.armed ? 'ROCKET ARMED<small>Fires in this battle</small>' : `🚀 ROCKET<small>${G.st ? 'Blasts ' + G.st.B + ' enemies' : 'Use in a battle'}</small>`; }
+  if (!G) { $('#stake').textContent = '—'; $('#mult').textContent = 'x' + multOf(START_FORCE).toFixed(2); $('#stageN').textContent = '1';
+    btn.disabled = true; btn.classList.remove('live'); $('#cashSub').textContent = '—'; $('#hint').textContent = ''; return; }
+  const m = multOf(G.F);
+  $('#stake').textContent = full(G.stake);
+  $('#mult').textContent = 'x' + m.toFixed(2);
+  $('#mStat').className = 'stat m ' + (m > 1 ? 'up' : m < 1 ? 'down' : '');
+  $('#stageN').textContent = G.k;
+  const ok = canCash();
+  btn.disabled = !ok; btn.classList.toggle('live', ok);
+  $('#cashSub').textContent = G.over ? '—' : ok ? `Take ${full(payout())} Credits` : G.st ? 'Locked during battle' : 'Clear stage 1 first';
+  $('#hint').textContent = G.over ? '' : G.st ? (G.gateDone ? 'FIRE!' : `◀ Pick a lane ▶  Your guns drop ${G.st.K} before contact`) : (ok ? 'SAFE ZONE: cash out or keep running' : 'Get ready…') + (G.weapon !== 'rifle' && G.ammo > 0 ? `  ·  ${WEAPONS[G.weapon].name}: ${G.ammo} left` : '');
+}
+
+/* =========================================================
+   5. SOUND — tiny WebAudio synth
+   ========================================================= */
+let ac = null;
+function unlock() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume(); }
+function tone(f, d = .12, type = 'sine', v = .12, f2 = null, delay = 0) {
+  if (!ac || save.muted) return;
+  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .03);
+}
+const sfx = {
+  lane: () => tone(520, .05, 'triangle', .06),
+  good: big => { tone(440, .14, 'triangle', .14, 880); if (big) [660, 880, 1175].forEach((f, i) => tone(f, .16, 'square', .05, null, .05 + i * .06)); },
+  bad:  () => tone(300, .22, 'sawtooth', .07, 110),
+  shot: () => tone(rnd(700, 1000), .035, 'square', .035, 260),
+  launch: () => tone(260, .32, 'sawtooth', .08, 950),
+  boom: () => { tone(90, .45, 'sawtooth', .16, 30); tone(240, .25, 'square', .08, 60); },
+  hit:  () => { tone(180, .12, 'square', .08, 90); tone(90, .15, 'sine', .12, 50); },
+  wipe: () => { tone(260, .5, 'sawtooth', .08, 50); tone(110, .5, 'sine', .12, 40, .05); },
+  safe: () => tone(880, .1, 'sine', .08, 1320),
+  cash: big => (big ? [784, 988, 1175, 1568, 1976] : [784, 988, 1175]).forEach((f, i) => tone(f, .26, 'triangle', .1, null, i * .09)),
+};
+
+/* =========================================================
+   6. JUICE — particles, floating text, shake (all on the canvas)
+   ========================================================= */
+let parts = [], floats = [], shakeT = 0, shakeP = 0;
+function burst(x, y, colors, n = 18, power = 6, star = false) {
+  for (let i = 0; i < n; i++) { const a = Math.random() * 7, s = power * (.3 + Math.random());
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, g: .25, life: 0, max: 30 + Math.random() * 25, size: 3 + Math.random() * 5, c: colors[i % colors.length], star: star && i % 2 }); }
+}
+function confetti(n = 110) { const c = ['#ffd23f', '#2fd66b', '#ff5fa2', '#4cc9f0', '#fff'];
+  for (let i = 0; i < n; i++) parts.push({ x: Math.random() * W, y: -20 - Math.random() * H * .4, vx: rnd(-1.5, 1.5), vy: rnd(2, 5), g: .04, life: 0, max: 170, size: rnd(5, 10), c: c[i % 5], conf: true, rot: Math.random() * 6 }); }
+function floatText(x, y, text, color = '#fff', size = 30) { floats.push({ x, y, text, color, size, life: 0, max: 60 }); }
+function shake(p) { shakeT = 18; shakeP = p; }
+
+/* =========================================================
+   7. WORLD → SCREEN  (simple one-point perspective)
+   ========================================================= */
+const DEPTH = 9;
+const scaleAt = z => DEPTH / (DEPTH + z);
+function proj(x, z) { if (R3) return R3.P(x, z); const s = scaleAt(z), hor = H * .2, base = H * .76; return { x: W / 2 + x * W * .23 * s, y: hor + (base - hor) * s, s }; }
+const ZNEAR = -2.6, ZFAR = 120;
+
+function drawFigure(x, y, s, body, hat, t, gun = 0) {   // one little soldier: legs, body, head, helmet, gun (-1 aims up the road, 1 down)
+  const u = 13 * s, leg = Math.sin(t) * u * .5;
+  if (gun) { cx.strokeStyle = '#1f2937'; cx.lineWidth = Math.max(1.5, u * .26); cx.lineCap = 'round';
+    cx.beginPath(); cx.moveTo(x + u * .45, y - u * 1.5); cx.lineTo(x + u * .45, y - u * 1.5 + gun * u * 1.1); cx.stroke(); }
+  cx.strokeStyle = body; cx.lineWidth = Math.max(1.5, u * .34); cx.lineCap = 'round';
+  cx.beginPath(); cx.moveTo(x - u * .2, y - u * .9); cx.lineTo(x - u * .2 + leg, y); cx.moveTo(x + u * .2, y - u * .9); cx.lineTo(x + u * .2 - leg, y); cx.stroke();
+  cx.fillStyle = body; cx.beginPath(); cx.ellipse(x, y - u * 1.5, u * .55, u * .8, 0, 0, 7); cx.fill();
+  cx.fillStyle = '#ffd9b8'; cx.beginPath(); cx.arc(x, y - u * 2.55, u * .5, 0, 7); cx.fill();
+  cx.fillStyle = hat; cx.beginPath(); cx.arc(x, y - u * 2.7, u * .56, Math.PI, 0); cx.fill();
+}
+/* squad offsets: a tidy blob that grows with the count */
+const BLOB = Array.from({ length: 40 }, (_, i) => { const r = .125 * Math.sqrt(i), a = i * 2.4; return [Math.cos(a) * r, Math.sin(a) * r * 1.9]; });
+function drawSquad(x, z, n, body, hat, t, gun = 0) {
+  const c = Math.min(n, BLOB.length), order = BLOB.slice(0, c).sort((p, q) => q[1] - p[1]);
+  for (const [ox, oz] of order) { const p = proj(x + ox, z + oz); drawFigure(p.x, p.y, p.s, body, hat, t + ox * 9 + oz * 5, gun); }
+}
+function label(text, x, y, size, fill, stroke = '#0e2a55') {
+  cx.font = `900 ${Math.round(size)}px ui-rounded,"Segoe UI",system-ui,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.lineJoin = 'round'; cx.lineWidth = Math.max(3, size * .22); cx.strokeStyle = stroke; cx.strokeText(text, x, y); cx.fillStyle = fill; cx.fillText(text, x, y);
+}
+function quad(x1, z1, x2, z2, fill) {              // a flat road-surface strip between two depths
+  const a = proj(x1, z1), b = proj(x2, z1), c = proj(x2, z2), d = proj(x1, z2);
+  cx.fillStyle = fill; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.lineTo(c.x, c.y); cx.lineTo(d.x, d.y); cx.fill();
+}
+
+/* =========================================================
+   8. DRAW
+   ========================================================= */
+function draw(t) {
+  const pos = G ? G.pos : demoPos, hor = H * .2;
+  cx.save();
+  if (shakeT > 0) { cx.translate(rnd(-1, 1) * shakeP * shakeT / 18, rnd(-1, 1) * shakeP * shakeT / 18); }
+  // sky + sea
+  let g = cx.createLinearGradient(0, 0, 0, hor); g.addColorStop(0, '#3aa0ff'); g.addColorStop(1, '#bfe6ff'); cx.fillStyle = g; cx.fillRect(-20, -20, W + 40, hor + 20);
+  g = cx.createLinearGradient(0, hor, 0, H); g.addColorStop(0, '#2a7fd6'); g.addColorStop(1, '#0f4f9c'); cx.fillStyle = g; cx.fillRect(-20, hor, W + 40, H);
+  cx.fillStyle = 'rgba(255,255,255,.14)'; for (let i = 0; i < 9; i++) { const y = hor + 14 + i * i * 7 + (t * 6 % 12); cx.fillRect((i * 97 + t * 8) % (W + 80) - 60, y, 46, 2.5); }
+  // bridge: side rails, road, lane dashes
+  quad(-2.5, ZNEAR, 2.5, ZFAR, '#7d8794'); quad(-2.2, ZNEAR, 2.2, ZFAR, '#c9cdd3');
+  for (let z = -((pos) % 6); z < 90; z += 6) if (z > ZNEAR) quad(-.04, z, .04, Math.max(ZNEAR, z + 2.4) , 'rgba(255,255,255,.75)');
+  for (let z = -((pos) % 12); z < 100; z += 12) { if (z < ZNEAR) continue;         // bridge posts
+    for (const sx of [-2.5, 2.5]) { const p = proj(sx, z); cx.fillStyle = '#5c6672'; cx.fillRect(p.x - 4 * p.s, p.y - 70 * p.s, 8 * p.s, 70 * p.s); } }
+
+  if (G) {
+    // safe zone strip (green) from the end of the last battle to the next stage line
+    const z1 = Math.max(ZNEAR, G.safeFrom - pos), z2 = (G.st ? G.st.line : G.line) - pos;
+    if (z2 > ZNEAR && !G.st) { quad(-2.2, z1, 2.2, z2, 'rgba(47,214,107,.38)');
+      const p = proj(0, z2); cx.fillStyle = '#fff'; cx.fillRect(p.x - 2.2 * W * .23 * p.s, p.y - 3 * p.s, 4.4 * W * .23 * p.s, 6 * p.s);
+      if (z2 > 3) label('BATTLE AHEAD', p.x, p.y - 26 * p.s, Math.max(11, 30 * p.s), '#fff'); }
+    const st = G.st;
+    if (st) {
+      const zg = st.line + GATE_AT - pos, ze = st.line + ENEMY_AT - pos;
+      // centre fence: lanes are locked between the gate and the enemy
+      const f1 = Math.max(ZNEAR, zg), f2 = st.line + ENEMY_AT + 2 - pos;
+      if (f2 > ZNEAR) { const a = proj(0, f1), b = proj(0, f2); cx.strokeStyle = '#4b5563'; cx.lineWidth = Math.max(2, 5 * a.s);
+        cx.beginPath(); cx.moveTo(a.x, a.y - 26 * a.s); cx.lineTo(b.x, b.y - 26 * b.s); cx.stroke();
+        for (let z = f2; z > f1; z -= 2) { const p = proj(0, z); cx.fillStyle = '#4b5563'; cx.fillRect(p.x - 2.5 * p.s, p.y - 28 * p.s, 5 * p.s, 28 * p.s); } }
+      // enemies (far), then gates (near)
+      // the horde charges: it covers the ground 1.5x faster than the road scrolls, and thins out during the firefight
+      if (!G.enemyDone && ze > ZNEAR) st.lanes.forEach((L, i) => { const x = i ? 1 : -1, zw = ze * CHARGE, mine = i === G.lane && G.fight > 0;
+        const left = hordeLeft(i);
+        drawSquad(x, zw, figs(i), '#e23a48', '#b3202d', t * 16, 1);
+        const p = proj(x, zw); label(String(left), p.x, p.y - 66 * p.s, Math.max(15, 44 * p.s), '#fff', '#8f1320');
+        if (mine) { const a = proj(G.px, .3);                       // tracers both ways + muzzle flashes
+          for (let k = 0; k < (G.ammo > 0 && G.weapon === 'mg' ? 9 : 5); k++) { const ours = true, ox = rnd(-.3, .3) * W * .23, oy = rnd(-8, 8);
+            cx.strokeStyle = ours ? 'rgba(255,230,90,.95)' : 'rgba(255,90,90,.9)'; cx.lineWidth = ours ? 3 : 2.5; cx.lineCap = 'round';
+            const f = Math.random(), g2 = Math.min(1, f + .22), x1 = a.x + ox * a.s, y1 = a.y - 34, x2 = p.x + ox * p.s, y2 = p.y - 26 * p.s + oy;
+            cx.beginPath(); cx.moveTo(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f); cx.lineTo(x1 + (x2 - x1) * g2, y1 + (y2 - y1) * g2); cx.stroke(); }
+          cx.fillStyle = 'rgba(255,240,150,.9)'; cx.beginPath(); cx.arc(a.x + rnd(-22, 22), a.y - 46, rnd(4, 9), 0, 7); cx.fill();
+          cx.fillStyle = 'rgba(255,170,120,.9)'; cx.beginPath(); cx.arc(p.x + rnd(-18, 18) * p.s, p.y - 14 * p.s, rnd(3, 7) * Math.max(.5, p.s), 0, 7); cx.fill(); } });
+      if (!G.gateDone && zg > ZNEAR) st.lanes.forEach((L, i) => { const x = i ? 1.08 : -1.08, p = proj(x, zg), w = W * .23 * .98 * p.s, h = 120 * p.s;
+        cx.fillStyle = L.good ? 'rgba(47,214,107,.62)' : 'rgba(255,77,94,.62)'; cx.fillRect(p.x - w, p.y - h, w * 2, h);
+        cx.fillStyle = L.good ? '#17a548' : '#c22434'; cx.fillRect(p.x - w - 4 * p.s, p.y - h - 6 * p.s, 8 * p.s, h + 6 * p.s); cx.fillRect(p.x + w - 4 * p.s, p.y - h - 6 * p.s, 8 * p.s, h + 6 * p.s);
+        cx.fillRect(p.x - w, p.y - h - 6 * p.s, w * 2, 7 * p.s);
+        label(L.label, p.x, p.y - h * .5, Math.max(17, 62 * p.s), '#fff', L.good ? '#0d6b2c' : '#8f1320'); });
+    }
+    // the player's squad + force number
+    if (!G.over || G.F > 0) { const shown = Math.max(0, Math.round(G.shownF));
+      drawSquad(G.px, 0, Math.max(1, shown), '#2f7bff', '#27c267', t * 13, -1);
+      const p = proj(G.px, 0); label(String(shown), p.x, p.y - 84, 30, '#fff', '#1747b0'); }
+  } else { drawSquad(Math.sin(t * .8) * .9, 0, 8, '#2f7bff', '#27c267', t * 13, -1); }
+
+  drawFx(); cx.restore();
+  if (shakeT > 0) shakeT--;
+}
+/* particles + floating text (shared by the 2D and 3D renderers) */
+function drawFx() {
+  parts = parts.filter(q => { q.life++; if (q.life > q.max) return false; q.vy += q.g; q.x += q.vx; q.y += q.vy;
+    cx.globalAlpha = q.conf ? 1 : 1 - (q.life / q.max) ** 2; cx.fillStyle = q.c;
+    if (q.conf) { q.rot += .2; cx.save(); cx.translate(q.x, q.y); cx.rotate(q.rot); cx.fillRect(-q.size / 2, -q.size / 3, q.size, q.size * .66); cx.restore(); }
+    else { cx.beginPath(); cx.arc(q.x, q.y, q.size, 0, 7); cx.fill(); } return true; });
+  cx.globalAlpha = 1;
+  floats = floats.filter(f => { f.life++; if (f.life > f.max) return false; const k = f.life / f.max, pop = Math.min(1, f.life / 8);
+    cx.globalAlpha = k < .7 ? 1 : 1 - (k - .7) / .3; label(f.text, f.x, f.y - k * 70, f.size * (.6 + .4 * pop) * (1 + .25 * Math.max(0, 1 - f.life / 14)), f.color); return true; });
+  cx.globalAlpha = 1;
+}
+
+/* =========================================================
+   8b. 3D RENDERER (Three.js)
+   The game logic never touches this: it only reads G each frame.
+   World units: one soldier is about 1 unit tall; game x * LX and game z map to 3D x and -z.
+   Soldiers are drawn with instanced meshes (one draw call per body part), so 120 soldiers stay fast on phones.
+   ========================================================= */
+const LX = 1.3, RW = 3.0;                         // lane spacing and half road width in 3D units
+function init3D() {
+  if (!window.THREE) return;
+  try {
+    const T = THREE, renderer = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+    const scene = new T.Scene(); scene.fog = new T.Fog(0xcfeaff, 38, 118);
+    const cam = new T.PerspectiveCamera(52, 1, .1, 400);
+    scene.add(new T.HemisphereLight(0xffffff, 0x6f8fb3, .62));
+    const sun = new T.DirectionalLight(0xffffff, .5); sun.position.set(-5, 12, 7); scene.add(sun);
+    const lam = (c, o) => new T.MeshLambertMaterial(Object.assign({ color: c }, o));
+    const bas = (c, o) => new T.MeshBasicMaterial(Object.assign({ color: c }, o));
+    const add = (geo, mat, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); scene.add(m); return m; };
+    const inst = (geo, mat, n) => { const m = new T.InstancedMesh(geo, mat, n); m.frustumCulled = false; scene.add(m); return m; };
+
+    // ---- the bridge and the sea
+    const sea = add(new T.PlaneGeometry(700, 700), lam(0x1f77d0), 0, -8, -150); sea.rotation.x = -Math.PI / 2;
+    add(new T.BoxGeometry(RW * 2 + 1, .8, 320), lam(0xb4bac4), 0, -.4, -130);
+    for (const s of [-1, 1]) add(new T.BoxGeometry(.4, .8, 320), lam(0x7d8794), s * (RW + .3), .4, -130);
+    const dashes = inst(new T.BoxGeometry(.16, .02, 2.4), bas(0xffffff), 22);
+    const posts = inst(new T.BoxGeometry(.28, 2.4, .28), lam(0x5c6672), 22);
+    const towers = [0, 1].map(() => { const g = new T.Group(), m = lam(0x8a94a3);
+      for (const s of [-1, 1]) { const p = new T.Mesh(new T.BoxGeometry(1.1, 26, 1.1), m); p.position.set(s * (RW + 1.2), 5, 0); g.add(p); }
+      const b = new T.Mesh(new T.BoxGeometry(RW * 2 + 3.5, 1, 1.1), m); b.position.y = 14; g.add(b); scene.add(g); return g; });
+    const strip = add(new T.PlaneGeometry(1, 1), bas(0x2fd66b, { transparent: true, opacity: .42, depthWrite: false }), 0, .02, 0); strip.rotation.x = -Math.PI / 2;
+    const line = add(new T.BoxGeometry(RW * 2, .06, .4), bas(0xffffff));
+    const fence = add(new T.BoxGeometry(.14, .9, 1), lam(0x4b5563), 0, .45, 0);
+
+    // ---- the two gates: posts, top bar, glass panel and a number painted on a canvas texture
+    const gates = [-1, 1].map(s => { const g = new T.Group(); g.position.x = s * 1.4;
+      const pm = lam(0x17a548), panel = new T.Mesh(new T.PlaneGeometry(2.6, 2.3), bas(0x2fd66b, { transparent: true, opacity: .55, side: T.DoubleSide, depthWrite: false }));
+      panel.position.y = 1.25; g.add(panel);
+      for (const q of [-1, 1]) { const p = new T.Mesh(new T.CylinderGeometry(.13, .13, 2.7, 10), pm); p.position.set(q * 1.33, 1.35, 0); g.add(p); }
+      const bar = new T.Mesh(new T.BoxGeometry(2.9, .22, .26), pm); bar.position.y = 2.6; g.add(bar);
+      const c = document.createElement('canvas'); c.width = 256; c.height = 160;
+      const tex = new T.CanvasTexture(c), txt = new T.Mesh(new T.PlaneGeometry(2.5, 1.55), new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }));
+      txt.position.set(0, 1.25, .06); g.add(txt); scene.add(g);
+      return { g, panel, pm, c, tex, txt }; });
+    function setGate(o, Ln) {
+      o.panel.material.color.set(Ln.good ? 0x2fd66b : 0xff4d5e); o.pm.color.set(Ln.good ? 0x17a548 : 0xc22434);
+      const k = o.c.getContext('2d'); k.clearRect(0, 0, 256, 160); k.font = '900 112px ui-rounded,"Segoe UI",system-ui,sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle';
+      k.lineJoin = 'round'; k.lineWidth = 22; k.strokeStyle = Ln.good ? '#0d6b2c' : '#8f1320'; k.strokeText(Ln.label, 128, 86); k.fillStyle = '#fff'; k.fillText(Ln.label, 128, 86);
+      o.tex.needsUpdate = true;
+    }
+
+    // ---- rocket gear: the launcher on the lead soldier's shoulder, the flying rocket and the fireball
+    const part = (geo, mat, rx, z) => { const m = new T.Mesh(geo, mat); m.rotation.x = rx; m.position.z = z; return m; };
+    const tube = new T.Group(); tube.add(part(new T.CylinderGeometry(.11, .11, 1.05, 10), lam(0x4d5d2a), Math.PI / 2, 0), part(new T.ConeGeometry(.13, .32, 10), lam(0xd23a2a), -Math.PI / 2, -.66)); scene.add(tube);
+    const rocket = new T.Group(); rocket.add(part(new T.CylinderGeometry(.1, .1, .6, 10), lam(0xf3f4f6), Math.PI / 2, 0), part(new T.ConeGeometry(.12, .3, 10), lam(0xd23a2a), -Math.PI / 2, -.44),
+      part(new T.ConeGeometry(.13, .55, 8), bas(0xffa726), Math.PI / 2, .55)); scene.add(rocket);
+    tube.scale.setScalar(1.5); rocket.scale.setScalar(2.4);
+    const blast = add(new T.SphereGeometry(1, 16, 12), bas(0xff8a1a, { transparent: true, opacity: .8, depthWrite: false }));
+
+    // ---- the soldiers: body, head, helmet, two legs, two arms, gun and a soft shadow
+    const N = 124, white = () => lam(0xffffff);
+    const A = { body: inst(new T.CylinderGeometry(.2, .17, .46, 10), white(), N), head: inst(new T.SphereGeometry(.15, 12, 10), lam(0xffd9b8), N),
+      helm: inst(new T.SphereGeometry(.185, 12, 8, 0, 6.3, 0, 1.6), white(), N), leg: inst(new T.BoxGeometry(.15, .42, .15), white(), N * 2),
+      arm: inst(new T.BoxGeometry(.11, .36, .11), white(), N * 2), gun: inst(new T.BoxGeometry(.08, .09, .6), lam(0x1f2937), N),
+      mg: inst(new T.BoxGeometry(.14, .15, .9), lam(0x0f172a), 44), drum: inst(new T.CylinderGeometry(.14, .14, .13, 10), lam(0x475569), 44),   // machine gun + ammo drum
+      flash: inst(new T.SphereGeometry(.14, 6, 5), bas(0xffe066, { transparent: true, opacity: .9, depthWrite: false }), 44),                    // muzzle flashes
+      shad: inst(new T.CircleGeometry(.32, 12), bas(0x000000, { transparent: true, opacity: .16, depthWrite: false }), N) };
+    const M0 = new T.Matrix4(), L = new T.Matrix4(), O = new T.Matrix4(), M = new T.Matrix4(), col = new T.Color(), qt = new T.Quaternion(), eu = new T.Euler(), v = new T.Vector3(), sc = new T.Vector3();
+    let n = 0, nG = 0, nM = 0, nF = 0, heavy = false, firing = false, tilt = 0;   // heavy: this squad carries machine guns; firing: draw muzzle flashes;                                          // tilt: a shot soldier falls backwards
+    // place one body part: soldier matrix × move to the joint × rotate at the joint × move down the limb
+    const put = (mesh, i, tx, ty, tz, rx, oy) => { L.makeRotationX(rx); L.setPosition(tx, ty, tz); M.copy(M0).multiply(L); if (oy) { O.makeTranslation(0, oy, 0); M.multiply(O); } mesh.setMatrixAt(i, M); };
+    function soldier(x, z, s, ry, ph, bodyC, helmC) {
+      if (n >= N) return;
+      const bob = Math.abs(Math.sin(ph)) * .07, sw = Math.sin(ph) * .95;      // run cycle: legs swing, body bobs
+      eu.set(-tilt, ry, 0); qt.setFromEuler(eu); M0.compose(v.set(x, 0, z), qt, sc.set(s, s, s));
+      put(A.leg, n * 2, -.09, .42, 0, sw, -.21); put(A.leg, n * 2 + 1, .09, .42, 0, -sw, -.21);
+      put(A.body, n, 0, .64 + bob, 0, -.16, 0); put(A.head, n, 0, 1.0 + bob, -.04, 0, 0); put(A.helm, n, 0, 1.04 + bob, -.04, 0, 0);
+      put(A.arm, n * 2, -.25, .84 + bob, 0, 1.25 + sw * .08, -.18); put(A.arm, n * 2 + 1, .25, .84 + bob, 0, 1.25 - sw * .08, -.18);
+      if (heavy && nM < 44) { put(A.mg, nM, .13, .7 + bob, -.5, 0, 0); put(A.drum, nM, .13, .57 + bob, -.42, 0, 0); nM++; } else put(A.gun, nG++, .13, .72 + bob, -.42, 0, 0);
+      if (firing && nF < 44 && Math.random() < (heavy ? .65 : .3)) put(A.flash, nF++, .13, .73 + bob, heavy ? -1.02 : -.78, 0, 0);
+      L.makeRotationX(-Math.PI / 2); L.setPosition(x, .03, z); O.makeScale(s, s, s); L.multiply(O); A.shad.setMatrixAt(n, L);
+      col.set(bodyC); A.body.setColorAt(n, col); A.arm.setColorAt(n * 2, col); A.arm.setColorAt(n * 2 + 1, col);
+      col.multiplyScalar(.72); A.leg.setColorAt(n * 2, col); A.leg.setColorAt(n * 2 + 1, col);
+      col.set(helmC); A.helm.setColorAt(n, col); n++;
+    }
+    // a squad: soldiers pop in (scale 0 → 1) when the count grows and shrink away when it drops
+    function squad(gx, gz, count, scl, ry, t, bodyC, helmC, k, die) {
+      for (let i = 0; i < BLOB.length; i++) { scl[i] += ((i < count ? 1 : 0) - scl[i]) * (die ? k * .45 : k); if (scl[i] < .03) continue;
+        const [ox, oz] = BLOB[i], s = scl[i]; tilt = die ? (1 - s) * 1.5 : 0;
+        soldier((gx + ox) * LX, -(gz + (ry ? -oz : oz)), die ? .86 * Math.min(1, s * 2.2) : .86 * s * (1.3 - .3 * s), ry, t + i * 1.7, bodyC, helmC); }
+      tilt = 0;
+    }
+
+    const pS = new Float32Array(BLOB.length), eS = [new Float32Array(BLOB.length), new Float32Array(BLOB.length)], pv = new T.Vector3();
+    let lastT = 0, shownStage = null, popT = 0;
+    /* game position → screen pixels (for the 2D overlay); s is about 1 next to the squad */
+    const P = (x, z, y = 0) => { pv.set(x * LX, y, -z).project(cam); const sx = (pv.x + 1) / 2 * W, sy = (1 - pv.y) / 2 * H;
+      pv.set(x * LX, y + 1, -z).project(cam); return { x: sx, y: sy, s: Math.abs(sy - (1 - pv.y) / 2 * H) / 36 }; };
+    function size() { renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+
+    function render(t) {
+      const dt = Math.min(.05, t - lastT || 0), k = Math.min(1, dt * 12); lastT = t;
+      const pos = G ? G.pos : demoPos, sh = shakeT > 0 ? shakeP * shakeT / 18 * .025 : 0;
+      cam.position.set(rnd(-1, 1) * sh, 10.5 + rnd(-1, 1) * sh, 12); cam.lookAt(0, 0, -7);
+      for (let i = 0; i < 22; i++) {                                    // scroll the lane dashes and rail posts
+        L.makeTranslation(0, .01, -(i * 6 - pos % 6 - 6)); dashes.setMatrixAt(i, L);
+        L.makeTranslation((i % 2 ? 1 : -1) * (RW + .3), 1.9, -((i >> 1) * 12 - pos % 12 - 6)); posts.setMatrixAt(i, L); }
+      dashes.instanceMatrix.needsUpdate = posts.instanceMatrix.needsUpdate = true;
+      towers.forEach((g, i) => g.position.z = -(i * 90 + 40 - pos % 90));
+      n = nG = nM = nF = 0; tube.visible = rocket.visible = blast.visible = false; strip.visible = line.visible = fence.visible = false; gates.forEach(o => o.g.visible = false);
+      if (G) {
+        const st = G.st, z2 = (st ? st.line : G.line) - pos, z1 = Math.max(-9, G.safeFrom - pos);
+        if (!st && z2 > -9) { strip.visible = line.visible = true; strip.scale.set(RW * 2, z2 - z1, 1); strip.position.z = -(z1 + z2) / 2; line.position.set(0, .03, -z2); }
+        if (st) {
+          if (shownStage !== st) { shownStage = st; st.lanes.forEach((Ln, i) => setGate(gates[i], Ln)); eS[0].fill(1); eS[1].fill(1); popT = 0; }
+          const zg = st.line + GATE_AT - pos, ze = st.line + ENEMY_AT - pos, f1 = Math.max(-9, zg), f2 = ze + 2;
+          if (f2 > f1) { fence.visible = true; fence.scale.z = f2 - f1; fence.position.z = -(f1 + f2) / 2; }
+          if (G.gateDone) popT += dt;
+          gates.forEach((o, i) => {                                      // gates breathe; the one you run through pops and fades
+            const pop = G.gateDone ? (i === G.lane ? popT / .2 : 2) : 0; if (pop >= 1) return;
+            const s = 1 + pop * .45 + (G.gateDone ? 0 : Math.sin(t * 5 + i * 2) * .025);
+            o.g.visible = true; o.g.position.z = -zg; o.g.scale.set(s, s, s); o.panel.material.opacity = .55 * (1 - pop); o.txt.material.opacity = 1 - pop; });
+          if (!G.enemyDone) st.lanes.forEach((Ln, i) => squad(i ? 1 : -1, ze * CHARGE, figs(i), eS[i], Math.PI, t * 16, 0xe23a48, 0x9c1826, k, true));
+        }
+        if (!G.over || G.F > 0) { heavy = G.weapon === 'mg' && G.ammo > 0; firing = !!st && G.fight > 0 && hordeLeft(G.lane) > 0;
+          squad(G.px, 0, Math.max(1, Math.round(G.shownF)), pS, 0, t * 13, 0x2f7bff, 0x27c267, k); heavy = firing = false; } else pS.fill(0);
+        const zw = st ? Math.max(0, st.line + ENEMY_AT - pos) * CHARGE : 0, tx = (G.lane ? 1 : -1) * LX;
+        if (!G.over && (G.rocket > 0 || G.armed)) { tube.visible = true; tube.position.set(G.px * LX + .24, 1.2 + Math.abs(Math.sin(t * 13)) * .06, .1); }
+        if (G.rk) { const u = Math.min(1, G.rk.t); rocket.visible = true;
+          rocket.position.set(G.px * LX + (tx - G.px * LX) * u, 1.2 + Math.sin(u * Math.PI) * 1.7, -.6 + (.6 - zw) * u); rocket.rotation.x = (.5 - u) * .9; }
+        if (G.blastT > 0) { const s = .5 + (1 - G.blastT) * 3.4; blast.visible = true; blast.scale.set(s, s, s); blast.material.opacity = G.blastT * .85; blast.position.set(G.blastX * LX, .8, -(G.blastZ - pos)); }
+      } else squad(Math.sin(t * .8) * .9, 0, 8, pS, 0, t * 13, 0x2f7bff, 0x27c267, k);
+      for (const key in A) { const m = A[key]; m.count = key === 'leg' || key === 'arm' ? n * 2 : key === 'gun' ? nG : key === 'mg' || key === 'drum' ? nM : key === 'flash' ? nF : n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+      renderer.render(scene, cam);
+    }
+    R3 = { P, size, render }; size();
+  } catch (err) { R3 = null; $('#gl').style.display = 'none'; }      // no WebGL: stay in 2D
+}
+
+/* One frame in 3D: render the world, then draw numbers, tracers and effects on the 2D overlay. */
+function draw3D(t) {
+  R3.render(t);
+  cx.clearRect(0, 0, W, H);
+  if (G) {
+    const pos = G.pos, st = G.st;
+    if (!st) { const z2 = G.line - pos; if (z2 > 4) { const p = R3.P(0, z2, 1.2); label('BATTLE AHEAD', p.x, p.y, Math.max(11, 26 * p.s), '#fff'); } }
+    if (st && !G.enemyDone) { const ze = st.line + ENEMY_AT - pos;
+      st.lanes.forEach((Ln, i) => { const x = i ? 1 : -1, zw = ze * CHARGE, mine = i === G.lane && G.fight > 0;
+        const left = hordeLeft(i), p = R3.P(x, zw, 2.2);
+        if (left > 0) label(String(left), p.x, p.y, Math.max(15, 38 * p.s), '#fff', '#8f1320');
+        if (mine) { const a = R3.P(G.px, .8, .75), b = R3.P(x, zw - .8, .75);        // tracers both ways + muzzle flashes
+          for (let k = 0; k < (G.ammo > 0 && G.weapon === 'mg' ? 11 : 6); k++) { const ours = true, o1 = rnd(-50, 50) * a.s, o2 = rnd(-50, 50) * b.s, f = Math.random(), g2 = Math.min(1, f + .25);
+            const x1 = a.x + o1, x2 = b.x + o2; cx.strokeStyle = ours ? 'rgba(255,232,90,.95)' : 'rgba(255,96,96,.9)'; cx.lineWidth = ours ? 3 : 2.5; cx.lineCap = 'round';
+            cx.beginPath(); cx.moveTo(x1 + (x2 - x1) * f, a.y + (b.y - a.y) * f); cx.lineTo(x1 + (x2 - x1) * g2, a.y + (b.y - a.y) * g2); cx.stroke(); }
+          cx.fillStyle = 'rgba(255,240,150,.9)'; cx.beginPath(); cx.arc(a.x + rnd(-45, 45) * a.s, a.y, rnd(4, 9), 0, 7); cx.fill();
+          cx.fillStyle = 'rgba(255,170,120,.9)'; cx.beginPath(); cx.arc(b.x + rnd(-40, 40) * b.s, b.y, rnd(3, 7) * Math.max(.5, b.s), 0, 7); cx.fill(); } });
+    }
+    if (!G.over || G.F > 0) { const p = R3.P(G.px, 0, 2.5); label(String(Math.max(0, Math.round(G.shownF))), p.x, p.y, 30, '#fff', '#1747b0'); }
+  }
+  drawFx(); if (shakeT > 0) shakeT--;
+}
+
+/* =========================================================
+   9. GAME LOOP
+   ========================================================= */
+/* The rocket reaches the horde: its kills land at once. */
+function rocketHit() {
+  const st = G.st, L = st.lanes[G.lane], ze = Math.max(0, st.line + ENEMY_AT - G.pos), w = proj(G.lane ? 1 : -1, ze * CHARGE);
+  G.rk = null; G.boom = Math.min(st.B, Math.max(0, L.horde - Math.floor(st.K * G.fight)));
+  G.blastT = 1; G.blastX = G.lane ? 1 : -1; G.blastZ = G.pos + ze * CHARGE;          // where the fireball is drawn
+  burst(w.x, w.y - 30 * w.s, ['#ff7a1a', '#ffd23f', '#fff', '#e23a48'], 60, 11); floatText(w.x, w.y - 60, 'BOOM −' + G.boom, '#ffb14a', 40); sfx.boom(); shake(14); hud();
+}
+function update(dt) {
+  if (!G) { demoPos += 9 * dt; return; }
+  if (G.over || !ov.hidden) return;                       // paused while a screen (rules) is open
+  const speed = 15 + Math.min(G.k - 1, 8) * .5;
+  G.pos += speed * dt;
+  G.px += ((G.lane ? 1 : -1) - G.px) * Math.min(1, dt * 14);
+  G.shownF += (G.F - G.shownF) * Math.min(1, dt * 10);
+  if (G.blastT > 0) G.blastT = Math.max(0, G.blastT - dt * 2.4);
+  const me = proj(G.px, 0);
+
+  if (!G.st && G.pos >= G.line) {                         // cross the line: the next battle appears, cash-out locks
+    G.st = Object.assign(genStage(G.F, G.k), { line: G.line, K: killsFor(G.F, curFp()), B: Math.ceil(G.F * ROCKET.blast) }); G.gateDone = G.enemyDone = false; G.boom = 0; hud();
+  }
+  const st = G.st; if (!st) return;
+  const L = st.lanes[G.lane];
+  if (!G.gateDone && G.pos >= st.line + GATE_AT) {        // through the gate
+    G.gateDone = true; const before = G.F; G.F = L.after;
+    const up = G.F > before;
+    floatText(me.x, me.y - 110, L.label, up ? '#7dffad' : '#ff9aa4', up ? 46 : 38);
+    burst(me.x, me.y - 40, up ? ['#2fd66b', '#fff', '#ffd23f'] : ['#ff4d5e', '#ffb3ba'], up ? 30 : 16, up ? 8 : 5);
+    up ? sfx.good(G.F >= before * 2) : sfx.bad(); if (G.F >= before * 2) shake(8); bump('#mStat'); hud();
+  }
+  // shooting: from the gate until contact your squad fires and enemies drop one by one
+  const ze = st.line + ENEMY_AT - G.pos, w = proj(G.lane ? 1 : -1, Math.max(0, ze) * CHARGE);
+  G.fight = G.gateDone && !G.enemyDone ? Math.max(0, Math.min(1, 1 - ze / FIGHT_RANGE)) : 0;
+  if (G.fight > 0 && !G.enemyDone) {
+    if (G.armed && G.fight > .12) { G.armed = false; G.rocket = 0; G.rk = { t: 0 }; sfx.launch(); hud(); }   // launch
+    if (G.rk) {                                            // the rocket flies in an arc, trailing smoke, then hits
+      G.rk.t += dt / .34; const u = Math.min(1, G.rk.t), q = proj(G.px + ((G.lane ? 1 : -1) - G.px) * u, Math.max(0, ze) * CHARGE * u);
+      burst(q.x, q.y - (40 + Math.sin(u * Math.PI) * 60) * q.s, ['#e5e7eb', '#cbd5e1'], 2, 1.2);
+      if (G.rk.t >= 1) rocketHit();
+    }
+    const left = hordeLeft(G.lane);
+    if (G.lastLeft != null && left < G.lastLeft) burst(w.x + rnd(-30, 30) * w.s, w.y - 20 * w.s, ['#e23a48', '#ffb3ba', '#fff'], 4, 4);   // a kill
+    G.lastLeft = left;
+    G.shotT = (G.shotT || 0) - dt;
+    if (G.shotT <= 0 && left > 0) { G.shotT = G.ammo > 0 && G.weapon === 'mg' ? .04 : .075; sfx.shot(); }
+  } else G.lastLeft = null;
+  if (G.gateDone && !G.enemyDone && G.pos >= st.line + ENEMY_AT) {   // contact: every survivor takes down one soldier
+    if (G.armed) { G.armed = false; G.rocket = 0; G.rk = { t: 1 }; } if (G.rk) rocketHit();   // a late rocket still lands
+    const surv = Math.max(0, L.horde - st.K - G.boom);
+    G.enemyDone = true; G.fight = 0; G.F = Math.max(0, G.F - surv); G.shownF = G.F;
+    if (surv === 0) { floatText(me.x, me.y - 110, 'HORDE DESTROYED', '#7dffad', 30); burst(me.x, me.y - 120, ['#ffd23f', '#fff', '#2fd66b'], 26, 7); sfx.good(false); }
+    else { floatText(me.x, me.y - 110, '−' + surv, '#ff9aa4', 40); burst(me.x, me.y - 60, ['#e23a48', '#fff', '#ffb3ba'], 26, 7); sfx.hit(); shake(6); }
+    G.peak = Math.max(G.peak, G.F); bump('#mStat'); hud();
+    if (G.F <= 0) return wipeOut();
+  }
+  if (G.enemyDone && G.pos >= st.line + STAGE_LEN) {       // battle over: safe zone, cash-out unlocks
+    G.cleared++; G.k++; G.safeFrom = st.line + STAGE_LEN; G.line = G.safeFrom + SAFE_LEN; G.st = null; G.armed = false;
+    if (G.weapon !== 'rifle' && G.ammo > 0 && --G.ammo === 0) floatText(W / 2, H * .5, 'OUT OF AMMO: back to the rifle', '#ffd9a0', 18);
+    sfx.safe(); floatText(W / 2, H * .42, `STAGE ${G.cleared} CLEAR`, '#ffd23f', 30); hud();
+    if (G.F >= MAX_FORCE) { G.F = MAX_FORCE; cashOut(true); }
+  }
+}
+let last = 0;
+function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; update(dt); R3 ? draw3D(now / 1000) : draw(now / 1000); requestAnimationFrame(frame); }
+
+/* =========================================================
+   10. RUN FLOW — start, cash out, wipe-out
+   ========================================================= */
+function startRun() {
+  const stake = save.stake, cost = loadCost(stake);            // the loadout is paid on top of the stake and is never returned
+  if (save.balance < stake + cost) return;
+  save.balance -= stake + cost; save.staked += stake + cost; save.runs++; persist();
+  G = newRun(stake, cost); parts = []; floats = []; ov.hidden = true; bump('#balPill'); hud();
+  floatText(W / 2, H * .45, 'GROW YOUR FORCE!', '#fff', 28);
+}
+function cashOut(maxed) {
+  if (!G || G.over || (!maxed && !canCash())) return;
+  const win = payout(), m = multOf(G.F), net = win - G.stake - G.cost;
+  G.over = true; save.balance += win; save.returned += win; save.best = Math.max(save.best, m); persist();
+  const p = proj(G.px, 0); burst(p.x, p.y - 40, ['#ffd23f', '#fff', '#2fd66b'], 46, 10);
+  floatText(W / 2, H * .4, '+' + full(win), '#ffd23f', 52); sfx.cash(m >= 2); if (m >= 1.5) { confetti(m >= 3 ? 180 : 100); shake(8); }
+  bump('#balPill'); hud();
+  setTimeout(() => showResult({ title: maxed ? 'MAX FORCE!' : m >= 3 ? 'HUGE RUN!' : net > 0 ? 'Nice run!' : net === 0 ? 'Even run' : 'Safe exit', win, m, net }), 900);
+}
+function wipeOut() {
+  G.over = true; persist();
+  const p = proj(G.px, 0); burst(p.x, p.y - 40, ['#2f7bff', '#27c267', '#fff'], 50, 9); sfx.wipe(); shake(12);
+  floatText(W / 2, H * .4, 'WIPED OUT', '#ff9aa4', 44); hud();
+  setTimeout(() => showResult({ title: 'Squad wiped out', win: 0, m: 0, net: -G.stake - G.cost }), 1000);
+}
+
+/* =========================================================
+   11. SCREENS — menu, result, rules
+   ========================================================= */
+function stakeButtons() { return `<div class="stakes">${STAKES.map(s => `<button data-stake="${s}" class="${save.stake === s ? 'on' : ''}" ${save.balance < s ? 'disabled' : ''}>${s}</button>`).join('')}</div>`; }
+/* little pictures for the loadout picker */
+const ICONS = {
+  rifle: '<svg viewBox="0 0 52 22"><rect x="6" y="8" width="30" height="4" rx="1"/><rect x="34" y="9" width="14" height="2"/><path d="M2 8h8v4l-3 8H3l2-8H2z"/><path d="M20 12h5l-1 7h-4z"/><rect x="24" y="5" width="6" height="2"/></svg>',
+  mg: '<svg viewBox="0 0 52 22"><rect x="6" y="6" width="28" height="6" rx="1"/><rect x="32" y="7" width="18" height="3"/><rect x="48" y="6" width="3" height="5"/><path d="M2 6h7v6l-3 7H3l1-7H2z"/><circle cx="20" cy="15" r="5"/><path d="M38 10l5 10h-2l-4-8zM36 10l-3 10h2l3-8z"/></svg>',
+  rocket: '<svg viewBox="0 0 52 22"><rect x="4" y="9" width="26" height="7" rx="2"/><path d="M30 6h8l8 6-8 6h-8z"/><path d="M12 16h5l-1 5h-4z"/><path d="M4 10L0 7v11l4-3z" opacity=".6"/></svg>',
+};
+function loadoutButtons() {
+  const c = p => Math.ceil(save.stake * p);
+  return `<p style="font-weight:800;margin:12px 0 0">Loadout <span class="fine">(paid each run, on top of the stake)</span></p><div class="load">
+    ${Object.entries(WEAPONS).map(([id, w]) => `<button data-weapon="${id}" class="${save.weapon === id ? 'on' : ''}">${ICONS[id]}<b>${w.name}</b><small>${w.note}</small><i>${w.price ? '+' + c(w.price) : 'Free'}</i></button>`).join('')}
+    <button data-rocket="1" class="${save.rocket ? 'on' : ''}">${ICONS.rocket}<b>Rocket</b><small>One big blast per run</small><i>+${c(ROCKET.price)}</i></button></div>`;
+}
+let reShow = null;       // redraws the open screen after a stake / loadout change
+function playButtons(again) {
+  if (save.balance < STAKES[0]) return `<button class="btn go" data-act="refill">FREE REFILL<small>+${REFILL} Credits</small></button>`;
+  if (save.balance < save.stake) save.stake = STAKES.filter(s => s <= save.balance).pop();
+  if (save.balance < save.stake + loadCost(save.stake)) { save.weapon = 'rifle'; save.rocket = false; }
+  const cost = loadCost(save.stake);
+  return `<p style="font-weight:800;margin:12px 0 0">Credits to stake</p>${stakeButtons()}${loadoutButtons()}
+    <button class="btn go" data-act="start">${again ? 'RUN AGAIN' : 'START RUN'}<small>${cost ? `Stake ${save.stake} + loadout ${cost} = ${save.stake + cost} Credits` : `Stake ${save.stake} Credits`}</small></button>`;
+}
+function showMenu() {
+  G = null; hud(); ov.hidden = false; reShow = showMenu;
+  card.innerHTML = `<h2>Credit Force Runner</h2>
+    <p>Pick a lane, shoot down the horde, and cash out before a battle wipes you out.</p>
+    ${save.best ? `<p class="fine">Best multiplier: x${save.best.toFixed(2)}</p>` : ''}
+    ${playButtons(false)}<button class="btn alt" data-act="rules">How to play</button>`;
+}
+function showResult(r) {
+  const peak = multOf(G.peak);
+  hud(); ov.hidden = false; reShow = () => showResult(r);
+  card.innerHTML = `<h2>${r.title}</h2>
+    <div class="num ${r.net >= 0 ? 'win' : 'lose'}">${r.net >= 0 ? '+' : '−'}${full(Math.abs(r.net))}</div><p style="font-weight:800;margin-top:0">Credits this run</p>
+    <div class="row"><span>Staked</span><span>${full(G.stake)}</span></div>
+    ${G.cost ? `<div class="row"><span>Loadout</span><span>${full(G.cost)}</span></div>` : ''}
+    <div class="row"><span>Cashed out</span><span>${r.win ? `${full(r.win)} (x${r.m.toFixed(2)})` : '—'}</span></div>
+    <div class="row"><span>Stages cleared</span><span>${G.cleared}</span></div>
+    <div class="row"><span>Highest multiplier</span><span>x${peak.toFixed(2)}</span></div>
+    ${r.win === 0 && peak > 1 ? `<p class="fine">You were at x${peak.toFixed(2)}. Cashing out in a safe zone keeps it.</p>` : ''}
+    ${playButtons(true)}<button class="btn alt" data-act="menu">Back</button>`;
+}
+function showRules() {
+  const ret = save.staked ? Math.round(save.returned / save.staked * 100) + '%' : '—';
+  ov.hidden = false;
+  card.innerHTML = `<h2>How to play</h2>
+    <ul>
+      <li>Choose how many Credits to stake. Your squad starts with <b>${START_FORCE} force = x${multOf(START_FORCE).toFixed(2)}</b>. Every ${FORCE_PER_X} force is x1.00.</li>
+      <li>Each stage has two lanes. <b>Tap the left or right side</b> (or swipe, or use the arrow keys) to pick one.</li>
+      <li>A lane has a gate, then an enemy horde charging at you. <span class="tag g">Green</span> gates grow your force, <span class="tag r">red</span> gates shrink it.</li>
+      <li>After the gate your squad opens fire. The hint shows how many enemies your guns drop before contact. <b>Every enemy that still reaches you takes down one soldier.</b></li>
+      <li>Once you pass a gate you're locked in that lane. A big green gate can hide a big horde: do the sum!</li>
+      <li><b>Loadout:</b> the Machine gun drops more enemies for ${WEAPONS.mg.ammo} stages. The Rocket blasts a chunk of one horde: tap ROCKET during a battle, before contact. A loadout is paid each run and is not returned.</li>
+      <li>After each battle you reach a <b>safe zone</b>. There you can <b>Cash Out</b>: staked Credits × multiplier, rounded down.</li>
+      <li>If your force reaches 0, the run ends and the staked Credits are gone.</li>
+      <li>Stages get tougher the further you go. Force is capped at x${MAX_FORCE / FORCE_PER_X}.</li>
+    </ul>
+    <h3>Good to know</h3>
+    <p style="text-align:left">Over many runs this game gives back <b>less than you spend</b>: about 90% at best, and less the longer you push on. Weapons make a run safer, but they cost more Credits than they bring back on average. Your own record so far: ${save.runs} runs, ${full(save.staked)} spent, ${full(save.returned)} returned (${ret}).</p>
+    <button class="btn go" data-act="${G && !G.over ? 'resume' : 'menu'}">GOT IT</button>
+    <p class="fine">Credits are play-only points for this game. They can't be bought, sold or exchanged.</p>`;
+}
+
+/* =========================================================
+   12. INPUT
+   ========================================================= */
+function setLane(l) { if (!G || G.over || !ov.hidden) return; if (G.st && G.gateDone && !G.enemyDone) return;   // locked behind the fence
+  if (G.lane !== l) { G.lane = l; sfx.lane(); } }
+let downX = null;
+cv.addEventListener('pointerdown', e => { unlock(); downX = e.clientX; const r = cv.getBoundingClientRect(); setLane(e.clientX - r.left < r.width / 2 ? 0 : 1); });
+cv.addEventListener('pointermove', e => { if (downX == null) return; const d = e.clientX - downX; if (Math.abs(d) > 28) { setLane(d > 0 ? 1 : 0); downX = e.clientX; } });
+addEventListener('pointerup', () => downX = null);
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'a') setLane(0); if (e.key === 'ArrowRight' || e.key === 'd') setLane(1); if (e.key === ' ') cashOut(); });
+$('#cashBtn').addEventListener('click', () => { unlock(); cashOut(); });
+$('#rocketBtn').addEventListener('click', () => { unlock(); if (!G || G.over || !G.st || G.enemyDone || G.armed || G.rocket < 1) return; G.armed = true; sfx.lane(); hud(); });
+$('#rulesBtn').addEventListener('click', () => { unlock(); if (G && !G.over && G.st) return; showRules(); });
+$('#muteBtn').addEventListener('click', () => { save.muted = !save.muted; persist(); unlock(); sfx.lane(); hud(); });
+card.addEventListener('click', e => {
+  const b = e.target.closest('[data-act],[data-stake],[data-weapon],[data-rocket]'); if (!b) return; unlock();
+  if (b.dataset.stake || b.dataset.weapon || b.dataset.rocket) {          // stake / loadout change: apply it if affordable, then redraw
+    const old = [save.stake, save.weapon, save.rocket];
+    if (b.dataset.stake) save.stake = +b.dataset.stake; if (b.dataset.weapon) save.weapon = b.dataset.weapon; if (b.dataset.rocket) save.rocket = !save.rocket;
+    if (save.stake + loadCost(save.stake) > save.balance) [save.stake, save.weapon, save.rocket] = old; else sfx.lane();
+    persist(); const y = card.scrollTop; if (reShow) reShow(); card.scrollTop = y; return; }
+  switch (b.dataset.act) {
+    case 'start':  startRun(); break;
+    case 'menu':   showMenu(); break;
+    case 'rules':  showRules(); break;
+    case 'resume': ov.hidden = true; break;
+    case 'refill': save.balance += REFILL; persist(); sfx.cash(false); bump('#balPill'); showMenu(); break;
+  }
+});
+
+/* =========================================================
+   13. BOOT
+   ========================================================= */
+init3D();
+showMenu();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
