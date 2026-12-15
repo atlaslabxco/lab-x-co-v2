@@ -77,6 +77,13 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .load button b{display:block;font-size:13px;font-weight:900}
 .load button small{display:block;font-size:10px;font-weight:700;opacity:.8;min-height:23px}
 .load button i{display:block;font-style:normal;font-size:13px;font-weight:900;color:#b06a00}
+.load.two{grid-template-columns:1fr 1fr}
+.load.one{grid-template-columns:1fr}
+.load button{position:relative}
+.load button u{position:absolute;top:6px;right:9px;text-decoration:none;font-weight:900;font-size:15px}
+.load button.no{opacity:.55}
+.load button.no i{color:#c2185b}
+.warn{color:#c2185b!important;font-weight:800;font-size:13px!important}
 .load button.on{background:var(--gold);color:#5a3a00;box-shadow:0 4px 0 var(--gold-dk)}
 .btn{display:block;width:100%;border-radius:18px;padding:14px 10px;font-weight:900;font-size:20px;line-height:1.05;margin-top:10px}
 .btn small{display:block;font-size:12px;font-weight:800;margin-top:3px}
@@ -697,17 +704,25 @@ const ICONS = {
   mg: '<svg viewBox="0 0 52 22"><rect x="6" y="6" width="28" height="6" rx="1"/><rect x="32" y="7" width="18" height="3"/><rect x="48" y="6" width="3" height="5"/><path d="M2 6h7v6l-3 7H3l1-7H2z"/><circle cx="20" cy="15" r="5"/><path d="M38 10l5 10h-2l-4-8zM36 10l-3 10h2l3-8z"/></svg>',
   rocket: '<svg viewBox="0 0 52 22"><rect x="4" y="9" width="26" height="7" rx="2"/><path d="M30 6h8l8 6-8 6h-8z"/><path d="M12 16h5l-1 5h-4z"/><path d="M4 10L0 7v11l4-3z" opacity=".6"/></svg>',
 };
+let loadNote = '';       // shown once under the loadout: why the last tap changed nothing
+/* Loadout picker: one gun (rifle or machine gun) plus an optional rocket. Both can be taken together.
+   A choice the balance can't cover is dimmed and says how many Credits are missing. */
 function loadoutButtons() {
-  const c = p => Math.ceil(save.stake * p);
-  return `<p style="font-weight:800;margin:12px 0 0">Loadout <span class="fine">(paid each run, on top of the stake)</span></p><div class="load">
-    ${Object.entries(WEAPONS).map(([id, w]) => `<button data-weapon="${id}" class="${save.weapon === id ? 'on' : ''}">${ICONS[id]}<b>${w.name}</b><small>${w.note}</small><i>${w.price ? '+' + c(w.price) : 'Free'}</i></button>`).join('')}
-    <button data-rocket="1" class="${save.rocket ? 'on' : ''}">${ICONS.rocket}<b>Rocket</b><small>One big blast per run</small><i>+${c(ROCKET.price)}</i></button></div>`;
+  const s = save.stake, c = p => Math.ceil(s * p), gun = c(WEAPONS[save.weapon].price), rk = save.rocket ? c(ROCKET.price) : 0;
+  const short = total => Math.max(0, total - save.balance);
+  const tile = (attr, on, icon, name, note, price, need) => `<button ${attr} class="${on ? 'on' : ''}${need ? ' no' : ''}">${on ? '<u>✓</u>' : ''}${icon}<b>${name}</b><small>${note}</small><i>${need ? `Need ${need} more Credits` : price ? `+${price} Credits` : 'Free'}</i></button>`;
+  const note = loadNote; loadNote = '';
+  return `<p style="font-weight:800;margin:12px 0 0">Gun <span class="fine">(pick one)</span></p><div class="load two">
+    ${Object.entries(WEAPONS).map(([id, w]) => tile(`data-weapon="${id}"`, save.weapon === id, ICONS[id], w.name, w.note, c(w.price), save.weapon === id ? 0 : short(s + c(w.price) + rk))).join('')}</div>
+    <p style="font-weight:800;margin:8px 0 0">Add-on <span class="fine">(optional, works with either gun)</span></p><div class="load one">
+    ${tile('data-rocket="1"', save.rocket, ICONS.rocket, 'Rocket', 'One big blast per run', c(ROCKET.price), save.rocket ? 0 : short(s + gun + c(ROCKET.price)))}</div>
+    <p class="fine">The loadout is paid each run on top of the stake and is not returned.</p>${note ? `<p class="warn">${note}</p>` : ''}`;
 }
 let reShow = null;       // redraws the open screen after a stake / loadout change
 function playButtons(again) {
   if (save.balance < STAKES[0]) return `<button class="btn go" data-act="refill">FREE REFILL<small>+${REFILL} Credits</small></button>`;
   if (save.balance < save.stake) save.stake = STAKES.filter(s => s <= save.balance).pop();
-  if (save.balance < save.stake + loadCost(save.stake)) { save.weapon = 'rifle'; save.rocket = false; }
+  if (save.balance < save.stake + loadCost(save.stake)) { save.weapon = 'rifle'; save.rocket = false; loadNote = `Loadout reset to the free rifle: ${full(save.balance)} Credits is not enough for it at stake ${save.stake}.`; }
   const cost = loadCost(save.stake);
   return `<p style="font-weight:800;margin:12px 0 0">Credits to stake</p>${stakeButtons()}${loadoutButtons()}
     <button class="btn go" data-act="start">${again ? 'RUN AGAIN' : 'START RUN'}<small>${cost ? `Stake ${save.stake} + loadout ${cost} = ${save.stake + cost} Credits` : `Stake ${save.stake} Credits`}</small></button>`;
@@ -772,7 +787,9 @@ card.addEventListener('click', e => {
   if (b.dataset.stake || b.dataset.weapon || b.dataset.rocket) {          // stake / loadout change: apply it if affordable, then redraw
     const old = [save.stake, save.weapon, save.rocket];
     if (b.dataset.stake) save.stake = +b.dataset.stake; if (b.dataset.weapon) save.weapon = b.dataset.weapon; if (b.dataset.rocket) save.rocket = !save.rocket;
-    if (save.stake + loadCost(save.stake) > save.balance) [save.stake, save.weapon, save.rocket] = old; else sfx.lane();
+    const need = save.stake + loadCost(save.stake);
+    if (need > save.balance) { loadNote = `Not enough Credits: that needs ${need} (stake ${save.stake} + loadout ${need - save.stake}) and you have ${full(save.balance)}. Try a lower stake.`; [save.stake, save.weapon, save.rocket] = old; sfx.bad(); }
+    else sfx.lane();
     persist(); const y = card.scrollTop; if (reShow) reShow(); card.scrollTop = y; return; }
   switch (b.dataset.act) {
     case 'start':  startRun(); break;
