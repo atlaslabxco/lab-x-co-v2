@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#3aa0ff">
-<title>Credit Force Runner</title>
+<title>Force Runner</title>
 <style>
 /* =========================================================
-   CREDIT FORCE RUNNER — single-file gate runner
+   FORCE RUNNER — single-file gate runner
    Canvas draws the road; DOM draws the HUD and screens.
    ========================================================= */
 :root{--ink:#fff;--deep:#14305c;--gold:#ffd23f;--gold-dk:#d39b00;--good:#2fd66b;--good-dk:#17a548;--bad:#ff4d5e}
@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 
   <div class="hud">
     <div class="top">
-      <div class="brand">Credit<b>Force Runner</b></div><div class="sp"></div>
+      <div class="brand">Force<b>Runner</b></div><div class="sp"></div>
       <div class="pill" id="balPill"><div class="coin">C</div><div><b id="bal">0</b><small>Credits</small></div></div>
       <button class="ib" id="rulesBtn" aria-label="How to play">?</button>
       <button class="ib" id="muteBtn" aria-label="Sound on or off">🔊</button>
@@ -729,7 +729,7 @@ function playButtons(again) {
 }
 function showMenu() {
   G = null; hud(); ov.hidden = false; reShow = showMenu;
-  card.innerHTML = `<h2>Credit Force Runner</h2>
+  card.innerHTML = `<h2>Force Runner</h2>
     <p>Pick a lane, shoot down the horde, and cash out before a battle wipes you out.</p>
     ${save.best ? `<p class="fine">Best multiplier: x${save.best.toFixed(2)}</p>` : ''}
     ${playButtons(false)}<button class="btn alt" data-act="rules">How to play</button>`;
