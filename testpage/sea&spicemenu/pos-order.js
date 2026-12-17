@@ -229,7 +229,7 @@
           if (hi < 0) { unmapped.push(c.title + '（半份）'); return; }
           items.push(line(raw, { qty: c.qty, priceIndex: hi, unit: raw.priceList[hi].price }));
         } else {
-          items.push(line(raw, { qty: c.qty }));
+          items.push(line(raw, { qty: c.qty, unit: a.price }));
         }
 
       } else if (r.kind === 'package') {

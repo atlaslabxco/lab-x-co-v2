@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="menu-data.js?v=35"></script>
 <script src="menu-source.js?v=9"></script>
-<script src="pos-order.js?v=5"></script>
+<script src="pos-order.js?v=6"></script>
 <script src="menu-test.js?v=1"></script>  <!-- POS 结构验证用；只在 ?test=1 时载入到菜单 -->
 <style>
   :root{
@@ -528,6 +528,7 @@ const L = {
   tbl_hint:{cn:'请输入桌上标示的桌号',en:'Enter the number shown on your table'},
   tbl_err:{cn:'没有这个桌号，请看桌上的标示',en:'Table not found — check the number on your table'},
   tbl_need:{cn:'请先输入桌号',en:'Please enter your table number first'},
+  repriced:{cn:'价格已更新，请确认新的合计',en:'Prices have changed — please check the new total'},
   shop_closed:{cn:'餐厅目前未营业，暂时无法下单',en:'The restaurant is closed right now — orders are paused'},
   order_unmapped:{cn:'有品项暂时无法送到厨房，请联系服务员',en:'Some items can\'t be sent to the kitchen — please ask our staff'},
   order_fail:{cn:'送单失败，请再试一次或联系服务员',en:'Your order wasn\'t sent — please try again or ask our staff'},
@@ -1168,10 +1169,22 @@ function reconcileSelections(){
 }
 // Cart rows that have since sold out. Reported, never removed — the customer
 // decides. Rows carry a `ref` so availability can be re-checked after a refresh.
+// Cart prices follow the POS: after a refresh, re-price every line. Returns true
+// when something changed, so checkout can stop and let the customer confirm.
+function repriceCart(){
+  let changed=false;
+  S.cart.forEach(c=>{ const r=c.ref||{}; let u=null;
+    if(r.kind==='addon'){ const a=addonById(r.id); if(a&&!(r.por==='half'&&!a.half)) u=r.por==='half'?halfOf(a):a.price; }
+    else if(r.kind==='package'){ const p=pkgById(r.id); if(p) u=p.price+(r.up&&p.drinkUp?p.drinkUp.price:0); }
+    else if(r.kind==='fish'){ const f=M.fish.find(x=>x.id===r.id), p=potById(r.pot); if(f&&p) u=f.price+p.price; }
+    else if(r.kind==='hotpot'){ const p=threePot(); if(p) u=p.price; }
+    if(typeof u==='number' && Math.abs(u-c.unit)>0.001){ c.unit=u; changed=true; } });
+  return changed;
+}
 function soldOutInCart(){
   return S.cart.filter(c=>{
     if(!c.ref) return false;
-    if(c.ref.kind==='addon')   return !avail(addonById(c.ref.id));
+    if(c.ref.kind==='addon'){ const a=addonById(c.ref.id); return !avail(a) || (c.ref.por==='half'&&!a.half); }
     if(c.ref.kind==='fish')    return !avail(M.fish.find(f=>f.id===c.ref.id)) || !avail(potById(c.ref.pot));
     if(c.ref.kind==='package') return !setStillOk(c.ref);
     if(c.ref.kind==='hotpot')  return !avail(threePot());
@@ -1198,10 +1211,11 @@ function refreshMenu(reason,force){
     M=menu; C=M.currency; FISH=M.fish; BROTHS=M.broths;
     if(fishId!=null){ const i=FISH.findIndex(f=>f.id===fishId); S.order.fish=i<0?null:i; if(i<0&&S.flow==='fish'&&S.screen!=='hub') S.screen='fish'; }
     if(M.addonCats.indexOf(S.addonTab)<0) S.addonTab=M.addonCats[0];
-    const gone=reconcileSelections();
+    const gone=reconcileSelections(), repriced=repriceCart();
     _lastRefresh=Date.now();
     render();
     if(gone.length) toast(t('so_gone',gone.join('、')));
+    else if(repriced) toast(t('repriced'),4000);
     return menu;
   }).catch(e=>{ console.warn('[refresh] '+reason+' failed:',e); return null; })
     .then(r=>{ _refreshing=null; return r; });
@@ -1417,8 +1431,10 @@ async function sendToPos(){
   S.placing=true; render();
   try{
     toast(t('so_checking'));
+    const shown=cartItemsTotal()+cartCondiment();
     await refreshMenu('checkout',true);                       // last chance to catch sold-out items
     if(soldOutInCart().length) return;                         // banner explains
+    if(Math.abs(cartItemsTotal()+cartCondiment()-shown)>0.001){ toast(t('repriced'),4500); return; }   // confirm the new total first
     const st=await PosOrder.shopStatus();
     if(st.open===false){ toast(t('shop_closed'),4000); return; }
     // No live POS data (connection down / forwarding missing): say so plainly
