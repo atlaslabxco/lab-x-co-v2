@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="menu-data.js?v=33"></script>
-<script src="menu-source.js?v=7"></script>
-<script src="pos-order.js?v=3"></script>
+<script src="menu-data.js?v=34"></script>
+<script src="menu-source.js?v=8"></script>
+<script src="pos-order.js?v=4"></script>
 <script src="menu-test.js?v=1"></script>  <!-- POS 结构验证用；只在 ?test=1 时载入到菜单 -->
 <style>
   :root{
@@ -423,17 +423,39 @@ const halfOf = it => (typeof it.halfPrice === 'number' ? it.halfPrice : halfP(it
 const addonById = id => M.addons.find(a=>a.id===id);
 
 let FISH = M.fish, BROTHS = M.broths;
-const DIRECT_UPGRADE = 5;  // 冷锅鱼/酸菜鱼: optional 升级鸳鸯锅 = +$5
-const DIRECT_BASE = 25;    // 冷锅鱼/酸菜鱼: base cold-pot 锅底 fee (always charged)
-// 鱼火锅(fhp): required inner broth (4 options, $30) · 冷锅鱼/酸菜鱼(direct): optional upgrade (原汤+番茄, +$5)
-function brothList(){ return S.order.mode==='direct' ? BROTHS.filter(b=>b.id==='orig'||b.id==='tom') : BROTHS; }
-const NUMB = [{k:'特麻',en:'Extra Numbing',lv:3},{k:'中麻',en:'Medium Numbing',lv:2,rec:1},{k:'微麻',en:'Mild Numbing',lv:1}];
-const SPICY= [{k:'特辣',en:'Extra Spicy',lv:3},{k:'中辣',en:'Medium Spicy',lv:2,rec:1},{k:'微辣',en:'Mild Spicy',lv:1}];
-const COOK = [
-  {k:'全入辣锅',en:'All In Spicy',d:'全部鱼肉入辣锅，汤底更鲜浓',rec:1},
-  {k:'半入辣锅',en:'Half In Spicy',d:'默认鱼肉全部放辣锅，如需留鱼到原汤请备注',rec:1},
-  {k:'自行涮煮',en:'Self Cook',d:'鱼肉不预先入锅，自行涮烫享用'},
+// 锅底 = a POS dish. The fish, numbing, spice and fish-placement choices are its
+// options, exactly as on ArmLoop's own dine-in menu ("先选锅底后选鱼"):
+//   冷锅鱼 -> 全辣锅 0101 / 鸳鸯锅 0112 / 原汤锅 0201    酸菜鱼 -> 0117    奔驰锅 -> 三鲜锅 0116
+const potById = id => (M.pots||[]).find(p=>p.id===id);
+const DISH_POTS = {'冷锅鱼':['spicy','yuan','clear'],'酸菜鱼':['pickled']};
+const potChoices = () => (DISH_POTS[S.order.dish]||DISH_POTS['冷锅鱼']).map(potById).filter(Boolean);
+const curPot = () => potById(S.order.pot);
+// Steps depend on the pot: one pot -> no pot step; no chilli -> no spice step.
+function fishSteps(){
+  const p=curPot(), s=['fish'];
+  if(potChoices().length>1) s.push('broth');
+  if(p&&p.spice) s.push('spice');
+  return s.concat('cook','addons');
+}
+const NEXT_LABEL={broth:'next_pot',spice:'next_spice',cook:'next_cook',addons:'next_addon'};
+function nextStep(cur){ const s=fishSteps(), n=s[s.indexOf(cur)+1]; return {label:t(NEXT_LABEL[n]), act:`go('${n}')`}; }
+// plu = the option's code on the POS pot
+const NUMB = [{k:'特麻',en:'Extra Numbing',lv:3,plu:'0111'},{k:'中麻',en:'Medium Numbing',lv:2,rec:1,plu:'0110'},{k:'微麻',en:'Mild Numbing',lv:1,plu:'0109'}];
+const SPICY= [{k:'特辣',en:'Extra Spicy',lv:3,plu:'0108'},{k:'中辣',en:'Medium Spicy',lv:2,rec:1,plu:'0107'},{k:'微辣',en:'Mild Spicy',lv:1,plu:'0106'}];
+// 鸳鸯锅: the POS "Fish Placement" options
+const COOK_YUAN = [
+  {k:'全入辣锅',en:'All In Spicy',d:'全部鱼肉入辣锅，汤底更鲜浓',rec:1,plu:'0113',ic:0},
+  {k:'半入辣锅',en:'Half In Spicy',d:'一半鱼肉入辣锅，一半入原汤',rec:1,plu:'0114',ic:1},
+  {k:'自行涮煮',en:'Self Cook',d:'鱼肉不预先入锅，自行涮烫享用',plu:'0115',ic:2},
 ];
+// Other pots have no such option on the POS: fish is cooked in by default and
+// "keep half aside" goes to the kitchen as a note (as the POS menu text says).
+const COOK_POT = [
+  {k:'全部煮熟上桌',en:'Cooked for you',d:'鱼片全部放入锅底，煮熟后上桌',rec:1,ic:0},
+  {k:'留一半自行烫涮',en:'Keep half raw',d:'一半鱼片另外上桌，自行涮烫享用',ic:2},
+];
+const cookList = () => { const p=curPot(); return p&&p.place?COOK_YUAN:COOK_POT; };
+const curCook = () => cookList()[S.order.cook]||cookList()[0];
 // real pot icons cropped from the client's design
 const COOK_ICON = [
   '<img src="assets/icons/cook-full.png" alt="">',
@@ -471,7 +493,7 @@ const S = {
   table: initialTable(),              // '' until the customer enters a valid table number
   lang: (function(){ try{ return localStorage.getItem('seaspice_lang')||'cn'; }catch(e){ return 'cn'; } })(),
   pax:2, screen:'pax', tab:'menu', addonTab:M.addonCats[0],
-  order:{fish:null,numb:1,spicy:1,cook:1,broth:0,dish:'鱼火锅',mode:'fhp'},
+  order:{fish:null,numb:1,spicy:1,cook:0,pot:'spicy',dish:'冷锅鱼'},
   addons:{},   // key `${id}|full|half` -> qty
   por:{},      // id -> 'full'|'half' (current toggle)
   pkgId:null, pkgStep:0, pkgSel:{},   // set-package wizard
@@ -530,33 +552,29 @@ const L = {
   bdg_limited:{cn:'限定供应',en:'Limited'},
   hero1_h:{cn:'冷锅鱼',en:'Cold Pot Fish'}, hero1_t:{cn:'红油翻滚 · 麻辣鲜香',en:'Chilli oil · numbing & fragrant'}, hero1_s:{cn:'鲜活鱼片 · 红油慢浸入味',en:'Live fish slices · slow-steeped in chilli oil'},
   hero2_h:{cn:'酸菜鱼',en:'Pickled Cabbage Fish'}, hero2_t:{cn:'黄金酸汤 · 清爽开胃',en:'Golden sour broth · light & appetising'}, hero2_s:{cn:'鲜活鱼片 · 酸爽入味',en:'Live fish slices · tangy and full of flavour'},
-  hero3_h:{cn:'奔驰锅',en:'Three-Broth Pot'}, hero3_t:{cn:'三味一锅 · 一次满足',en:'Three broths in one pot'}, hero3_s:{cn:'三种锅底 · 自由搭配',en:'Three bases · mix as you like'},
+  hero3_h:{cn:'奔驰锅',en:'Three-Broth Pot'}, hero3_t:{cn:'三味一锅 · 一次满足',en:'Three broths in one pot'}, hero3_s:{cn:'牛油 · 番茄 · 原汤',en:'Spicy · tomato · original'},
   hero4_h:{cn:'所有套餐',en:'All Set Menus'}, hero4_t:{cn:'周一至周四全天 · 单人午市',en:'Mon–Thu all day · solo lunch sets'}, hero4_s:{cn:'双人 / 四人 / 单人套餐',en:'Two / Four / Solo sets'},
   sec_ala:{cn:'单点精选',en:'À La Carte'}, sec_ala_sm:{cn:'À LA CARTE',en:'CHOOSE YOUR DISH'},
   sec_pkg:{cn:'超值套餐',en:'Set Packages'}, sec_pkg_sm:{cn:'SET PACKAGES · 已含调料',en:'SET PACKAGES · CONDIMENTS INCLUDED'},
-  card1_a:{cn:'红油翻滚·麻辣鲜香',en:'Chilli oil · numbing'}, card1_s:{cn:'鲈鱼·盲曹·星斑',en:'Perch · Grouper · Coral Trout'},
+  card1_a:{cn:'红油翻滚·麻辣鲜香',en:'Chilli oil · numbing'}, card1_s:{cn:'银鲈·盲曹·星斑',en:'Perch · Grouper · Coral Trout'},
   card2_a:{cn:'黄金酸汤·清爽开胃',en:'Golden sour · refreshing'},
-  card3_n:{cn:'单点火锅',en:'Build Your Hotpot'}, card3_a:{cn:'多种精选锅底',en:'Choice of broths'}, card3_s:{cn:'单锅·奔驰锅',en:'Single or three-broth'},
+  card3_n:{cn:'奔驰锅',en:'Three-Broth Pot'}, card3_a:{cn:'一锅三味',en:'Three broths in one'}, card3_s:{cn:'牛油·番茄·原汤',en:'Spicy · tomato · original'},
   card4_n:{cn:'配菜加点',en:'Add-ons'}, card4_a:{cn:'自由加购',en:'Add anything'}, card4_s:{cn:'荤素·主食·饮料',en:'Meat · Veg · Staples · Drinks'},
   pkg_lunch:{cn:'午市',en:'Lunch'}, pkg_pax:{cn:'{0} 人',en:'Serves {0}'}, pkg_save:{cn:'立省 ${0}',en:'Save ${0}'},
   /* flow: fish -> spice -> cook -> broth */
   tag_hot:{cn:'热销',en:'Popular'}, tag_pick:{cn:'精选',en:'Premium'}, tag_rec:{cn:'推荐',en:'Recommended'},
   back:{cn:'← 返回',en:'← Back'},
   fish_t:{cn:'{0} — 选鱼种',en:'{0} — Choose your fish'}, fish_s:{cn:'每日新鲜活鱼',en:'Fresh live fish daily'},
+  next_pot:{cn:'下一步：选锅底 →',en:'Next: choose the pot →'},
+  pot_t:{cn:'选择锅底',en:'Choose your pot'}, pot_s:{cn:'锅底价格已包含在合计里',en:'Pot price is included in the total'},
+  pot_so:{cn:'奔驰锅今日售罄',en:'The three-broth pot is sold out today'},
+  hp_three:{cn:'一锅三味',en:'Three broths in one pot'},
   next_spice:{cn:'下一步：选麻辣度 →',en:'Next: spice level →'},
   spice_t:{cn:'选择麻辣度',en:'Choose your spice'}, spice_s:{cn:'分别选择麻度和辣度',en:'Pick numbing and chilli separately'},
   spice_tip:{cn:'初次尝试推荐 <b>中麻 + 中辣</b>，麻辣平衡',en:'First time? Try <b>Medium Numbing + Medium Spicy</b> — nicely balanced'},
   lbl_numb:{cn:'麻度 Numbing Level',en:'Numbing Level'}, lbl_spicy:{cn:'辣度 Spicy Level',en:'Spicy Level'},
   next_cook:{cn:'下一步：选下鱼方式 →',en:'Next: how to cook →'},
   cook_t:{cn:'下鱼方式',en:'How to cook the fish'}, cook_s:{cn:'一份鱼适合 1-2 人',en:'One portion serves 1–2'},
-  next_upg:{cn:'下一步：升级鱼火锅 →',en:'Next: upgrade to hotpot →'},
-  next_broth:{cn:'下一步：选内圈锅底 →',en:'Next: choose inner broth →'},
-  upg_t:{cn:'升级鱼火锅？',en:'Upgrade to hotpot?'},
-  upg_s:{cn:'冷锅锅底 {0} · 加内圈锅底鱼吃完继续涮（升级 +{1}）',en:'Cold-pot base {0} · add an inner broth to keep cooking after the fish (+{1})'},
-  upg_badge:{cn:'升级 +{0}',en:'Upgrade +{0}'},
-  skip_upg:{cn:'不升级，纯享鱼 · {0} →',en:'No upgrade, just the fish · {0} →'},
-  broth_t:{cn:'选择内圈锅底',en:'Choose your inner broth'},
-  broth_s:{cn:'鱼吃完后继续涮 · 选 1 种 · 锅底费 {0}',en:'Keep cooking after the fish · pick 1 · pot fee {0}'},
   next_addon:{cn:'下一步：加购配菜 →',en:'Next: add side dishes →'},
   /* add-ons */
   por_full:{cn:'整份',en:'Full'}, por_half:{cn:'半份',en:'Half'}, mkt_price:{cn:'时价',en:'Market price'},
@@ -593,7 +611,7 @@ const L = {
   l_cond_simple:{cn:'调料',en:'Condiments'}, v_cond_incl:{cn:'套餐已含',en:'Included in set'},
   l_service:{cn:'供应时间',en:'Served'}, total_note2:{cn:'{0} · 含调料',en:'{0} · condiments included'},
   hp_t:{cn:'选择锅型与锅底',en:'Choose pot and broths'},
-  hp_s:{cn:'先选锅型，再选锅底 · 锅底费 {0}',en:'Pick the pot, then the broths · pot fee {0}'},
+  hp_s:{cn:'牛油 · 番茄 · 原汤 · {0}',en:'Spicy, tomato and original · {0}'},
   lbl_pot:{cn:'锅型 Pot Type',en:'Pot Type'},
   lbl_broth_n:{cn:'锅底 Broth（选 {0} 种）',en:'Broth (choose {0})'},
   hp_all:{cn:'· 已全选 (all included)',en:'· all included'}, hp_chosen:{cn:'· 已选 {0}/{1}',en:'· {0}/{1} chosen'},
@@ -782,11 +800,11 @@ function scrHub(){
       <div class="hero"><div class="herobg" style="background-image:url('assets/hero.jpg')"></div><div class="heroveil"></div>
         <div class="badges"><span class="bdg">${t('bdg_signature')}</span><span class="bdg">${t('bdg_original')}</span></div>
         <h1>${t('hero1_h')}</h1><div class="tag">${t('hero1_t')}</div><div class="sub">${t('hero1_s')}</div>
-        <button class="pill" onclick="startFish('冷锅鱼','direct')">${t('pick_now')}</button></div>
+        <button class="pill" onclick="startFish('冷锅鱼')">${t('pick_now')}</button></div>
       <div class="hero"><div class="herobg" style="background-image:url('assets/menu/0201.jpg')"></div><div class="heroveil"></div>
         <div class="badges"><span class="bdg">${t('bdg_signature')}</span><span class="bdg">${t('bdg_appetite')}</span></div>
         <h1>${t('hero2_h')}</h1><div class="tag">${t('hero2_t')}</div><div class="sub">${t('hero2_s')}</div>
-        <button class="pill" onclick="startFish('酸菜鱼','direct')">${t('pick_now')}</button></div>
+        <button class="pill" onclick="startFish('酸菜鱼')">${t('pick_now')}</button></div>
       <div class="hero"><div class="herobg" style="background-image:url('assets/menu/0112.jpg')"></div><div class="heroveil"></div>
         <div class="badges"><span class="bdg">${t('bdg_multi')}</span><span class="bdg">${t('bdg_popular')}</span></div>
         <h1>${t('hero3_h')}</h1><div class="tag">${t('hero3_t')}</div><div class="sub">${t('hero3_s')}</div>
@@ -798,8 +816,8 @@ function scrHub(){
     </div><div class="herodots"><span class="herodot on" onclick="heroDot(0)"></span><span class="herodot" onclick="heroDot(1)"></span><span class="herodot" onclick="heroDot(2)"></span><span class="herodot" onclick="heroDot(3)"></span></div></div>
     <div class="seclbl2">${t('sec_ala')} <small>${t('sec_ala_sm')}</small></div>
     <div class="cards">
-      ${hubCard('assets/menu/0101.jpg',t('hero1_h'),'Cold Pot Fish',t('card1_a'),t('card1_s'),"startFish('冷锅鱼','direct')")}
-      ${hubCard('assets/menu/0201.jpg',t('hero2_h'),'Pickled Fish',t('card2_a'),t('card1_s'),"startFish('酸菜鱼','direct')")}
+      ${hubCard('assets/menu/0101.jpg',t('hero1_h'),'Cold Pot Fish',t('card1_a'),t('card1_s'),"startFish('冷锅鱼')")}
+      ${hubCard('assets/menu/0201.jpg',t('hero2_h'),'Pickled Fish',t('card2_a'),t('card1_s'),"startFish('酸菜鱼')")}
       ${hubCard('assets/menu/0112.jpg',t('card3_n'),'Hot Pot',t('card3_a'),t('card3_s'),"startHotpot()")}
       ${hubCard('assets/menu/0402.jpg',t('card4_n'),'Add-ons',t('card4_a'),t('card4_s'),"startAddons()")}
     </div>
@@ -970,44 +988,33 @@ function scrFish(){
       <div class="radio ${sel?'check':''}">${sel?'✓':''}</div></div>`;
   }).join('');
   return flowScreen(t('fish_t',dishName(S.order.dish)),t('fish_s'),`<div class="list">${rows}</div>`,
-    S.order.fish!==null,t('next_spice'),"go('spice')");
+    S.order.fish!==null&&avail(curPot()),nextStep('fish').label,nextStep('fish').act);
 }
 // Layer 2 of AVAILABILITY-PLAN.md §2 — the markup already drops the handler for
 // sold-out items, but guard the mutators too in case a render is stale.
 window.pickFish=function(i){ if(!avail(FISH[i])) return; S.order.fish=i; render(); }
-window.startFish=function(dish,mode){ S.flow='fish'; S.addons={}; S.por={}; S.order={fish:null,numb:1,spicy:1,cook:1,broth:mode==='direct'?null:0,dish,mode}; go('fish'); }
-window.startHotpot=function(){ S.flow='hotpot'; S.addons={}; S.por={}; S.hp={potType:null,broths:[]}; go('hotpot'); }
+window.startFish=function(dish){ S.flow='fish'; S.addons={}; S.por={}; S.order={fish:null,numb:1,spicy:1,cook:0,pot:null,dish};
+  const p=potChoices(); S.order.pot=(p.find(avail)||p[0]||{}).id; go('fish'); }
+window.startHotpot=function(){ S.flow='hotpot'; S.addons={}; S.por={}; go('hotpot'); }
 window.startAddons=function(){ S.flow=null; S.addons={}; S.por={}; go('addons'); refreshMenu('addons'); }
 
 // ---- 单点火锅 DIY hotpot ----
-const POTS=[{id:'single',cn:'单锅',en:'Single Broth',sub:'选 1 种',subEn:'Pick 1',max:1},{id:'benz',cn:'奔驰锅',en:'Three-Broth Pot',sub:'选 3 种',subEn:'Pick 3',max:3}];
-function potMax(){ const p=POTS.find(p=>p.id===S.hp.potType); return p?p.max:0; }
-function hpBroths(){ return BROTHS.filter(b=>b.id!=='mush'); }   // 单点火锅 broths (菌菇 removed)
+// The POS has one no-fish pot: 三鲜锅 (牛油 · 番茄 · 原汤). There is no single-broth one.
+const threePot = () => potById('three');
+const threeBroths = () => BROTHS.map(nm).join(S.lang==='en'?', ':'、');
 function scrHotpot(){
-  const max=potMax(), all=max>=hpBroths().length;   // 奔驰锅 = all 3 -> auto-selected, no manual pick
-  const ptCells=POTS.map(p=>`<div class="gcell ${S.hp.potType===p.id?'sel':''}" onclick="setPot('${p.id}')" style="padding:18px 8px">
-    <div class="gt">${nm(p)}</div><div class="gsub">${S.lang==='en'?p.subEn:p.sub}</div></div>`).join('');
-  const brothCells=S.hp.potType?hpBroths().map(b=>{const on=S.hp.broths.includes(b.id), so=!avail(b);
-    return `<div class="gcell ${on?'sel':''}${soCls(b)}" ${(all||so)?'style="padding:16px 10px 18px;cursor:default"':`onclick="toggleBroth('${b.id}')" style="padding:16px 10px 18px"`}>
-      ${soBadge(b)}
-      <img class="brothimg" src="${b.img}" alt=""><div class="gt">${nm(b)}</div>${sub(b)?`<div class="gsub">${sub(b)}</div>`:''}</div>`;}).join(''):'';
-  const enabled=S.hp.potType&&S.hp.broths.length===max;
+  const p=threePot(), ok=avail(p);
+  const cells=BROTHS.map(b=>`<div class="gcell sel" style="padding:16px 8px 18px;cursor:default">
+      <img class="brothimg" src="${b.img}" alt=""><div class="gt">${nm(b)}</div></div>`).join('');
   return `<div class="screen scroll">
     <div class="backrow"><button class="back" onclick="go('hub')">${t('back')}</button>
-      <div><div class="htitle">${t('hp_t')}</div><div class="hsub">${t('hp_s',money(M.potFee))}</div></div></div>
-    <div class="seclbl">${t('lbl_pot')}</div><div class="grid2">${ptCells}</div>
-    ${S.hp.potType?`<div class="seclbl">${t('lbl_broth_n',max)}${all?t('hp_all'):t('hp_chosen',S.hp.broths.length,max)}</div><div class="grid2">${brothCells}</div>`:''}
+      <div><div class="htitle">${t('hero3_h')}</div><div class="hsub">${t('hp_s',money(p.price))}</div></div></div>
+    ${ok?'':`<div class="tipbar" style="margin:10px 18px">${t('pot_so')}</div>`}
+    <div class="seclbl">${t('hp_three')}</div><div class="grid3">${cells}</div>
     <div style="height:8px"></div>
-    <div class="footer"><button class="cta ${enabled?'':'disabled'}" onclick="${enabled?"go('addons')":''}">${t('next_addon')}</button></div>
+    <div class="footer"><button class="cta ${ok?'':'disabled'}" onclick="${ok?"go('addons')":''}">${t('next_addon')}</button></div>
   </div>`;
 }
-window.setPot=function(id){ S.hp.potType=id; const m=potMax(), list=hpBroths();
-  if(m>=list.length) S.hp.broths=list.map(b=>b.id);                 // auto-select all (奔驰锅 = 3/3)
-  else if(S.hp.broths.length>m) S.hp.broths=S.hp.broths.slice(0,m); // trim if switching to smaller pot
-  render(); }
-window.toggleBroth=function(id){ if(!avail(BROTHS.find(b=>b.id===id))) return;
-  const a=S.hp.broths, i=a.indexOf(id), m=potMax();
-  if(i>=0) a.splice(i,1); else { if(a.length>=m) a.shift(); a.push(id); } render(); }
 
 function scrSpice(){
   const cell=(arr,key,i)=>`<div class="gcell ${S.order[key]===i?'sel':''}" onclick="setOrd('${key}',${i})">
@@ -1016,45 +1023,36 @@ function scrSpice(){
     `<div class="tipbar" style="margin:10px 18px">${t('spice_tip')}</div>
      <div class="seclbl">${t('lbl_numb')}</div><div class="grid3">${NUMB.map((_,i)=>cell(NUMB,'numb',i)).join('')}</div>
      <div class="seclbl">${t('lbl_spicy')}</div><div class="grid3">${SPICY.map((_,i)=>cell(SPICY,'spicy',i)).join('')}</div>`,
-    true,t('next_cook'),"go('cook')");
+    true,nextStep('spice').label,nextStep('spice').act);
 }
-window.setOrd=function(k,i){ if(k==='broth'&&!avail(brothList()[i])) return; S.order[k]=i; render(); }
+window.setOrd=function(k,i){ S.order[k]=i; render(); }
+window.setFishPot=function(id){ const p=potById(id); if(!avail(p)) return; if(S.order.pot!==id) S.order.cook=0; S.order.pot=id; render(); }
 
 // COOK descriptions are Chinese-only in the data
 const COOK_DESC_EN={'全入辣锅':'All the fish goes into the spicy broth for a richer soup',
-  '半入辣锅':'Fish goes into the spicy broth by default — tell us if you want some kept aside',
-  '自行涮煮':'Fish is served raw so you cook it yourself'};
+  '半入辣锅':'Half the fish in the spicy broth, half in the original',
+  '自行涮煮':'Fish is served raw so you cook it yourself',
+  '全部煮熟上桌':'All the fish is cooked in the pot before serving',
+  '留一半自行烫涮':'Half the fish is served raw so you cook it yourself'};
 function cookDesc(c){ return S.lang==='en' ? (COOK_DESC_EN[c.k]||c.d) : c.d; }
 function scrCook(){
-  const rows=COOK.map((c,i)=>{const sel=S.order.cook===i;
-    return `<div class="opt ${sel?'sel':''}" onclick="setOrd('cook',${i})"><div class="emoji">${COOK_ICON[i]}</div>
+  const rows=cookList().map((c,i)=>{const sel=S.order.cook===i;
+    return `<div class="opt ${sel?'sel':''}" onclick="setOrd('cook',${i})"><div class="emoji">${COOK_ICON[c.ic]}</div>
       <div class="info"><div class="nm">${nm(c)} ${c.rec?`<span class="pick">${t('tag_rec')}</span>`:''}</div>${sub(c)?`<div class="en">${sub(c)}</div>`:''}<div class="ds">${cookDesc(c)}</div></div>
       <div class="radio ${sel?'check':''}">${sel?'✓':''}</div></div>`;}).join('');
-  return flowScreen(t('cook_t'),t('cook_s'),`<div class="list">${rows}</div>`,true,S.order.mode==='direct'?t('next_upg'):t('next_broth'),"go('broth')");
+  return flowScreen(t('cook_t'),t('cook_s'),`<div class="list">${rows}</div>`,true,t('next_addon'),"go('addons')");
 }
 
 function scrBroth(){
-  const direct=S.order.mode==='direct', list=brothList();
-  const cells=list.map((b,i)=>{const sel=S.order.broth===i, so=!avail(b);
-    return `<div class="gcell ${sel?'sel':''}${soCls(b)}" ${so?'':`onclick="setOrd('broth',${i})"`} style="padding:16px 10px 18px">
-      ${soBadge(b)}
-      <img class="brothimg" src="${b.img}" alt=""><div class="gt">${nm(b)}</div>${sub(b)?`<div class="gsub">${sub(b)}</div>`:''}
-      ${direct?`<div class="rec" style="margin-top:6px;background:rgba(0,0,0,.3);color:var(--gold)">${t('upg_badge',money(DIRECT_UPGRADE))}</div>`:''}</div>`;}).join('');
-  if(direct){
-    const enabled=S.order.broth!=null;
-    return `<div class="screen scroll">
-      <div class="backrow"><button class="back" onclick="go('cook')">${t('back')}</button>
-        <div><div class="htitle">${t('upg_t')}</div><div class="hsub">${t('upg_s',money(DIRECT_BASE),money(DIRECT_UPGRADE))}</div></div></div>
-      <div class="grid2">${cells}</div><div style="height:8px"></div>
-      <div class="footer">
-        <button class="cta ${enabled?'':'disabled'}" onclick="${enabled?"go('addons')":''}">${t('next_addon')}</button>
-        <button class="skiplink" onclick="skipUpgrade()">${t('skip_upg',money(DIRECT_BASE))}</button>
-      </div></div>`;
-  }
-  return flowScreen(t('broth_t'),t('broth_s',money(M.potFee)),
-    `<div class="grid2">${cells}</div>`,true,t('next_addon'),"go('addons')");
+  const cells=potChoices().map(p=>{const sel=S.order.pot===p.id, so=!avail(p);
+    return `<div class="gcell ${sel?'sel':''}${soCls(p)}" ${so?'':`onclick="setFishPot('${p.id}')"`} style="padding:16px 8px 18px">
+      ${soBadge(p)}
+      <img class="brothimg" src="${p.img}" alt=""><div class="gt">${nm(p)}</div>
+      <div class="gsub" style="margin-top:4px">${S.lang==='cn'&&p.desc?p.desc:sub(p)||''}</div>
+      <div class="gsub" style="margin-top:6px;color:var(--gold2);font-size:15px">${money(p.price)} ${C}</div></div>`;}).join('');
+  const n=nextStep('broth');
+  return flowScreen(t('pot_t'),t('pot_s'),`<div class="grid2">${cells}</div>`,avail(curPot()),n.label,n.act);
 }
-window.skipUpgrade=function(){ S.order.broth=null; go('addons'); }
 
 // ---- add-ons ----
 const CAT_EN = {'热销首选':'Most Popular','加鱼':'Extra Fish','荤菜':'Meat','素菜':'Vegetables',
@@ -1083,7 +1081,7 @@ function addonCard(it){
 }
 function scrAddons(){
   const fromFlow=(S.flow==='fish'&&S.order.fish!==null)||S.flow==='hotpot';
-  const backTo=S.flow==='hotpot'?'hotpot':(S.flow==='fish'?'broth':'hub');
+  const backTo=S.flow==='hotpot'?'hotpot':(S.flow==='fish'?'cook':'hub');
   const tabs=M.addonCats.map((c,i)=>`<div class="ctab ${S.addonTab===c?'on':''}" data-i="${i}" onclick="scrollToCat(${i})"><span class="cic"><img src="assets/icons/${CAT_ICON[c]||'cat_pkg.png'}?v=2" alt=""></span><span class="clbl">${catName(c)}</span></div>`).join('');
   const sections=M.addonCats.map((c,i)=>`<div class="acat" id="cat-${i}">
     <div class="acat-h"><img src="assets/icons/${CAT_ICON[c]||'cat_pkg.png'}?v=2" alt=""><span>${catName(c)}</span></div>
@@ -1143,12 +1141,9 @@ window.addQty=function(id,por,d){ if(d>0&&!avail(addonById(id))) return;
 function reconcileSelections(){
   const gone=[];
   if(S.order.fish!=null && !avail(FISH[S.order.fish])){ gone.push(nm(FISH[S.order.fish])); S.order.fish=null; }
-  if(S.order.broth!=null){ const b=brothList()[S.order.broth];
-    if(!avail(b)){ gone.push(nm(b)); S.order.broth=null; } }
-  if(S.hp && S.hp.broths.length){
-    S.hp.broths.filter(id=>!avail(BROTHS.find(x=>x.id===id)))
-      .forEach(id=>{ const b=BROTHS.find(x=>x.id===id); gone.push(nm(b));
-        S.hp.broths.splice(S.hp.broths.indexOf(id),1); });
+  if(S.flow==='fish' && curPot() && !avail(curPot())){
+    const alt=potChoices().find(avail); gone.push(nm(curPot()));
+    if(alt){ S.order.pot=alt.id; S.order.cook=0; }
   }
   reconcilePkgSel();
   return gone;
@@ -1159,9 +1154,9 @@ function soldOutInCart(){
   return S.cart.filter(c=>{
     if(!c.ref) return false;
     if(c.ref.kind==='addon')   return !avail(addonById(c.ref.id));
-    if(c.ref.kind==='fish')    return !avail(M.fish.find(f=>f.id===c.ref.id));
+    if(c.ref.kind==='fish')    return !avail(M.fish.find(f=>f.id===c.ref.id)) || !avail(potById(c.ref.pot));
     if(c.ref.kind==='package') return !avail(pkgById(c.ref.id));
-    if(c.ref.kind==='hotpot')  return (c.ref.broths||[]).some(id=>!avail(BROTHS.find(b=>b.id===id)));
+    if(c.ref.kind==='hotpot')  return !avail(threePot());
     return false;
   });
 }
@@ -1208,10 +1203,9 @@ function addonsTotal(){ return addonLineItems().reduce((s,l)=>s+l.amount,0); }
 function orderTotal(){
   let t=addonsTotal();
   if(S.flow==='fish' && S.order.fish!==null){
-    t+=FISH[S.order.fish].price + S.pax*M.condiment.price;
-    t+= S.order.mode==='direct' ? (DIRECT_BASE + (S.order.broth!=null?DIRECT_UPGRADE:0)) : M.potFee;
+    t+=FISH[S.order.fish].price + curPot().price + S.pax*M.condiment.price;
   } else if(S.flow==='hotpot'){
-    t+= M.potFee + S.pax*M.condiment.price;
+    t+= threePot().price + S.pax*M.condiment.price;
   }
   return t;
 }
@@ -1235,15 +1229,8 @@ function scrConfirm(){
     return confirmShell('',`<div class="ch">${t('ch_addon')}</div>`+(lines||`<div class="line"><span>${t('no_addon')}</span></div>`));
   }
   const f=FISH[S.order.fish], cp=M.condiment.price, cond=S.pax*cp;
-  const direct=S.order.mode==='direct';
-  const b=S.order.broth!=null?brothList()[S.order.broth]:null;
-  const brothLines = direct
-    ? `<div class="line"><span>${t('l_coldbase')}</span><span class="v">${money(DIRECT_BASE)} ${C}</span></div>`
-      + (b ? `<div class="line"><span>${t('l_upg_inner')}</span><span class="v">${nm(b)}</span></div>
-            <div class="line"><span>${t('l_upg_fee')}</span><span class="v">${money(DIRECT_UPGRADE)} ${C}</span></div>`
-         : `<div class="line"><span>${t('l_inner_upg')}</span><span class="v">${t('v_no_upg')}</span></div>`)
-    : `<div class="line"><span>${t('l_inner')}</span><span class="v">${nm(b)}</span></div>
-       <div class="line"><span>${t('l_potfee')}</span><span class="v">${money(M.potFee)} ${C}</span></div>`;
+  const p=curPot();
+  const potLine=`<div class="line"><span>${t('l_broth')} · ${nm(p)}</span><span class="v">${money(p.price)} ${C}</span></div>`;
   const lines=addonLineItems().map(l=>`<div class="line"><span>${nm(l.it)}${l.por==='half'?t('half_suffix'):''} ×${l.qty}</span>
     <span class="v">${l.unit==null?t('mkt_price'):money(l.amount)+' '+C}</span></div>`).join('');
   return `<div class="screen scroll">
@@ -1251,22 +1238,20 @@ function scrConfirm(){
       <div><div class="htitle">${t('conf_t')}</div><div class="hsub">${t('table_no',S.table)}</div></div></div>
     <div class="conf"><div class="ch">${t('ch_main')}</div>
       <div class="mainrow"><span class="nm">${dishName(S.order.dish)} · ${nm(f)}</span><span class="pr">${money(f.price)} ${C}</span></div>
-      <div class="line"><span>${t('l_spice')}</span><span class="v">${nm(NUMB[S.order.numb])} · ${nm(SPICY[S.order.spicy])}</span></div>
-      <div class="line"><span>${t('l_cook')}</span><span class="v">${nm(COOK[S.order.cook])}</span></div>
-      ${brothLines}
+      ${potLine}
+      ${p.spice?`<div class="line"><span>${t('l_spice')}</span><span class="v">${nm(NUMB[S.order.numb])} · ${nm(SPICY[S.order.spicy])}</span></div>`:''}
+      <div class="line"><span>${t('l_cook')}</span><span class="v">${nm(curCook())}</span></div>
       <div class="line"><span>${t('l_cond',S.pax,money(cp))}</span><span class="v">${money(cond)} ${C}</span></div>
       ${lines?`<div class="ch" style="margin-top:14px">${t('ch_addon')}</div>${lines}`:''}</div>
     <div class="total"><div class="tl">${t('total')}</div><div class="tv">${money(orderTotal())}<small>${t('total_note',C)}</small></div></div>
     <div class="footer"><button class="cta" onclick="addOrderToCart()">${t('add_cart')}</button></div></div>`;
 }
 function scrHotpotConfirm(){
-  const pot=POTS.find(p=>p.id===S.hp.potType), cp=M.condiment.price, cond=S.pax*cp;
-  const broths=S.hp.broths.map(id=>nm(BROTHS.find(b=>b.id===id))).join(S.lang==='en'?', ':'、');
+  const p=threePot(), cp=M.condiment.price, cond=S.pax*cp;
   const lines=addonConfLines();
   const detail=`<div class="ch">${t('ch_main')}</div>
-    <div class="mainrow"><span class="nm">${t('diy_pot',pot?nm(pot):'')}</span><span class="pr">${money(M.potFee)} ${C}</span></div>
-    <div class="line"><span>${t('l_broth')}</span><span class="v">${broths}</span></div>
-    <div class="line"><span>${t('l_potfee')}</span><span class="v">${money(M.potFee)} ${C}</span></div>
+    <div class="mainrow"><span class="nm">${t('hero3_h')}</span><span class="pr">${money(p.price)} ${C}</span></div>
+    <div class="line"><span>${t('l_broth')}</span><span class="v">${threeBroths()}</span></div>
     <div class="line"><span>${t('l_cond',S.pax,money(cp))}</span><span class="v">${money(cond)} ${C}</span></div>
     ${lines?`<div class="ch" style="margin-top:14px">${t('ch_addon')}</div>${lines}`:''}`;
   return confirmShell('',detail);
@@ -1356,22 +1341,20 @@ function pushCart(item){
   if(item.key){ const ex=S.cart.find(c=>c.key===item.key); if(ex){ ex.qty+=item.qty; return; } }
   item.cid=++_cid; S.cart.push(item);
 }
-function resetOrder(){ S.flow=null; S.order={fish:null,numb:1,spicy:1,cook:1,broth:0,dish:'鱼火锅',mode:'fhp'}; S.addons={}; S.por={}; S.hp={potType:null,broths:[]}; }
+function resetOrder(){ S.flow=null; S.order={fish:null,numb:1,spicy:1,cook:0,pot:'spicy',dish:'冷锅鱼'}; S.addons={}; S.por={}; }
 window.addOrderToCart=function(){
   if(S.flow==='fish' && S.order.fish!==null){
-    const f=FISH[S.order.fish], direct=S.order.mode==='direct';
-    const b=S.order.broth!=null?brothList()[S.order.broth]:null;
-    const unit=f.price + (direct?(DIRECT_BASE + (b?DIRECT_UPGRADE:0)):M.potFee);
-    const brothTxt = direct ? (b?t('cart_upg',nm(b)):t('cart_plain')) : t('cart_inner',nm(b));
-    const sub=`${nm(NUMB[S.order.numb])}·${nm(SPICY[S.order.spicy])} · ${nm(COOK[S.order.cook])} · ${brothTxt}`;
-    pushCart({type:'fish',title:`${dishName(S.order.dish)} · ${nm(f)}`,sub,img:f.img,qty:1,unit,needsCondiment:true,
-      ref:{kind:'fish',id:f.id,dish:S.order.dish,mode:S.order.mode,numb:NUMB[S.order.numb].k,spicy:SPICY[S.order.spicy].k,
-           cook:COOK[S.order.cook].k,broth:b?b.id:null}});
-  } else if(S.flow==='hotpot' && S.hp.potType){
-    const pot=POTS.find(p=>p.id===S.hp.potType);
-    const broths=S.hp.broths.map(id=>nm(BROTHS.find(b=>b.id===id))).join(S.lang==='en'?', ':'、');
-    pushCart({type:'hotpot',title:t('diy_pot',pot?nm(pot):''),sub:t('cart_broth',broths),img:'assets/menu/0112.jpg',qty:1,unit:M.potFee,needsCondiment:true,
-      ref:{kind:'hotpot',broths:S.hp.broths.slice(),potName:pot?pot.cn:''}});
+    const f=FISH[S.order.fish], p=curPot(), n=NUMB[S.order.numb], sp=SPICY[S.order.spicy], ck=curCook();
+    const sub=[nm(p), p.spice?`${nm(n)}·${nm(sp)}`:'', nm(ck)].filter(Boolean).join(' · ');
+    // opts: option codes on the POS pot; note: what the POS has no option for
+    pushCart({type:'fish',title:`${dishName(S.order.dish)} · ${nm(f)}`,sub,img:f.img,qty:1,unit:f.price+p.price,needsCondiment:true,
+      ref:{kind:'fish',id:f.id,dish:S.order.dish,pot:p.id,
+           opts:(p.spice?[{plu:n.plu,cn:n.k},{plu:sp.plu,cn:sp.k}]:[]).concat(p.place?[{plu:ck.plu,cn:ck.k}]:[]),
+           note:p.place||ck.rec?'':ck.k}});
+  } else if(S.flow==='hotpot'){
+    const p=threePot();
+    pushCart({type:'hotpot',title:t('hero3_h'),sub:t('cart_broth',threeBroths()),img:p.img,qty:1,unit:p.price,needsCondiment:true,
+      ref:{kind:'hotpot',pot:p.id}});
   }
   addonLineItems().forEach(l=>pushCart({type:'addon',key:`addon|${l.it.id}|${l.por}`,
     title:nm(l.it)+(l.por==='half'?t('half_suffix'):''),sub:t('sub_addon'),img:l.it.img,qty:l.qty,unit:l.unit,needsCondiment:false,
@@ -1425,7 +1408,6 @@ async function sendToPos(){
     let built;
     try{
       built=PosOrder.build(S.cart,{ table:S.table, pax:S.pax, lang:S.lang, menu:M,
-        fees:{potFee:M.potFee, coldBase:DIRECT_BASE, upgrade:DIRECT_UPGRADE},
         condimentQty: cond>0?S.pax:0, appTotal: cartItemsTotal()+cond, member: S.member&&!S.member.test?S.member:null });
     }catch(e){ console.error('[order] build failed:',e.unmapped||e); toast(t('order_unmapped'),4500); return; }
     const res=await PosOrder.submit(built.body);
@@ -1520,8 +1502,7 @@ function flowScreen(title,sub,content,enabled,ctaLabel,ctaAct){
     ${content}<div style="height:8px"></div>
     <div class="footer"><button class="cta ${enabled?'':'disabled'}" onclick="${enabled?ctaAct:''}">${ctaLabel}</button></div></div>`;
 }
-const FLOW=['fish','spice','cook','broth','addons'];
-window.flowBack=function(){ const i=FLOW.indexOf(S.screen); if(i<=0)go('hub'); else go(FLOW[i-1]); }
+window.flowBack=function(){ const s=fishSteps(), i=s.indexOf(S.screen); if(i<=0)go('hub'); else go(s[i-1]); }
 
 let _prevScreen=null;
 function render(){

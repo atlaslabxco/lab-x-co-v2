@@ -9,7 +9,7 @@
      PosOrder.build(cart, ctx)      cart -> payOrder body   (no network)
      PosOrder.submit(body)          send to the kitchen     POST /pro/pos/payOrder
 
-   Settings (shop ids, table mapping, fee PLUs, on/off) live in menu-source.js.
+   Settings (shop ids, table mapping, on/off) live in menu-source.js.
 
    ORDER FLOW (agreed with the restaurant)
      Guests order from the table; the ticket goes straight to the kitchen
@@ -125,6 +125,9 @@
     a.checked = true;
     a.selected = 0;
     a.gstAmount = 0;
+    a.defaultSale = null; a.parent = null; a.group = null;
+    a.text = String(a.pluName1 || a.displayName || '') + (a.price ? ' +$' + a.price.toFixed(2) : '');
+    a.discountableAmount = a.pointableAmount = a.ptAndDiscAmount = a.amount;
     return a;
   }
 
@@ -192,27 +195,29 @@
     return null;
   }
 
+  // A pot's option (fish, spice ...) by POS code, from its live option groups.
+  function optByPlu(pot, plu) {
+    var hit = null;
+    ((pot && pot.liveGroups) || []).forEach(function (g) {
+      (g.attrs || []).forEach(function (a) { if (!hit && String(a.pluId) === String(plu)) hit = a; });
+    });
+    return hit;
+  }
+
   /* ------------------------------------------------------------------- build */
-  // cart: the app's cart lines. ctx: { table, pax, lang, menu, fees:{potFee,coldBase,upgrade},
+  // cart: the app's cart lines. ctx: { table, pax, lang, menu,
   //   condimentQty, appTotal, member?:{userId,name,mobile} }
   // With a member, the order carries their userId/memberId so the POS credits
   // points when the bill is settled.
-  // Returns { body, bill, total, warnings[], missingFees[] } or throws with
+  // Returns { body, bill, total, warnings[] } or throws with
   // err.unmapped = [names] when something in the cart has no POS item.
   function build(cart, ctx) {
     var s = shop(), M = ctx.menu;
     var isTest = ctx.table === TEST_TABLE || MS.env === 'sandbox';
-    var items = [], unmapped = [], missingFees = [], warnings = [];
+    var items = [], unmapped = [], warnings = [];
 
     function rawOf(item) { return item && (item._raw || (item.plu && MS.rawPlu(item.plu))); }
     function need(raw, label) { if (!raw) unmapped.push(label); return raw; }
-    function fee(key, label, amount, qty) {
-      var plu = MS.feePlu && MS.feePlu[key];
-      var raw = plu && MS.rawPlu(plu);
-      if (raw) { items.push(line(raw, { qty: qty || 1 })); return; }
-      missingFees.push({ key: key, label: label, amount: amount, qty: qty || 1 });
-    }
-
     cart.forEach(function (c) {
       var r = c.ref || {};
       if (r.kind === 'addon') {
@@ -252,41 +257,24 @@
         for (var q = 0; q < c.qty; q++) items.push(line(praw, { qty: 1, attrs: clone(attrs), notes: '' }));
 
       } else if (r.kind === 'fish') {
+        // The pot is the dish; fish, numbing, spice and placement are its options.
+        // Same shape as the fish pot the POS accepted on 2026-08-21.
         var f = (M.fish || []).filter(function (x) { return x.id === r.id; })[0];
-        var fraw = need(rawOf(f), c.title);
-        if (!fraw) return;
-        var b = r.broth ? (M.broths || []).filter(function (x) { return x.id === r.broth; })[0] : null;
-        // Spice / cook method exist in POS only at showType 0, so they travel as
-        // a note on the fish line (see handover §5). Broth goes as its own line.
-        var note = [r.dish, r.numb + '·' + r.spicy, r.cook, b ? ('锅底:' + b.cn) : ''].filter(Boolean).join(' · ');
-        for (var n = 0; n < c.qty; n++) {
-          items.push(line(fraw, { qty: 1, notes: note }));
-          if (r.mode === 'direct') {
-            var baseRaw = MS.rawPlu(r.dish === '酸菜鱼' ? '0119' : '0116');   // 酸菜锅底 / 全辣锅底
-            if (baseRaw) items.push(line(baseRaw, { qty: 1 }));
-            fee('coldBase', '锅底费（' + r.dish + '）', ctx.fees.coldBase);
-            if (b) {
-              var braw = rawOf(b);
-              if (braw) items.push(line(braw, { qty: 1, notes: '升级鸳鸯' }));
-              fee('upgrade', '升级鸳鸯锅', ctx.fees.upgrade);
-            }
-          } else {
-            var br = rawOf(b);
-            if (br) items.push(line(br, { qty: 1 })); else if (b) unmapped.push('锅底 ' + b.cn);
-            fee('potFee', '锅底费', ctx.fees.potFee);
-          }
-        }
+        var pt = (M.pots || []).filter(function (x) { return x.id === r.pot; })[0];
+        var potRaw = need(rawOf(pt), c.title + ' · ' + (pt ? pt.cn : '锅底'));
+        var fishRaw = need(optByPlu(pt, f && f.plu) || rawOf(f), c.title);
+        if (!potRaw || !fishRaw) return;
+        var fa = [attr(potRaw.pluId, fishRaw, 1)], fnote = r.note ? [r.note] : [];
+        (r.opts || []).forEach(function (o) {
+          var or = optByPlu(pt, o.plu);
+          if (or) fa.push(attr(potRaw.pluId, or, 1)); else fnote.push(o.cn);   // option missing on POS -> tell the kitchen
+        });
+        for (var n = 0; n < c.qty; n++) items.push(line(potRaw, { qty: 1, attrs: clone(fa), notes: fnote.join(' · ') }));
 
       } else if (r.kind === 'hotpot') {
-        var bs = (r.broths || []).map(function (id) { return (M.broths || []).filter(function (x) { return x.id === id; })[0]; });
-        for (var h = 0; h < c.qty; h++) {
-          bs.forEach(function (bb, i) {
-            var hr = rawOf(bb);
-            if (hr) items.push(line(hr, { qty: 1, notes: i === 0 ? (r.potName || '') : '' }));
-            else unmapped.push('锅底 ' + (bb ? bb.cn : r.broths[i]));
-          });
-          fee('potFee', '锅底费（' + (r.potName || '单点火锅') + '）', ctx.fees.potFee);
-        }
+        var tp = (M.pots || []).filter(function (x) { return x.id === r.pot; })[0];
+        var tRaw = need(rawOf(tp), c.title);
+        if (tRaw) items.push(line(tRaw, { qty: c.qty }));
 
       } else {
         unmapped.push(c.title);
@@ -308,19 +296,13 @@
 
     var total = r2(items.reduce(function (s2, it) { return s2 + it.amount; }, 0));
     var gst = items.reduce(function (s2, it) { return s2 + it.gstAmount; }, 0);
-    var feeOwed = r2(missingFees.reduce(function (s2, m) { return s2 + (m.amount || 0) * m.qty; }, 0));
-    if (typeof ctx.appTotal === 'number' && Math.abs(r2(total + feeOwed) - r2(ctx.appTotal)) > 0.009) {
-      warnings.push('POS total ' + total + ' + fees not in POS ' + feeOwed + ' != app total ' + ctx.appTotal);
+    if (typeof ctx.appTotal === 'number' && Math.abs(total - r2(ctx.appTotal)) > 0.009) {
+      warnings.push('POS total ' + total + ' != app total ' + ctx.appTotal);
     }
 
     var now = new Date(), ts = now.getTime();
     var table = ctx.table, tn = tabNo(table);
     var notes = [isTest ? TEST_NOTE : '', '扫码点餐 桌' + table];
-    if (missingFees.length) {
-      notes.push('请在柜台加收：' + missingFees.map(function (m) {
-        return m.label + ' $' + (m.amount != null ? m.amount.toFixed(2) : '?') + (m.qty > 1 ? ' ×' + m.qty : '');
-      }).join('、') + '（POS 尚无此品项）');
-    }
     var mem = ctx.member && ctx.member.userId ? ctx.member : null;
     var memFirst = mem ? (mem.name || 'Member') : 'Table', memLast = mem ? '' : table;
     var memPhone = mem && mem.mobile ? mem.mobile : PLACEHOLDER_PHONE;
@@ -371,7 +353,7 @@
     };
 
     if (warnings.length) console.warn('[PosOrder]', warnings.join(' | '));
-    return { body: body, bill: bill, total: total, warnings: warnings, missingFees: missingFees, test: isTest };
+    return { body: body, bill: bill, total: total, warnings: warnings, test: isTest };
   }
 
   /* ------------------------------------------------------------------ submit */

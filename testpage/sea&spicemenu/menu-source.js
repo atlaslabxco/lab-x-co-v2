@@ -92,14 +92,6 @@
   // POS's own name for a table where it differs from what the customer types.
   var TABLE_POS_NAME = { '20': '20-包1', '21': '21-包2', 'TEST': 'Spare' };
 
-  // Charges in the app that have no POS item yet. Until ArmLoop creates them
-  // (and their PLU goes here) the order is sent WITHOUT them and the order
-  // note tells staff to add them at the counter.
-  var FEE_PLU = {
-    potFee:    '',   // 鱼火锅 / 单点火锅 锅底费 $30
-    coldBase:  '',   // 冷锅鱼 / 酸菜鱼 锅底费 $25
-    upgrade:   '',   // 升级鸳鸯锅 +$5
-  };
   /* ======================================================================== */
 
   // Lets a tester override any of the above without editing the file:
@@ -121,7 +113,6 @@
   var SHOP = Object.assign({}, SHOPS[ENV] || SHOPS.production, OVR.SHOP || {});
   if (OVR.TABLE_MAP) TABLE_MAP = OVR.TABLE_MAP;
   if (ENV === 'sandbox' && !OVR.TABLE_MAP) { TABLE_MAP = {}; TABLE_POS_NAME = {}; }   // the test shop has its own tables
-  if (OVR.FEE_PLU) FEE_PLU = Object.assign({}, FEE_PLU, OVR.FEE_PLU);
 
   // --- ArmLoop connection ---------------------------------------------------
   var ARMLOOP = {
@@ -166,7 +157,7 @@
      and keep using that instead. Fail open while browsing, closed at checkout.
      -------------------------------------------------------------------------- */
   function eachItem(menu, fn) {
-    ['fish', 'broths', 'addons', 'packages'].forEach(function (k) {
+    ['fish', 'pots', 'addons', 'packages'].forEach(function (k) {
       if (Array.isArray(menu[k])) menu[k].forEach(fn);
     });
     if (menu.condiment) fn(menu.condiment);
@@ -213,7 +204,8 @@
   function resolveSync() {
     try {
       var o = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (o && o.addons && o.addonCats && o.packages) return o;
+      // an overlay saved before pots existed would break ordering -> ignore it
+      if (o && o.addons && o.addonCats && o.packages && o.pots) return o;
     } catch (e) { /* corrupt overlay -> fall through to the deployed snapshot */ }
     return window.SEASPICE;
   }
@@ -233,7 +225,7 @@
                 '七':'7','八':'8','九':'9','十':'10' };
 
   function norm(s) {
-    return String(s || '').toLowerCase()
+    return String(s || '').normalize('NFKC').toLowerCase()   // folds look-alike glyphs, e.g. ⼘ -> 卜
       .replace(/[⺀-⿟︰-﹏]/g, function (c) { return FOLD[c] || c; })
       .split('').map(function (c) { return DIGIT[c] || c; }).join('')
       .replace(/[\s（）()·・,，.。\/\-—]/g, '')
@@ -342,9 +334,11 @@
   //   single 1 = pick one · must 1 = required · min/max = how many
   // A01 has 9 groups, A02 6, A03/A04 1. attrs are ordinary PLUs, so the order
   // builder can reference their pluIds directly.
+  // showType 0, as ArmLoop's own dine-in page asks: at showType 2 the pots' spice
+  // and fish-placement groups are left out.
   function fetchSubmenu(pluId) {
     return api('/api/open/v1/shop/plu/submenu/v1',
-      { pluId: pluId, lang: ARMLOOP.lang, showType: ARMLOOP.showType })
+      { pluId: pluId, lang: ARMLOOP.lang, showType: 0 })
       .then(function (groups) { return groups || []; });
   }
 
@@ -388,7 +382,8 @@
       return item;
     }
 
-    ['fish', 'broths', 'addons', 'packages'].forEach(function (k) {
+    // broths are not POS items: they are only the flavours shown inside 三鲜锅
+    ['fish', 'pots', 'addons', 'packages'].forEach(function (k) {
       if (Array.isArray(menu[k])) menu[k] = menu[k].map(bind);
     });
     if (menu.condiment) bind(menu.condiment);
@@ -421,7 +416,7 @@
   // Attach live option groups to the four set packages so the wizard can read
   // ArmLoop's own single/must/min/max rules instead of the hardcoded ones.
   function attachPackageGroups(menu) {
-    var sets = (menu.packages || []).filter(function (p) { return p.plu && p._subMenu === 1; });
+    var sets = (menu.packages || []).concat(menu.pots || []).filter(function (p) { return p.plu && p._subMenu === 1; });
     if (!sets.length) return Promise.resolve(menu);
     return Promise.all(sets.map(function (p) {
       return fetchSubmenu(p.plu).then(function (gs) { p.liveGroups = gs; })
@@ -510,7 +505,6 @@
     env:          ENV,
     tableMap:     TABLE_MAP,
     tablePosName: TABLE_POS_NAME,
-    feePlu:       FEE_PLU,
     rawPlu:       function (id) { return RAW[String(id)] || null; },
   };
 })();
