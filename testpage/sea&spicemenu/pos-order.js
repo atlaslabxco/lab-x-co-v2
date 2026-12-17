@@ -249,7 +249,7 @@
             if (sel == null) return;
             var picks = typeof sel === 'string' ? [[sel, 1]] : Object.keys(sel).map(function (k) { return [k, sel[k]]; });
             picks.forEach(function (pk) {
-              var o = findOpt(lg, gi, pk[0]);
+              var o = findOpt(lg, g._gi == null ? gi : g._gi, pk[0]);
               if (o) attrs.push(attr(praw.pluId, o, pk[1])); else unmapped.push(c.title + ' · ' + pk[0]);
             });
           });

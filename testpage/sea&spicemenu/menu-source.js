@@ -7,19 +7,19 @@
    Static:  menu-data.js (curated snapshot)          -> app
    Live:    ArmLoop POS API -> mapPlu() -> overlay() -> app
 
-   HOW THE LIVE LINK WORKS
-   The app's menu is curated: hand-picked ids, local images, its own category
-   order and a hand-built package wizard. We do NOT throw that away and rebuild
-   from the raw API. Instead the live feed is laid OVER the snapshot:
+   HOW THE LIVE LINK WORKS — THE POS IS THE MASTER MENU
+       POS decides   ->  which dishes exist, names, category, price, half price,
+                         availability, set-menu choices, pot options
+       We supply     ->  photos, descriptions, 热销 tags, page design, and the
+                         step-by-step screens for pots and sets
 
-       snapshot supplies  ->  ids, images, names, layout, wizard structure
-       ArmLoop supplies   ->  pluId, price, half price, availability
+   Add, rename, reprice or remove a dish on the POS and the site follows on its
+   next menu load. A dish we have no photo for uses the POS photo. Dishes listed
+   in HIDE_PLU are never shown. A NEW pot or set still needs a change here,
+   because each has its own ordering steps.
 
-   That keeps the UI intact while making POS the single source of truth for
-   anything that affects money. Per the integration doc, price is submitted
-   unmodified and is never recalculated client-side.
-
-   Verified against the live test server 2026-09-05: 12 categories, 178 items.
+   menu-data.js is the built-in copy used before the link is on, or if the POS
+   cannot be reached (orders are refused then).
 
    CONTRACT — MenuSource.load() resolves to:
      { currency, table, potFee, condiment{cn,en,price,plu}, fish[], broths[],
@@ -62,6 +62,7 @@
       terminalId: 'T002',
       ordScan:    4000,
       ordLot:     null,         // optional for the open/closed check (739 in their config)
+      imageServer: 'https://img1.cieltek.com/739',   // POS dish photos: <imageServer>/PIC/0301.jpg
     },
     // ArmLoop test shop. Orders here are always marked DO NOT PREPARE.
     // Calling it straight from a browser fails (needs the key + duplicate
@@ -94,6 +95,12 @@
 
   /* ======================================================================== */
 
+  // On the POS but not for customers to order online (staff add these).
+  var HIDE_PLU = [
+    '0901', '0902',   // 打包盒 takeaway boxes
+    '0606', '0607',   // 开瓶费 corkage
+  ];
+
   // Lets a tester override any of the above without editing the file:
   //   <script>window.SEASPICE_POS = { USE_ARMLOOP:true, ENV:'sandbox' }</script>
   // placed before menu-source.js.
@@ -123,13 +130,13 @@
     // adds the header and no key exists in the browser at all.
     apiKey:      '',
     menuGroupNo: '',   // server returns the full menu when this is empty (verified)
-    imageServer: '',   // imageUrl values are relative ("/PIC/0116.jpg")
+    imageServer: SHOP.imageServer || '',   // imageUrl values are relative ("/PIC/0116.jpg")
     lang:        'cn', // 'en' | 'cn' | 'tw'
     showType:    2,    // 0-all 1-kiosk 2-self-ordering 3-cashier 4-online
   };
 
   // Live category ids, read off the server 2026-09-05. Kept for reference and
-  // used by assembleRaw(); the overlay path matches on pluId and doesn't need them.
+  // used by followPos(); the overlay path matches on pluId and doesn't need them.
   var CAT = {
     condiment: '09',   // 调料/位          -> 0105 $3.50
     packages:  'A',    // 套餐             -> A01..A04, all subMenu:1
@@ -245,7 +252,7 @@
       desc:  p.description || '',
       price: pickPrice(p),
       halfPrice: halfOf(p),
-      img:   p.imageUrl ? ARMLOOP.imageServer + p.imageUrl : '',
+      img:   p.imageUrl && ARMLOOP.imageServer ? ARMLOOP.imageServer + p.imageUrl : '',
       avail: p.available !== 0,
       cat:   p.catName || '',
       hot:   p.popular === 1 || undefined,
@@ -369,7 +376,7 @@
       // An item POS removed from this channel simply does not come back in the
       // feed. "Absent" therefore means UNAVAILABLE — not "leave unchanged".
       // 18 items are channel-hidden today; without this they would stay on sale.
-      if (!live) { report.missing.push(item.cn || item.en); item.avail = false; return item; }
+      if (!live) { report.missing.push(item.cn || item.en); item.avail = false; item._absent = true; return item; }
 
       if (typeof live.price === 'number') { item.price = live.price; report.priced++; }
       if (typeof live.halfPrice === 'number') item.halfPrice = live.halfPrice;
@@ -383,31 +390,11 @@
     }
 
     // broths are not POS items: they are only the flavours shown inside 三鲜锅
-    ['fish', 'pots', 'addons', 'packages'].forEach(function (k) {
+    // dishes (addons) are not bound here: followPos() builds that list from the POS
+    ['fish', 'pots', 'packages'].forEach(function (k) {
       if (Array.isArray(menu[k])) menu[k] = menu[k].map(bind);
     });
     if (menu.condiment) bind(menu.condiment);
-
-    // Package options carry no pluId of their own — they name an ordinary item.
-    // Resolve each by name and stamp availability, then take the whole package
-    // off sale if any required group has nothing left to pick.
-    (menu.packages || []).forEach(function (pkg) {
-      if (!Array.isArray(pkg.groups)) return;
-      pkg.groups.forEach(function (g) {
-        var live = 0;
-        (g.opts || []).forEach(function (opt) {
-          var hit = byName[norm(opt.n)] || byName[norm(opt.en)];
-          opt.avail = !(hit && hit.length && hit[0].avail === false);
-          if (opt.avail) live++;
-        });
-        g._liveOpts = live;
-        // A group blocks the set only when NOTHING in it is available. Do not
-        // compare against g.pick: the wizard lets a multi-pick group take the
-        // same option more than once (甜品 is 3 options, pick 4), so one live
-        // option is enough to satisfy any group.
-        if (live === 0) pkg.avail = false;
-      });
-    });
 
     menu._live = report;
     return menu;
@@ -420,35 +407,150 @@
     if (!sets.length) return Promise.resolve(menu);
     return Promise.all(sets.map(function (p) {
       return fetchSubmenu(p.plu).then(function (gs) { p.liveGroups = gs; })
-        .catch(function () { p.liveGroups = null; });   // keep the hardcoded wizard
+        .catch(function () { p.liveGroups = null; p.avail = false; });   // options unknown -> cannot be ordered
     })).then(function () { return menu; });
   }
 
   /* ==========================================================================
-     RAW ASSEMBLY — build the menu purely from ArmLoop, no snapshot.
-     Not the default: it drops the curated images, category order and wizard.
-     Kept because ArmLoop will want it once they host and curate from POS.
+     FOLLOW THE POS — the dish list, fish list and set-menu choices.
+     `menu` is the overlaid snapshot; our own entries only lend a photo,
+     description and 热销 tag to the POS dish with the same code.
      ========================================================================== */
-  function assembleRaw(groups) {
-    var byCat = {};
-    groups.forEach(function (g) { byCat[g.cat.catId] = g.items; });
-    var pick = function (id) { return byCat[id] || []; };
-    var condiment = pick(CAT.condiment)[0];
-    var SKIP = [CAT.condiment, CAT.packages, CAT.pkgParts, CAT.fishInfo, CAT.broths];
+  // POS category -> our tab. Categories not listed here or in NOT_DISHES get a
+  // tab of their own, named as on the POS.
+  var TAB = { '10': '加鱼', '03': '荤菜', '04': '素菜', '05': '主食和小吃', '07': '饮料', '06': '酒类' };
+  var TAB_ORDER = ['热销首选', '加鱼', '荤菜', '素菜', '主食和小吃', '饮料', '酒类', '儿童套餐'];
+  var NOT_DISHES = [CAT.condiment, CAT.packages, CAT.pkgParts, CAT.broths, CAT.other, CAT.fishInfo];
+  var MIN_FEED = 20;   // fewer dishes than this means a broken feed, not a small menu
 
-    return {
-      currency:  'AUD',
-      table:     '01',                       // dine-in table; orderType 2
-      potFee:    30,                         // no pluId in POS yet
-      condiment: condiment || { cn: '调料（每位）', en: 'Condiments per Person', price: 3.5 },
-      fish:      pick(CAT.fish).filter(function (p) { return Number(p.price) >= 50; }),
-      broths:    pick(CAT.broths).concat(pick(CAT.other)),
-      packages:  pick(CAT.packages),
-      addons:    groups.filter(function (g) { return SKIP.indexOf(g.cat.catId) < 0; })
-                       .reduce(function (a, g) { return a.concat(g.items); }, []),
-      addonCats: groups.filter(function (g) { return SKIP.indexOf(g.cat.catId) < 0; })
-                       .map(function (g) { return g.cat.catName2 || g.cat.catName1; }),
-    };
+  // POS text goes into the page's HTML, so drop anything that could break it.
+  function cleanName(s) {
+    return String(s || '').normalize('NFKC').replace(/[⺀-⿟]/g, function (c) { return FOLD[c] || c; })
+      .replace(/'/g, '’').replace(/[<>"`\\]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  // 盲曹一条(约1kg) / 盲曹(一份) / 盲曹 -> the same dish
+  function baseName(s) {
+    return norm(cleanName(s).replace(/\(.*?\)|\[.*?\]/g, '').replace(/一条|一份|限量|和/g, ''));
+  }
+  // Same dish under the same code? If the POS reused a code for something else,
+  // our old photo and description must not follow it.
+  function sameDish(a, b) {
+    a = baseName(a); b = baseName(b);
+    if (!a || !b) return false;
+    var s = a.length <= b.length ? a : b, l = s === a ? b : a, hit = 0;
+    for (var i = 0; i < s.length; i++) if (l.indexOf(s[i]) >= 0) hit++;
+    return hit / s.length >= 0.5;
+  }
+
+  function followPos(menu, groups) {
+    var ours = {}, dishes = [], everyDish = [], catEn = {}, tabs = [];
+    (menu.addons || []).forEach(function (x) { if (x.plu) ours[String(x.plu)] = x; });
+
+    groups.forEach(function (g) {
+      var id = String(g.cat.catId);
+      if (id === CAT.fishInfo || id === CAT.broths) everyDish = everyDish.concat(g.items);
+      if (NOT_DISHES.indexOf(id) >= 0 || g.cat.beingVirtual === 1) return;
+      var tab = TAB[id] || cleanName(g.cat.catName2 || g.cat.catName1);
+      if (!TAB[id]) catEn[tab] = cleanName(g.cat.catName1);
+      g.items.forEach(function (p) {
+        var plu = String(p.plu), cn = cleanName(p.cn || p.en), en = cleanName(p.en);
+        everyDish.push(p);
+        if (HIDE_PLU.indexOf(plu) >= 0 || !cn || typeof p.price !== 'number') return;
+        var c = ours[plu];
+        if (c && !sameDish(c.cn, cn) && !(p.en && sameDish(c.en, p.en))) c = null;
+        var d = {
+          id: c ? c.id : 'p' + plu.replace(/[^\w-]/g, ''), plu: plu, cn: cn, en: en, price: p.price,
+          cat: /儿童/.test(cn) ? '儿童套餐' : tab, hot: !!((c && c.hot) || p.hot),
+          desc: (c && c.desc) || '', img: (c && c.img) || p.img || '',
+          _multiPrice: p._multiPrice, _priceList: p._priceList, _subMenu: p._subMenu, _raw: p._raw,
+        };
+        if (typeof p.halfPrice === 'number') { d.half = true; d.halfPrice = p.halfPrice; }
+        if (p.avail === false) d.avail = false;
+        // A dish with compulsory options of its own needs a screen we don't have.
+        if (p._subMenu === 1) d.avail = false;
+        if (tabs.indexOf(d.cat) < 0) tabs.push(d.cat);
+        dishes.push(d);
+      });
+    });
+    if (dishes.length < MIN_FEED) throw new Error('POS menu looks incomplete: ' + dishes.length + ' dishes');
+
+    menu.addons = dishes;
+    menu.catEn = catEn;
+    menu.addonCats = TAB_ORDER.filter(function (t) { return tabs.indexOf(t) >= 0 || (t === '热销首选' && dishes.some(function (d) { return d.hot; })); })
+      .concat(tabs.filter(function (t) { return TAB_ORDER.indexOf(t) < 0; }));
+    if (menu._live) menu._live.priced += dishes.length;
+
+    followFish(menu, groups);
+    (menu.packages || []).forEach(function (p) { followSet(p, everyDish, dishes); });
+    menu.packages = (menu.packages || []).filter(function (p) { return !p._absent; });
+    return menu;
+  }
+
+  // Fish for the pots: POS category 998. A fish no pot lists as an option is sold out.
+  function followFish(menu, groups) {
+    var feed = [], inPots = {}, potsKnown = false;
+    groups.forEach(function (g) { if (String(g.cat.catId) === CAT.fishInfo) feed = g.items; });
+    if (!feed.length) return;
+    (menu.pots || []).forEach(function (p) {
+      (p.liveGroups || []).forEach(function (g) { (g.attrs || []).forEach(function (a) { inPots[String(a.pluId)] = true; }); });
+    });
+    potsKnown = feed.some(function (f) { return inPots[String(f.plu)]; });
+    menu.fish = (menu.fish || []).filter(function (f) { return !f._absent; });
+    feed.forEach(function (f) {
+      var plu = String(f.plu), mine = menu.fish.filter(function (x) { return String(x.plu) === plu; })[0];
+      if (!mine) {
+        if (!inPots[plu]) return;                    // listed for information only
+        mine = { id: 'f' + plu.replace(/[^\w-]/g, ''), plu: plu, cn: cleanName(f.cn).replace(/\(一份\)/, ''), price: f.price, tag: '', desc: '', note: '', img: f.img, _raw: f._raw };
+        menu.fish.push(mine);
+      }
+      mine.en = cleanName(f.en) || mine.en;
+      if (f.avail === false || (potsKnown && !inPots[plu])) mine.avail = false;
+    });
+  }
+
+  // Set choices from the POS groups. Photos come from our own list, then the dish
+  // of the same name, then the POS. A dish that is sold out by itself is sold out
+  // inside the sets too, so staff only mark it once.
+  function followSet(p, everyDish, dishes) {
+    if (p._absent || !Array.isArray(p.liveGroups)) return;
+    function alone(name) {
+      var n = baseName(name), same = everyDish.filter(function (d) { return baseName(d.cn) === n; });
+      // the fish sold for the pots decides, not the whole fish sold by weight
+      var potFish = same.filter(function (d) { return d._raw && String(d._raw.catId) === CAT.fishInfo; });
+      if (potFish.length) return potFish;
+      if (same.length || n.length < 2) return same;
+      var near = everyDish.filter(function (d) { var b = baseName(d.cn); return b.length > 1 && (b.indexOf(n) >= 0 || n.indexOf(b) >= 0); });
+      return near.length === 1 ? near : [];
+    }
+    var old = p.groups || [], oldOpts = old.reduce(function (a, g) { return a.concat(g.opts || []); }, []);
+    function toOpt(a) {
+      var n = cleanName(a.pluName2 || a.pluName1), twin = alone(n);
+      var mine = oldOpts.filter(function (o) { return norm(o.n) === norm(n); })[0] ||
+                 oldOpts.filter(function (o) { return sameDish(o.n, n) && (norm(n).indexOf(norm(o.n)) >= 0 || norm(o.n).indexOf(norm(n)) >= 0); })[0];
+      var ourDish = twin.length ? dishes.filter(function (d) { return String(d.plu) === String(twin[0].plu); })[0] : null;
+      return {
+        n: n, en: cleanName(a.pluName1), plu: String(a.pluId), price: a.price || 0,
+        img: (mine && mine.img) || (ourDish && ourDish.img) || (a.imageUrl && ARMLOOP.imageServer ? ARMLOOP.imageServer + a.imageUrl : ''),
+        desc: (mine && mine.desc) || '',
+        avail: a.available !== 0 && !(twin.length && twin.every(function (t) { return t.avail === false; })),
+      };
+    }
+    if (p.fixed) {
+      var up = p.liveGroups.length ? (p.liveGroups[0].attrs || [])[0] : null;
+      if (!up) { p.drinkUp = null; return; }
+      var u = toOpt(up);
+      p.drinkUp = u.avail ? { cn: u.n, en: u.en, price: u.price, img: u.img || (p.drinkUp && p.drinkUp.img) } : null;
+      return;
+    }
+    var next = [];
+    p.liveGroups.forEach(function (g, gi) {
+      if (!(g.must === 1 || g.min > 0)) return;       // optional extras have no screen yet
+      var en = cleanName(g.pluName1), was = old.filter(function (o) { return norm(o.en) === norm(en); })[0] || (old.length === p.liveGroups.length ? old[gi] : null);
+      var opts = (g.attrs || []).map(toOpt);
+      next.push({ label: cleanName(g.pluName2) || (was && was.label) || en, en: en, pick: g.min || 1, opts: opts, _gi: gi });
+      if (!opts.some(function (o) { return o.avail; })) p.avail = false;   // nothing left to choose
+    });
+    if (next.length) p.groups = next; else p.avail = false;
   }
 
   /* ========================================================================== */
@@ -462,10 +564,11 @@
     // showing an empty menu — keep that behaviour.
     load: function () {
       if (!USE_ARMLOOP) return Promise.resolve(resolveSync());
-      var snapshot = resolveSync();
+      var snapshot = window.SEASPICE;      // not the local editor's copy: the POS leads here
       return fetchArmLoop()
-        .then(function (groups) { return overlay(snapshot, groups); })
-        .then(attachPackageGroups)
+        .then(function (groups) {
+          return attachPackageGroups(overlay(snapshot, groups)).then(function (menu) { return followPos(menu, groups); });
+        })
         .then(function (menu) {
           var r = menu._live || {};
           console.info('[MenuSource] ArmLoop live: ' + r.priced + ' prices, ' +
@@ -485,7 +588,8 @@
     // exposed for testing and for the order builder
     _mapPlu:      mapPlu,
     _overlay:     overlay,
-    _assembleRaw: assembleRaw,
+    _followPos:   followPos,
+    _sameDish:    sameDish,
     _fetchMenu:   fetchArmLoop,
     _fetchSubmenu: fetchSubmenu,
     _norm:        norm,

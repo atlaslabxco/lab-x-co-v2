@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="menu-data.js?v=34"></script>
-<script src="menu-source.js?v=8"></script>
-<script src="pos-order.js?v=4"></script>
+<script src="menu-data.js?v=35"></script>
+<script src="menu-source.js?v=9"></script>
+<script src="pos-order.js?v=5"></script>
 <script src="menu-test.js?v=1"></script>  <!-- POS 结构验证用；只在 ?test=1 时载入到菜单 -->
 <style>
   :root{
@@ -789,6 +789,7 @@ window.startOrder=function(){
   go('hub');
 }
 
+const hubSets = () => M.packages.filter(p=>!p.test);   // only the sets the POS sells
 function scrHub(){
   return `<div class="screen scroll">${topbar()}
     ${testBlock()}
@@ -809,11 +810,11 @@ function scrHub(){
         <div class="badges"><span class="bdg">${t('bdg_multi')}</span><span class="bdg">${t('bdg_popular')}</span></div>
         <h1>${t('hero3_h')}</h1><div class="tag">${t('hero3_t')}</div><div class="sub">${t('hero3_s')}</div>
         <button class="pill" onclick="startHotpot()">${t('pick_now')}</button></div>
-      <div class="hero" onclick="scrollToPkg()"><div class="herobg" style="background-image:url('${M.packages[0].img}')"></div><div class="heroveil"></div>
+      ${hubSets().length?`<div class="hero" onclick="scrollToPkg()"><div class="herobg" style="background-image:url('${hubSets()[0].img}')"></div><div class="heroveil"></div>
         <div class="badges"><span class="bdg">${t('bdg_value')}</span><span class="bdg">${t('bdg_limited')}</span></div>
         <h1>${t('hero4_h')}</h1><div class="tag">${t('hero4_t')}</div><div class="sub">${t('hero4_s')}</div>
-        <button class="pill">${t('view_pkg')}</button></div>
-    </div><div class="herodots"><span class="herodot on" onclick="heroDot(0)"></span><span class="herodot" onclick="heroDot(1)"></span><span class="herodot" onclick="heroDot(2)"></span><span class="herodot" onclick="heroDot(3)"></span></div></div>
+        <button class="pill">${t('view_pkg')}</button></div>`:''}
+    </div><div class="herodots"><span class="herodot on" onclick="heroDot(0)"></span><span class="herodot" onclick="heroDot(1)"></span><span class="herodot" onclick="heroDot(2)"></span>${hubSets().length?'<span class="herodot" onclick="heroDot(3)"></span>':''}</div></div>
     <div class="seclbl2">${t('sec_ala')} <small>${t('sec_ala_sm')}</small></div>
     <div class="cards">
       ${hubCard('assets/menu/0101.jpg',t('hero1_h'),'Cold Pot Fish',t('card1_a'),t('card1_s'),"startFish('冷锅鱼')")}
@@ -821,8 +822,8 @@ function scrHub(){
       ${hubCard('assets/menu/0112.jpg',t('card3_n'),'Hot Pot',t('card3_a'),t('card3_s'),"startHotpot()")}
       ${hubCard('assets/menu/0402.jpg',t('card4_n'),'Add-ons',t('card4_a'),t('card4_s'),"startAddons()")}
     </div>
-    <div class="seclbl2" id="pkg-section" style="margin-top:6px">${t('sec_pkg')} <small>${t('sec_pkg_sm')}</small></div>
-    <div class="pkgrow">${M.packages.filter(p=>!p.test).map(pkgCard).join('')}</div>
+    ${hubSets().length?`<div class="seclbl2" id="pkg-section" style="margin-top:6px">${t('sec_pkg')} <small>${t('sec_pkg_sm')}</small></div>
+    <div class="pkgrow">${hubSets().map(pkgCard).join('')}</div>`:''}
     <div style="height:8px"></div></div>`;
 }
 // ---- hero auto-slider ----
@@ -931,13 +932,28 @@ window.pkgQty=function(o,d){ const g=pkgById(S.pkgId).groups[S.pkgStep], sel=S.p
 // If a refresh sells out something already picked in the wizard, drop it so the
 // customer re-picks rather than carrying a dead option through to the cart.
 function reconcilePkgSel(){
-  const p=S.pkgId!=null?pkgById(S.pkgId):null; if(!p||!p.groups) return;
+  if(S.pkgId==null) return;
+  const p=pkgById(S.pkgId);
+  if(!p){ S.pkgId=null; S.pkgSel={}; S.pkgStep=0; if(S.screen==='pkgstep'||S.screen==='pkgconfirm') S.screen='hub'; return; }
+  if(p.fixed){ if(!p.drinkUp) S.pkgUp=false; return; }
+  if(S.pkgStep>=p.groups.length) S.pkgStep=p.groups.length-1;
+  Object.keys(S.pkgSel).forEach(i=>{ if(!p.groups[i]) delete S.pkgSel[i]; });
   p.groups.forEach((g,i)=>{
     const sel=S.pkgSel[i]; if(sel==null) return;
-    const dead=n=>{const x=g.opts.find(y=>y.n===n); return x&&x.avail===false;};
+    const dead=n=>{const x=g.opts.find(y=>y.n===n); return !x||x.avail===false;};
     if(typeof sel==='string'){ if(dead(sel)) delete S.pkgSel[i]; }
     else Object.keys(sel).forEach(n=>{ if(dead(n)) delete sel[n]; });
   });
+  // a choice already made is gone while on the summary -> back to that step
+  if(S.screen==='pkgconfirm'){ const i=p.groups.findIndex((g,i)=>!pkgGroupDone(g,S.pkgSel[i])); if(i>=0){ S.pkgStep=i; S.screen='pkgstep'; } }
+}
+function pkgGroupDone(g,sel){ return g.pick>1 ? Object.values(sel||{}).reduce((a,b)=>a+b,0)===g.pick : sel!=null; }
+// A set in the cart is only orderable while everything chosen in it is.
+function setStillOk(ref){
+  const p=pkgById(ref.id); if(!p||!avail(p)) return false;
+  if(p.fixed) return !ref.up||!!p.drinkUp;
+  return Object.keys(ref.sel||{}).every(i=>{ const s=ref.sel[i], g=p.groups[i];
+    return g && (typeof s==='string'?[s]:Object.keys(s)).every(n=>{ const o=g.opts.find(x=>x.n===n); return o&&o.avail!==false; }); });
 }
 window.pkgNext=function(){ if(S.pkgStep>=pkgById(S.pkgId).groups.length-1) go('pkgconfirm'); else {S.pkgStep++; render();} }
 window.pkgBack=function(){ if(S.pkgStep<=0) go('hub'); else {S.pkgStep--; render();} }
@@ -1057,7 +1073,7 @@ function scrBroth(){
 // ---- add-ons ----
 const CAT_EN = {'热销首选':'Most Popular','加鱼':'Extra Fish','荤菜':'Meat','素菜':'Vegetables',
   '主食和小吃':'Staples & Snacks','饮料':'Drinks','酒类':'Alcohol','儿童套餐':'Kids'};
-const catName = c => S.lang==='en' ? (CAT_EN[c]||c) : c;
+const catName = c => S.lang==='en' ? (CAT_EN[c]||(M.catEn&&M.catEn[c])||c) : c;   // catEn: tabs that came from the POS
 // dish names used as flow titles
 const DISH_EN = {'冷锅鱼':'Cold Pot Fish','酸菜鱼':'Pickled Cabbage Fish','鱼火锅':'Fish Hotpot'};
 const dishName = d => S.lang==='en' ? (DISH_EN[d]||d) : d;
@@ -1075,7 +1091,7 @@ function addonCard(it){
   const ctrl=q>0
     ? `<div class="qtyctl"><button onclick="addQty('${it.id}','${por}',-1)">−</button><span class="qn">${q}</span><button onclick="addQty('${it.id}','${por}',1)">+</button></div>`
     : `<button class="addbtn" onclick="addQty('${it.id}','${por}',1)">+</button>`;
-  return `<div class="acard${soCls(it)}">${soBadge(it)}${it.img?`<img class="ai" src="${it.img}">`:`<div class="aemoji">${PLACE_ICON}</div>`}
+  return `<div class="acard${soCls(it)}">${soBadge(it)}${it.img?`<img class="ai" loading="lazy" src="${it.img}">`:`<div class="aemoji">${PLACE_ICON}</div>`}
     <div class="an">${nm(it)} ${it.hot?`<span class="hot">${t('tag_hot')}</span>`:''}</div><div class="ae">${sub(it)}</div>
     ${S.lang==='cn'&&it.desc?`<div class="ad">${it.desc}</div>`:''}${seg}<div class="arow">${priceHtml}${ctrl}</div></div>`;
 }
@@ -1140,6 +1156,8 @@ window.addQty=function(id,por,d){ if(d>0&&!avail(addonById(id))) return;
 // the customer is told, they decide. reconcileSelections() returns what went away.
 function reconcileSelections(){
   const gone=[];
+  Object.keys(S.addons).forEach(k=>{ if(!addonById(k.split('|')[0])) delete S.addons[k]; });      // taken off the POS
+  Object.keys(S.addons).forEach(k=>{ const [id,por]=k.split('|'); if(por==='half'&&!addonById(id).half) delete S.addons[k]; });
   if(S.order.fish!=null && !avail(FISH[S.order.fish])){ gone.push(nm(FISH[S.order.fish])); S.order.fish=null; }
   if(S.flow==='fish' && curPot() && !avail(curPot())){
     const alt=potChoices().find(avail); gone.push(nm(curPot()));
@@ -1155,7 +1173,7 @@ function soldOutInCart(){
     if(!c.ref) return false;
     if(c.ref.kind==='addon')   return !avail(addonById(c.ref.id));
     if(c.ref.kind==='fish')    return !avail(M.fish.find(f=>f.id===c.ref.id)) || !avail(potById(c.ref.pot));
-    if(c.ref.kind==='package') return !avail(pkgById(c.ref.id));
+    if(c.ref.kind==='package') return !setStillOk(c.ref);
     if(c.ref.kind==='hotpot')  return !avail(threePot());
     return false;
   });
@@ -1176,7 +1194,9 @@ function refreshMenu(reason,force){
   if(!force && Date.now()-_lastRefresh < REFRESH_MIN_GAP) return Promise.resolve(null);
   _refreshing = MenuSource.load().then(menu=>{
     if(TESTMODE && window.SEASPICE_TEST) menu.packages = menu.packages.concat(window.SEASPICE_TEST);
+    const fishId=S.order.fish!=null&&FISH[S.order.fish]?FISH[S.order.fish].id:null;
     M=menu; C=M.currency; FISH=M.fish; BROTHS=M.broths;
+    if(fishId!=null){ const i=FISH.findIndex(f=>f.id===fishId); S.order.fish=i<0?null:i; if(i<0&&S.flow==='fish'&&S.screen!=='hub') S.screen='fish'; }
     if(M.addonCats.indexOf(S.addonTab)<0) S.addonTab=M.addonCats[0];
     const gone=reconcileSelections();
     _lastRefresh=Date.now();
@@ -1520,6 +1540,10 @@ function render(){
   if(S.screen==='hub') attachHero();
   if(S.screen==='addons') attachAddonScroll();
 }
+// ---- a dish photo that fails to load becomes the placeholder bowl ----
+document.addEventListener('error',e=>{ const i=e.target; if(!i||i.tagName!=='IMG') return;
+  const cls={ai:'aemoji',thumb:'emoji',cthumb:'cthumb ph'}[i.className]; if(!cls) return;
+  const d=document.createElement('div'); d.className=cls; d.innerHTML=PLACE_ICON; i.replaceWith(d); },true);
 // ---- dismiss the keyboard: tap outside the field, or swipe down ----
 // iOS keeps the keyboard up when you tap blank space, hiding the button under it.
 (function(){
