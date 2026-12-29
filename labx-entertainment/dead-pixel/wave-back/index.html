@@ -429,7 +429,7 @@ html{scroll-padding-top:calc(var(--hh,71px) + 40px)}
   /* keep the name of the current section in view in the menu */
   var late;
   function reveal() { var a = local.querySelector('[aria-current="true"]'); if (!a) return; var d = a.parentNode; d.scrollLeft = a.offsetLeft - d.offsetLeft - (d.clientWidth - a.offsetWidth) / 2; }
-  addEventListener('resize', reveal); addEventListener('pageshow', reveal);
+  addEventListener('resize', reveal); if (window.ResizeObserver) new ResizeObserver(reveal).observe(local.querySelector('a').parentNode); addEventListener('pageshow', reveal);
   function spot() {
     var y = local.getBoundingClientRect().bottom + 80, id = '';
     links.forEach(function (a) { if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top <= y) id = a.getAttribute('href'); });
