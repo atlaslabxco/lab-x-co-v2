@@ -27,6 +27,7 @@ html:lang(zh-Hant){--sans:'Archivo','Noto Sans TC','PingFang TC','Microsoft Jhen
 .sx-lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 .sx-wa{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);padding:0 16px;min-height:40px;display:inline-flex;align-items:center;border-radius:2px;white-space:nowrap}
 .sx-wa:hover{background:#fff;color:var(--ink)}
+@media (min-width:901px) and (max-width:1240px){.sx-head-in{column-gap:16px}.sx-nav{column-gap:12px;letter-spacing:.02em}.sx-wa{padding:0 10px;letter-spacing:.04em}.sx-lang button{padding:0 8px}}
 @media (max-width:900px){.sx-nav{order:3;flex-basis:100%}.sx-nav a{padding:8px 0}}
 @media (max-width:420px){.sx-wa{display:none}}
 
