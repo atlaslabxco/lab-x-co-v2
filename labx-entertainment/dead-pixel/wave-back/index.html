@@ -60,6 +60,11 @@ main :focus-visible,.zoom :focus-visible{outline:3px solid #F2F0EB;outline-offse
 figure{margin:0}
 .cmp{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .cmp video{position:absolute;inset:0}.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
+.mv{position:absolute;inset:0;overflow:hidden;pointer-events:none}.mv img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+.face,.one{position:relative}
+.cmp .mv{z-index:1}.cmp .mv img{position:absolute;top:0;left:0;width:200%;object-fit:fill}.cmp .mv img:first-child{left:-100%}
+.cmp .tag,.cmp .bar{z-index:2}
+.pg .mv{left:5%;top:21%;width:46.25%;height:64%;right:auto;bottom:auto}.pg .mv img{object-fit:fill}
 .cmp .tag{position:absolute;bottom:12px;padding:7px 10px;background:rgba(8,8,10,.78);color:#F2F0EB;font:500 13px/1.2 var(--sans);transition:opacity .15s;pointer-events:none}
 .cmp .l{left:12px}.cmp .r{right:12px}
 .cmp .bar{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#F2F0EB;pointer-events:none}
@@ -238,7 +243,32 @@ figcaption p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#C9C6BE;text-wr
 
   /* every moving clip: loads and plays only while it is on screen */
   var seen = new Map();
-  function run(v) { if (seen.get(v) && !paused) v.play().catch(function () {}); else v.pause(); }
+  /* iPhones in Low Power Mode refuse to start videos. Then an animated picture of the same clip takes the video's place. */
+  function swap(v, on) {
+    var box = v.parentNode, m = box.querySelector('.mv');
+    if (!on) { if (m) m.remove(); return; }
+    if (m) return;
+    m = document.createElement('span'); m.className = 'mv'; m.setAttribute('aria-hidden', 'true');
+    for (var k = box.classList.contains('cmp') ? 2 : 1; k > 0; k--) { var i = document.createElement('img'); i.alt = ''; i.src = v.getAttribute('src').replace('.mp4', '.webp'); m.appendChild(i); }
+    v.insertAdjacentElement('afterend', m); if (box.sync) box.sync();
+  }
+  function run(v) {
+    v.miss = 0;
+    if (!seen.get(v) || paused) { v.pause(); swap(v, false); return; }
+    var p = v.play(); if (p) p.catch(function (e) { if (e.name !== 'AbortError' && seen.get(v) && !paused) swap(v, true); });
+  }
+/* once a second: a clip on screen that has stopped is started again; if it stays still, the picture takes over */
+  setInterval(function () {
+    if (document.hidden || paused) return;
+    seen.forEach(function (vis, v) {
+      if (!vis) return;
+      var moving = !v.paused && v.currentTime !== v.was; v.was = v.currentTime;
+      if (moving) { v.miss = 0; swap(v, false); return; }
+      v.miss = (v.miss || 0) + 1;
+      if (v.miss === 1 && v.paused) { var p = v.play(); if (p) p.catch(function () {}); }
+      if (v.miss === 4) swap(v, true);
+    });
+  }, 1000);
   var io = new IntersectionObserver(function (en) { en.forEach(function (x) { seen.set(x.target, x.isIntersecting); run(x.target); }); }, { threshold: .25 });
 
   for (var n = 1; n <= N; n++) {
@@ -284,7 +314,8 @@ figcaption p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#C9C6BE;text-wr
       if (s === poster && !poster.naturalWidth) return;
       x.drawImage(s, w, 0, w, h, 0, 0, w, h); if (k > 0) x.drawImage(s, 0, 0, k, h, 0, 0, k, h);
     }
-    function set(p) { at = Math.max(0, Math.min(100, p)); bar.style.left = at + '%'; L.style.opacity = at < 32 ? 0 : 1; R.style.opacity = at > 68 ? 0 : 1; box.setAttribute('aria-valuenow', Math.round(at)); draw(); }
+    box.sync = function () { var g = box.querySelector('.mv img:last-child'); if (g) g.style.clipPath = 'inset(0 ' + (100 - at / 2) + '% 0 0)'; };
+    function set(p) { at = Math.max(0, Math.min(100, p)); bar.style.left = at + '%'; L.style.opacity = at < 32 ? 0 : 1; R.style.opacity = at > 68 ? 0 : 1; box.setAttribute('aria-valuenow', Math.round(at)); box.sync(); draw(); }
     function loop() { if (!on) return; draw(); requestAnimationFrame(loop); }
     v.addEventListener('playing', function () { if (!on) { on = true; loop(); } }); v.addEventListener('pause', function () { on = false; });
     poster.onload = draw; poster.src = v.poster;
