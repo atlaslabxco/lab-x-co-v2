@@ -772,7 +772,7 @@ class Component extends DCLogic {
         addColor: on ? '#C80026' : '#0A1C38', toggleLabel: (on ? 'Remove ' : 'Add ') + g.name + (on ? ' from shortlist' : ' to shortlist') };
     };
 
-    const strip = [['ironfall', 'img/h-iron.webp', '42% 50%'], ['harbor-lights', 'img/h-harbor.webp', '52% 50%'], ['last-exit', 'img/h-exit.webp', '66% 50%'], ['koi-rising', 'img/h-koi.webp', '58% 50%'], ['paw-and-order', 'img/h-paw.webp', '50% 50%']];
+    const strip = [['steam-express', 'img/h-steam.webp', '30% 75%'], ['sea-king-hunter', 'img/h-seaking.webp', '40% 70%'], ['last-exit', 'img/h-exit.webp', '66% 75%'], ['river-spin', 'img/h-river.webp', '55% 80%'], ['paw-and-order', 'img/h-paw.webp', '50% 50%']];
     if (narrow) strip.unshift(strip.splice(2, 1)[0]);
     const f = BY[st.hero];
 
@@ -822,7 +822,7 @@ class Component extends DCLogic {
       flex: FLEX.map(([id, img, pos, big, line]) => { const on = id === st.flex; return { name: BY[id].name, alt: on ? BY[id].name : '', img, pos, big, line, on, off: !on, show: on ? 1 : 0, zoom: on ? 'scale(1)' : 'scale(1.06)', bg: on ? '#FFFFFF' : 'rgba(10,28,56,0.24)', fg: on ? '#0A1C38' : '#FFFFFF', pick: () => this.setState({ flex: id }) }; }),
       goMine: this.go('library', { f: { ...NONE(), studio: ['AXRGame'] }, q: '', max: 24 }),
 
-      stripH: narrow ? 'clamp(260px, 56vw, 440px)' : 'clamp(240px, 21vw, 320px)', stripScroll: narrow ? 'auto' : 'hidden', chipWrap: narrow ? 'nowrap' : 'wrap', stripMove: calm ? 'none' : 'flex 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)',
+      stripH: narrow ? 'clamp(260px, 56vw, 440px)' : 'clamp(260px, 30vw, 460px)', stripScroll: narrow ? 'auto' : 'hidden', chipWrap: narrow ? 'nowrap' : 'wrap', stripMove: calm ? 'none' : 'flex 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)',
       heroes: strip.map(([id, img, pos]) => ({ img, pos, on: st.hero === id, label: 'Show ' + BY[id].name, flex: narrow ? '0 0 86%' : (st.hero === id ? '4.4 1 0' : '1 1 0'), pick: set({ hero: id }), hover: () => { if (!narrow) this.setState({ hero: id }); } })),
       onStrip: (e) => { if (!narrow) return; const el = e.currentTarget, i = Math.min(strip.length - 1, Math.round(el.scrollLeft / (el.clientWidth * 0.86 + 6))); const at = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 ? strip.length - 1 : i; if (strip[at][0] !== st.hero) this.setState({ hero: strip[at][0] }); },
       feat: { name: f.name, facts: f.type + ', ' + f.screen.toLowerCase() + ', playable demo', url: 'https://axrgame.com/en/games/' + f.id, add: toggle(f.id), on: inList(f.id), addLabel: inList(f.id) ? 'Remove from shortlist' : 'Add to shortlist' },
