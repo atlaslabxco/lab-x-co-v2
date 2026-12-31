@@ -79,6 +79,16 @@
     .lxa-step{height:clamp(170px,15vw,210px); margin:-8px -8px 0}
     .lxa-ess{display:grid; grid-template-columns:76px minmax(0,1fr); gap:20px; align-items:center; border-bottom:1px solid var(--rule); padding:20px 0}
     .lxa-ess img{display:block; width:76px; height:76px}
+    .lxa-esss{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:0 40px; margin-top:12px}
+    .lxa-ess .t{font-weight:600; font-size:19px}
+    .lxa-ess p{margin:6px 0 0; font-size:15px; line-height:1.5; color:var(--muted)}
+    @media (max-width:700px){
+      .lxa-esss{grid-template-columns:1fr 1fr; gap:8px; margin-top:28px}
+      .lxa-ess{display:block; background:var(--card); border:0; padding:16px}
+      .lxa-ess img{width:56px; height:56px; margin:0 0 8px -4px}
+      .lxa-ess .t{font-size:17px; line-height:1.25}
+      .lxa-ess p{margin-top:8px; font-size:14px}
+    }
     .lxa-cta{position:relative; margin-top:clamp(48px,6vw,96px); background:var(--ac); color:#0a0300; padding:clamp(28px,4vw,56px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px 40px; align-items:end}
     .lxa-cta>img{display:block; width:100%; height:auto; margin-bottom:calc(-1*clamp(28px,4vw,56px)); grid-column:2; grid-row:1/3}
     @media (min-width:1001px){.lxa-biz article:nth-child(-n+2) ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -218,13 +228,13 @@
   </div>
 
   <div class="lxa-sep"><h2 class="sx-h2" data-zh="每个团队都包括" data-zht="每個團隊都包括">Every team comes with</h2><span class="mono" data-zh="+ 6 项基本保障" data-zht="+ 6 項基本保障">+ 06 essentials</span></div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:0 40px; margin-top:12px">
-    <div class="lxa-ess"><img src="../assets/agent/pc.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div style="font-weight:600; font-size:19px" data-zh="在你的办公室运行" data-zht="在你的辦公室運行">Runs in your office</div><p style="margin:6px 0 0; font-size:15px; line-height:1.5; color:var(--muted)" data-zh="一台属于你的安静小电脑。你的文件和客户资料都留在你这里。" data-zht="一台屬於你的安靜小電腦。你的文件和客戶資料都留在你這裡。">A small, quiet PC you own. Your files and customer data stay with you.</p></div></div>
-    <div class="lxa-ess"><img src="../assets/agent/approve.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div style="font-weight:600; font-size:19px" data-zh="有风险的事由你批准" data-zht="有風險的事由你批准">You approve anything risky</div><p style="margin:6px 0 0; font-size:15px; line-height:1.5; color:var(--muted)" data-zh="发给客户的信息、公开发布的内容和付款，都会先在手机上等你批准。" data-zht="發給客戶的信息、公開發佈的內容和付款，都會先在手機上等你批准。">Messages to customers, posts and payments wait for your OK on your phone.</p></div></div>
-    <div class="lxa-ess"><img src="../assets/agent/lock.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div style="font-weight:600; font-size:19px" data-zh="密码只在你手上" data-zht="密碼只在你手上">Passwords stay with you</div><p style="margin:6px 0 0; font-size:15px; line-height:1.5; color:var(--muted)" data-zh="助理通过你设置的连接工作，永远看不到你的密码。" data-zht="助理通過你設置的連接工作，永遠看不到你的密碼。">Agents work through connections you set up. They never see your passwords.</p></div></div>
-    <div class="lxa-ess"><img src="../assets/agent/phone.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div style="font-weight:600; font-size:19px" data-zh="团队就在你的手机里" data-zht="團隊就在你的手機裡">Your team on your phone</div><p style="margin:6px 0 0; font-size:15px; line-height:1.5; color:var(--muted)" data-zh="和每个助理聊天，看谁在做什么，需要你的时候会通知你。" data-zht="和每個助理聊天，看誰在做什麼，需要你的時候會通知你。">Chat with each agent, see who is working on what, and get a ping when you're needed.</p></div></div>
-    <div class="lxa-ess"><img src="../assets/agent/costs.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div style="font-weight:600; font-size:19px" data-zh="费用有上限" data-zht="費用有上限">Costs kept in check</div><p style="margin:6px 0 0; font-size:15px; line-height:1.5; color:var(--muted)" data-zh="用量上限会在费用变高之前暂停繁重的工作。" data-zht="用量上限會在費用變高之前暫停繁重的工作。">Usage limits pause heavy work before it runs up a bill.</p></div></div>
-    <div class="lxa-ess"><img src="../assets/agent/backup.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div style="font-weight:600; font-size:19px" data-zh="每晚备份" data-zht="每晚備份">Backed up every night</div><p style="margin:6px 0 0; font-size:15px; line-height:1.5; color:var(--muted)" data-zh="助理的笔记、设置和工作每天都会复制到电脑以外的地方。" data-zht="助理的筆記、設置和工作每天都會複製到電腦以外的地方。">Your agents' notes, settings and work are copied off the PC daily.</p></div></div>
+  <div class="lxa-esss">
+    <div class="lxa-ess"><img src="../assets/agent/pc.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div class="t" data-zh="在你的办公室运行" data-zht="在你的辦公室運行">Runs in your office</div><p data-zh="一台属于你的安静小电脑。你的文件和客户资料都留在你这里。" data-zht="一台屬於你的安靜小電腦。你的文件和客戶資料都留在你這裡。">A small, quiet PC you own. Your files and customer data stay with you.</p></div></div>
+    <div class="lxa-ess"><img src="../assets/agent/approve.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div class="t" data-zh="有风险的事由你批准" data-zht="有風險的事由你批准">You approve anything risky</div><p data-zh="发给客户的信息、公开发布的内容和付款，都会先在手机上等你批准。" data-zht="發給客戶的信息、公開發佈的內容和付款，都會先在手機上等你批准。">Messages to customers, posts and payments wait for your OK on your phone.</p></div></div>
+    <div class="lxa-ess"><img src="../assets/agent/lock.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div class="t" data-zh="密码只在你手上" data-zht="密碼只在你手上">Passwords stay with you</div><p data-zh="助理通过你设置的连接工作，永远看不到你的密码。" data-zht="助理通過你設置的連接工作，永遠看不到你的密碼。">Agents work through connections you set up. They never see your passwords.</p></div></div>
+    <div class="lxa-ess"><img src="../assets/agent/phone.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div class="t" data-zh="团队就在你的手机里" data-zht="團隊就在你的手機裡">Your team on your phone</div><p data-zh="和每个助理聊天，看谁在做什么，需要你的时候会通知你。" data-zht="和每個助理聊天，看誰在做什麼，需要你的時候會通知你。">Chat with each agent, see who is working on what, and get a ping when you're needed.</p></div></div>
+    <div class="lxa-ess"><img src="../assets/agent/costs.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div class="t" data-zh="费用有上限" data-zht="費用有上限">Costs kept in check</div><p data-zh="用量上限会在费用变高之前暂停繁重的工作。" data-zht="用量上限會在費用變高之前暫停繁重的工作。">Usage limits pause heavy work before it runs up a bill.</p></div></div>
+    <div class="lxa-ess"><img src="../assets/agent/backup.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><div><div class="t" data-zh="每晚备份" data-zht="每晚備份">Backed up every night</div><p data-zh="助理的笔记、设置和工作每天都会复制到电脑以外的地方。" data-zht="助理的筆記、設置和工作每天都會複製到電腦以外的地方。">Your agents' notes, settings and work are copied off the PC daily.</p></div></div>
   </div>
 
   <div class="lxa-sep"><h2 class="sx-h2" data-zh="老板们常问的问题" data-zht="老闆們常問的問題">Questions owners ask</h2><span class="mono" data-zh="+ 5 个回答" data-zht="+ 5 個回答">+ 05 answers</span></div>
