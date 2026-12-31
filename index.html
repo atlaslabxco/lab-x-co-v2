@@ -51,6 +51,9 @@
 .sig-tabs button:hover b,.sig-tabs button[aria-pressed="true"] b{color:#f4f1ea}
 .sig-tabs span{display:block;font-size:14px;line-height:1.35}
 .sig section .hero-cta{margin-top:0}
+.work-more{display:none}
+/* phones: Selected work in two columns, the fourth box opens all projects */
+@media (max-width:700px){.work-grid{grid-template-columns:1fr 1fr;gap:24px 12px}.work-grid .cover b{font-size:16px;line-height:1.25}.work-grid .mono{font-size:13px}.work-more{display:flex;flex-direction:column;gap:8px;color:#f4f1ea;text-decoration:none}.work-more i{aspect-ratio:4/3;margin-bottom:8px;display:grid;place-items:center;background:#141413;border:1px solid #2b2a28;color:#FF4D00;font:400 32px/1 'Hanken Grotesk',sans-serif}.work-more b{font-size:16px;line-height:1.25;font-weight:600}#work .more .big,#work .more .all{display:none}}
 @media (max-width:900px){.show .sig-pic{height:auto;aspect-ratio:16/10}.sig-tabs b{font-size:15px}.sig-tabs span{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.show .sig-pic img{transition:none!important}}
 </style>
@@ -141,12 +144,13 @@
     <a class="cover" href="/systems/#p-seaspice"><div class="cover-img"><img src="/assets/work/restaurant.webp" width="1200" height="900" alt="The restaurant ordering system on a laptop and on an iPhone" data-zh-alt="餐厅点餐系统在笔记本电脑和 iPhone 上的画面" data-zht-alt="餐廳點餐系統在筆記本電腦和 iPhone 上的畫面" loading="lazy"></div><span class="mono" data-zh="01 · 网页应用" data-zht="01 · 網頁應用">01 · Web app</span><b data-zh="餐厅点餐系统" data-zht="餐廳點餐系統">Restaurant Ordering System</b></a>
     <a class="cover" href="/systems/#p-furutec"><div class="cover-img"><img src="/assets/work/website.webp" width="1200" height="900" alt="The corporate website on a laptop and on an iPhone" data-zh-alt="企业网站在笔记本电脑和 iPhone 上的画面" data-zht-alt="企業網站在筆記本電腦和 iPhone 上的畫面" loading="lazy"></div><span class="mono" data-zh="02 · 网站" data-zht="02 · 網站">02 · Website</span><b data-zh="带定制后台的网站" data-zht="帶定製後台的網站">Website with Custom Backend</b></a>
     <a class="cover" href="/systems/#p-construct"><div class="cover-img"><img src="/assets/work/construction.webp" width="1200" height="900" alt="The construction tracking system: the 3D building model on a laptop and a panel record on an iPhone" data-zh-alt="建筑追踪系统：笔记本电脑上的 3D 建筑模型，以及 iPhone 上的构件资料" data-zht-alt="建築追蹤系統：筆記本電腦上的 3D 建築模型，以及 iPhone 上的構件資料" loading="lazy"></div><span class="mono" data-zh="03 · 系统" data-zht="03 · 系統">03 · System</span><b data-zh="建筑追踪系统" data-zht="建築追蹤系統">Construction Tracking System</b></a>
+    <a class="work-more" href="/systems/"><i aria-hidden="true">→</i><span class="mono" data-zh="还有更多" data-zht="還有更多">And more</span><b data-zh="查看全部项目" data-zht="查看全部項目">See all projects</b></a>
   </div>
   <div class="more">
     <div class="big" data-zh="……还有更多项目。" data-zht="……還有更多項目。">…and more projects.</div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <p data-zh="我们做的大部分东西都在幕后运行：内部工具、销售系统和自动化，不能公开展示。问我们，我们会给你看相关的案例。" data-zht="我們做的大部分東西都在幕後運行：內部工具、銷售系統和自動化，不能公開展示。問我們，我們會給你看相關的案例。">Most of what we build runs behind closed doors: internal tools, sales systems and automations we can't show publicly. Ask and we'll walk you through the relevant ones.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px 28px"><a class="tlink" href="/systems/" data-zh="查看全部项目 →" data-zht="查看全部項目 →">See all projects →</a><a class="tlink" href="https://wa.me/60143276578" data-zh="预约私下演示 →" data-zht="預約私下演示 →">Ask for a private walkthrough →</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 28px"><a class="tlink all" href="/systems/" data-zh="查看全部项目 →" data-zht="查看全部項目 →">See all projects →</a><a class="tlink" href="https://wa.me/60143276578" data-zh="预约私下演示 →" data-zht="預約私下演示 →">Ask for a private walkthrough →</a></div>
     </div>
   </div>
 </section>
