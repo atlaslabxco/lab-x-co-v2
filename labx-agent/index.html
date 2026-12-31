@@ -76,6 +76,7 @@
     .lxa-body{padding:22px 24px 26px; display:flex; flex-direction:column; gap:16px}
     .lxa-body>span{font-size:15px; font-weight:600; color:var(--ac)}
     .lxa-body ul{list-style:none; margin:0; padding:0; display:grid; gap:14px 24px; font-size:15px; line-height:1.45; color:var(--muted)}
+    .lxa-body b{display:block; color:#fff; font-size:16px; font-weight:600}
     .lxa-step{height:clamp(170px,15vw,210px); margin:-8px -8px 0}
     .lxa-ess{display:grid; grid-template-columns:76px minmax(0,1fr); gap:20px; align-items:center; border-bottom:1px solid var(--rule); padding:20px 0}
     .lxa-ess img{display:block; width:76px; height:76px}
@@ -100,9 +101,14 @@
       .lxa-step{height:200px}
     }
     @media (max-width:640px){
-      .lxa-biz{grid-template-columns:minmax(0,1fr)}
-      .lxa-room,.lxa-biz article:nth-child(-n+2) .lxa-room{height:auto; padding:14px}
-      .lxa-room img{height:auto}
+      .lxa-biz{gap:8px}
+      .lxa-room,.lxa-biz article:nth-child(-n+2) .lxa-room{height:auto; aspect-ratio:4/3; padding:8px}
+      .lxa-body{padding:12px 16px 16px; gap:12px}
+      .lxa-body>span{font-size:14px; line-height:1.3}
+      .lxa-body ul{gap:12px; font-size:14px}
+      .lxa-body b{font-size:15px}
+      .lxa-biz article:last-child{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+      .lxa-biz article:last-child .lxa-room{aspect-ratio:auto}
       .lxa-cta{grid-template-columns:minmax(0,1fr)}
       .lxa-cta>img{grid-column:1; grid-row:auto; margin-top:8px}
     }
@@ -166,9 +172,9 @@
       <div class="lxa-body">
       <span data-zh="01 · 餐厅 / 咖啡馆" data-zht="01 · 餐廳 / 咖啡館">01 · Restaurant / café</span>
       <ul>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>订位助理</b>在 WhatsApp 上回复订位和问题。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>訂位助理</b>在 WhatsApp 上回覆訂位和問題。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Bookings agent</b>Answers reservations and questions on WhatsApp.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>菜单助理</b>让 Grab、ShopeeFood 和 foodpanda 上的价格和售罄项目保持一致。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>菜單助理</b>讓 Grab、ShopeeFood 和 foodpanda 上的價格和售罄項目保持一致。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Menu agent</b>Keeps prices and sold-out items in step on Grab, ShopeeFood and foodpanda.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>报表助理</b>每晚发给你当天的销售总结。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>報表助理</b>每晚發給你當天的銷售總結。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Report agent</b>Sends you the day's sales summary every night.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>订位助理</b>在 WhatsApp 上回复订位和问题。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>訂位助理</b>在 WhatsApp 上回覆訂位和問題。"><b>Bookings agent</b>Answers reservations and questions on WhatsApp.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>菜单助理</b>让 Grab、ShopeeFood 和 foodpanda 上的价格和售罄项目保持一致。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>菜單助理</b>讓 Grab、ShopeeFood 和 foodpanda 上的價格和售罄項目保持一致。"><b>Menu agent</b>Keeps prices and sold-out items in step on Grab, ShopeeFood and foodpanda.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>报表助理</b>每晚发给你当天的销售总结。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>報表助理</b>每晚發給你當天的銷售總結。"><b>Report agent</b>Sends you the day's sales summary every night.</li>
       </ul>
       </div>
     </article>
@@ -177,9 +183,9 @@
       <div class="lxa-body">
       <span data-zh="02 · 零售 / 网店" data-zht="02 · 零售 / 網店">02 · Retail / online shop</span>
       <ul>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>订单助理</b>随时告诉客户订单和配送进度。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>訂單助理</b>隨時告訴客戶訂單和配送進度。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Orders agent</b>Keeps customers updated on orders and deliveries.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>库存助理</b>畅销品快卖完之前提醒你。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>庫存助理</b>暢銷品快賣完之前提醒你。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Stock agent</b>Warns you before best-sellers run out.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>上架助理</b>撰写并发布新产品资料。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>上架助理</b>撰寫並發佈新產品資料。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Listings agent</b>Writes and posts new product listings.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>订单助理</b>随时告诉客户订单和配送进度。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>訂單助理</b>隨時告訴客戶訂單和配送進度。"><b>Orders agent</b>Keeps customers updated on orders and deliveries.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>库存助理</b>畅销品快卖完之前提醒你。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>庫存助理</b>暢銷品快賣完之前提醒你。"><b>Stock agent</b>Warns you before best-sellers run out.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>上架助理</b>撰写并发布新产品资料。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>上架助理</b>撰寫並發佈新產品資料。"><b>Listings agent</b>Writes and posts new product listings.</li>
       </ul>
       </div>
     </article>
@@ -188,9 +194,9 @@
       <div class="lxa-body">
       <span data-zh="03 · 诊所 / 美容院 / 服务业" data-zht="03 · 診所 / 美容院 / 服務業">03 · Clinic / salon / services</span>
       <ul>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>预约助理</b>发送提醒，处理改期。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>預約助理</b>發送提醒，處理改期。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Booking agent</b>Sends reminders and handles reschedules.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>回访助理</b>每次服务后关心一下客户。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>回訪助理</b>每次服務後關心一下客戶。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Follow-up agent</b>Checks in with customers after each visit.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>评价助理</b>请满意的客户留下好评。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>評價助理</b>請滿意的客戶留下好評。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Reviews agent</b>Asks happy customers for a review.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>预约助理</b>发送提醒，处理改期。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>預約助理</b>發送提醒，處理改期。"><b>Booking agent</b>Sends reminders and handles reschedules.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>回访助理</b>每次服务后关心一下客户。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>回訪助理</b>每次服務後關心一下客戶。"><b>Follow-up agent</b>Checks in with customers after each visit.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>评价助理</b>请满意的客户留下好评。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>評價助理</b>請滿意的客戶留下好評。"><b>Reviews agent</b>Asks happy customers for a review.</li>
       </ul>
       </div>
     </article>
@@ -199,9 +205,9 @@
       <div class="lxa-body">
       <span data-zh="04 · 建筑 / B2B" data-zht="04 · 建築 / B2B">04 · Construction / B2B</span>
       <ul>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>报价助理</b>根据你的价目表起草报价单。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>報價助理</b>根據你的價目表起草報價單。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Quote agent</b>Drafts quotes from your price list.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>工地助理</b>把工地照片和笔记整理成进度报告。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>工地助理</b>把工地照片和筆記整理成進度報告。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Site agent</b>Turns site photos and notes into progress reports.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>收款助理</b>追踪请款，催收逾期款项。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>收款助理</b>追蹤請款，催收逾期款項。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Claims agent</b>Tracks claims and chases late payments.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>报价助理</b>根据你的价目表起草报价单。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>報價助理</b>根據你的價目表起草報價單。"><b>Quote agent</b>Drafts quotes from your price list.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>工地助理</b>把工地照片和笔记整理成进度报告。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>工地助理</b>把工地照片和筆記整理成進度報告。"><b>Site agent</b>Turns site photos and notes into progress reports.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>收款助理</b>追踪请款，催收逾期款项。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>收款助理</b>追蹤請款，催收逾期款項。"><b>Claims agent</b>Tracks claims and chases late payments.</li>
       </ul>
       </div>
     </article>
@@ -210,9 +216,9 @@
       <div class="lxa-body">
       <span data-zh="05 · 代理公司 / 办公室" data-zht="05 · 代理公司 / 辦公室">05 · Agency / office</span>
       <ul>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>内容助理</b>规划并起草内容日历。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>內容助理</b>規劃並起草內容日曆。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Content agent</b>Plans and drafts the content calendar.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>报告助理</b>撰写每月客户报告。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>報告助理</b>撰寫每月客戶報告。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">Report agent</b>Writes the monthly client reports.</li>
-        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>人事助理</b>管理请假和员工报销。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>人事助理</b>管理請假和員工報銷。"><b style="display:block; color:#fff; font-size:16px; font-weight:600">HR agent</b>Keeps leave and staff claims in order.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>内容助理</b>规划并起草内容日历。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>內容助理</b>規劃並起草內容日曆。"><b>Content agent</b>Plans and drafts the content calendar.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>报告助理</b>撰写每月客户报告。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>報告助理</b>撰寫每月客戶報告。"><b>Report agent</b>Writes the monthly client reports.</li>
+        <li data-zh="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>人事助理</b>管理请假和员工报销。" data-zht="<b style=&quot;display:block; color:#fff; font-size:16px; font-weight:600&quot;>人事助理</b>管理請假和員工報銷。"><b>HR agent</b>Keeps leave and staff claims in order.</li>
       </ul>
       </div>
     </article>
