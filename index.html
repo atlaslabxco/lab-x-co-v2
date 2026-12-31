@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Doto:wght@900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;600;900&family=Noto+Sans+SC:wght@400;600;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/signal.css?v=1">
 <script src="/assets/site.js?v=2" defer></script>
 <script src="/assets/signal.js?v=1" defer></script>
 <script>
@@ -17,48 +18,7 @@
 (function(){var m={'#campaigns':'/campaigns/','#services':'/systems/','#labx-flow':'/flow/','#labx-agent':'/labx-agent/'};var t=m[location.hash];if(t)location.replace(t);})();
 </script>
 <style>
-/* Signal style: black page, dot lettering, one cloud of dots (assets/signal.js) that changes shape per service */
-:root{--ink:#060606;--paper:#060606;--muted:#bdb8ae;--soft:#98938a;--rule:#2b2a28;--card:#141413;--sans:'Hanken Grotesk','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--dot:'Doto',var(--mono);--bar:65px;color-scheme:dark}
-html:lang(zh-Hant){--sans:'Hanken Grotesk','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
-body{color:#f4f1ea;font-size:16px}
-h1,h2,.big,.sx-foot-logo{font-family:var(--dot)!important;font-weight:900!important;font-stretch:100%!important;letter-spacing:-.05em!important;text-transform:uppercase}
-:lang(zh) h2,:lang(zh) .big{font-family:var(--sans)!important;letter-spacing:0!important}
-.mono{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--soft)}
-.sx-head{background:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
-.sx-head .sx-nav{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;column-gap:clamp(12px,1.9vw,28px)}
-.sx-head .sx-nav a{color:#f4f1ea}.sx-head .sx-nav a:hover{color:var(--ac)}
-.sx-wa{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;background:var(--ac);border-color:var(--ac);color:#0a0300}
-.sx-btn{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;min-height:52px;color:#0a0300}
-.sx-btn:hover,.sx-btn.ghost:hover{background:#f4f1ea;color:#0a0300;border-color:#f4f1ea}
-.sx-btn.ghost{color:#f4f1ea;border-color:#6b675f}
-@media (max-width:900px){:root{--bar:61px}.sx-menu .sx-nav{font-size:20px}}
-
-.sig{position:relative}
-#dots{position:sticky;top:var(--bar);display:block;width:100%;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));}
-.sig-stage{position:absolute;inset:0;pointer-events:none}
-.sig section{position:relative;min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:center;padding:32px var(--pad)}
-.sig-in{width:min(46vw,560px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.sig .hero .sig-in{width:min(56vw,760px);gap:24px}
-.hero h1{margin:0;font-size:clamp(48px,8vw,120px);line-height:.92}
-.sig h2{margin:0;font-size:clamp(40px,4.8vw,72px);line-height:.95}
-.sig p{margin:0;font-size:18px;line-height:1.5;max-width:46ch;color:#d3cec4;text-wrap:pretty}
-.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
-.sig-pic{display:block;width:min(100%,400px);aspect-ratio:16/10;overflow:hidden;background:var(--card)}
-.sig-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.own .sig-pic img{object-position:50% 50%}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.sig-pic:hover img,.cover:hover .cover-img img{transform:scale(1.04)}}
-@media (max-width:900px){
-.sig section{padding:0;justify-content:flex-end}
-.sig-in,.sig .hero .sig-in{width:100%;padding:48px var(--pad) 32px;background:linear-gradient(transparent,var(--ink) 48px)}
-.sig section:not(.hero){padding-top:52svh}
-.sig .hero .sig-in{background:none;gap:16px}
-.hero h1{font-size:clamp(40px,12.4vw,96px)}
-.sig h2{font-size:clamp(36px,10.4vw,72px)}
-.sig-pic{width:100%}
-}
-.sx-sec{border-top:1px solid var(--rule)}
-.sx-h2{font-size:clamp(36px,4.6vw,68px);line-height:.98}
-:lang(zh) .sx-h2,:lang(zh) .sig h2{font-size:clamp(32px,3.6vw,52px);line-height:1.15}
+/* Shared look: assets/signal.css. Only what the home page adds is here. */
 .work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:clamp(32px,4vw,48px)}
 .cover{display:flex;flex-direction:column;gap:8px}
 .cover-img{position:relative;aspect-ratio:4/3;background:var(--card);overflow:hidden;margin-bottom:8px}
@@ -67,22 +27,9 @@ h1,h2,.big,.sx-foot-logo{font-family:var(--dot)!important;font-weight:900!import
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 64px;align-items:end;border-top:1px solid var(--rule);padding-top:32px;margin-top:48px}
 .more .big{font-size:clamp(32px,3.6vw,52px);line-height:1}
 .more p{margin:0;line-height:1.6;color:var(--muted)}
-.tlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ac);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .inds{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
 .inds span{border:1px solid #6b675f;padding:12px 24px;font-size:clamp(17px,1.6vw,22px);font-weight:600}
-.steps{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
-.steps li{background:var(--card);padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.steps b{display:block;font-weight:600;font-size:22px;line-height:1.2}
-.steps p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
-.steps .n{font-family:var(--dot);font-weight:900;font-size:40px;line-height:1;color:var(--ac)}
-.sx-contact{padding-top:clamp(48px,4.4vw,72px);border-top:1px solid var(--rule)}
-.sx-contact-in{background:var(--card)}
-.sx-contact h2{font-size:clamp(36px,4.2vw,60px)}
-.sx-ways a.line{min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.sx-foot{border-top:1px solid var(--rule)}
-.sx-foot-grid,.sx-foot-base{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none}
-.sx-foot-links a,.sx-foot-grid>a{min-height:44px;display:flex;align-items:center;padding:0}
-@media (prefers-reduced-motion:reduce){.sig-pic img,.cover-img img{transition:none}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.cover:hover .cover-img img{transform:scale(1.04)}}
 </style>
 </head>
 <body>

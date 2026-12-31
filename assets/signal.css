@@ -1,0 +1,73 @@
+/* LabX Co "Signal" style, on top of site.css on every page: black page, dot lettering, orange dots (assets/signal.js).
+   A page may add its own <style> after this file. Chinese headings use a normal bold font: the dot font has no Chinese. */
+:root{--ink:#060606;--paper:#060606;--muted:#bdb8ae;--soft:#98938a;--rule:#2b2a28;--card:#141413;--sans:'Hanken Grotesk','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--dot:'Doto',var(--mono);--bar:65px;color-scheme:dark}
+html:lang(zh-Hant){--sans:'Hanken Grotesk','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+body{color:#f4f1ea;font-size:16px}
+h1,h2,div.big,.sx-foot-logo{font-family:var(--dot)!important;font-weight:900!important;font-stretch:100%!important;letter-spacing:-.05em!important;text-transform:uppercase;overflow-wrap:break-word}
+:lang(zh) h1:not([id=hero-h]),:lang(zh) h2,:lang(zh) div.big{font-family:var(--sans)!important;letter-spacing:0!important}
+.mono{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--soft)}
+.sx-head{background:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
+.sx-head .sx-nav{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;column-gap:clamp(12px,1.9vw,28px)}
+.sx-head .sx-nav a{color:#f4f1ea}.sx-head .sx-nav a:hover{color:var(--ac)}
+.sx-wa{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;background:var(--ac);border-color:var(--ac);color:#0a0300}
+.sx-btn{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;min-height:52px;color:#0a0300}
+.sx-btn:hover,.sx-btn.ghost:hover{background:#f4f1ea;color:#0a0300;border-color:#f4f1ea}
+.sx-btn.ghost{color:#f4f1ea;border-color:#6b675f}
+@media (max-width:900px){:root{--bar:61px}.sx-menu .sx-nav{font-size:20px}}
+
+.sig{position:relative}
+#dots{position:sticky;top:var(--bar);display:block;width:100%;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));}
+.sig-stage{position:absolute;inset:0;pointer-events:none}
+.sig section{position:relative;min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:center;padding:32px var(--pad)}
+.sig-in{width:min(46vw,560px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.sig .hero .sig-in{width:min(56vw,760px);gap:24px}
+.sig h1{margin:0;font-size:clamp(48px,8vw,120px);line-height:.92}
+.sig h2{margin:0;font-size:clamp(40px,4.8vw,72px);line-height:.95}
+.sig p{margin:0;font-size:18px;line-height:1.5;max-width:46ch;color:#d3cec4;text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+.sig-pic{display:block;width:min(100%,400px);aspect-ratio:16/10;overflow:hidden;background:var(--card)}
+.sig-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.own .sig-pic img{object-position:50% 50%}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.sig-pic:hover img{transform:scale(1.04)}}
+@media (max-width:900px){
+.sig section{padding:0;justify-content:flex-end}
+.sig-in,.sig .hero .sig-in{width:100%;padding:48px var(--pad) 32px;background:linear-gradient(transparent,var(--ink) 48px)}
+.sig section:not(.hero){padding-top:52svh}
+.sig .hero .sig-in{background:none;gap:16px}
+.sig h1{font-size:clamp(40px,12.4vw,96px)}
+.sig h2{font-size:clamp(36px,10.4vw,72px)}
+.sig-pic{width:100%}
+}
+.sx-sec{border-top:1px solid var(--rule)}
+.sx-h2{font-size:clamp(36px,4.6vw,68px);line-height:.98}
+:lang(zh) .sx-h2,:lang(zh) .sig h2{font-size:clamp(32px,3.6vw,52px);line-height:1.15}
+.steps{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.steps li{background:var(--card);padding:24px;min-height:220px;display:flex;flex-direction:column;gap:48px}
+.steps b{display:block;font-weight:600;font-size:22px;line-height:1.2}
+.steps p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
+.steps .n{font-family:var(--dot);font-weight:900;font-size:40px;line-height:1;color:var(--ac)}
+.sx-contact{padding-top:clamp(48px,4.4vw,72px);border-top:1px solid var(--rule)}
+.sx-contact-in{background:var(--card)}
+.sx-contact h2{font-size:clamp(36px,4.2vw,60px)}
+.sx-ways a.line{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.sx-foot{border-top:1px solid var(--rule)}
+.sx-foot-grid,.sx-foot-base{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none}
+.sx-foot-links a,.sx-foot-grid>a{min-height:44px;display:flex;align-items:center;padding:0}
+@media (prefers-reduced-motion:reduce){.sig-pic img{transition:none}}
+/* opening screen of the other pages: one shape beside the page title */
+.sig.pg #dots{position:absolute;inset:0;height:100%}
+.sig.pg section{min-height:min(720px,calc(100svh - var(--bar)))}
+.sig.pg h1{font-size:clamp(44px,6.2vw,96px);text-wrap:balance}
+:lang(zh) .sig.pg h1{font-size:clamp(36px,4.8vw,72px);line-height:1.12}
+.sig.pg .sig-in>.mono{width:100%}
+@media (max-width:900px){
+.sig.pg section{min-height:calc(94svh - var(--bar))}
+.sig.pg h1{font-size:clamp(36px,10.6vw,80px)}
+.sig.pg.side #dots{display:none}.sig.pg.side section{min-height:0}
+}
+.card{background:var(--card);padding:24px}
+.sx-lang button[aria-pressed="true"]{color:#0a0300}
+.sx-lang button{min-height:44px}.sx-wa{min-height:44px}
+.sig.pg .sig-in .sx-row{justify-content:flex-start;gap:8px 32px}
+.tlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ac);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.tlink{width:fit-content}
