@@ -40,7 +40,7 @@ html:has(.menu){overflow:hidden}
 @keyframes menu-rise{from{opacity:0;transform:translateY(28px)}}
 @keyframes menu-pop{from{opacity:0;transform:translateY(40px) rotate(14deg) scale(.7)}}
 .rai{max-width:1240px;margin:0 auto;padding:clamp(56px,4.4vw,68px) clamp(20px,4vw,56px);display:grid;gap:24px 72px}
-.rai-3d{height:340px;border-radius:12px;overflow:hidden;background:#0A1C38}
+.rai-3d{height:310px}
 @media (min-width:900px){.rai{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr 1fr}.rai-3d{grid-column:2;grid-row:1/3;height:440px}.rai-head{align-self:end}.rai{align-content:center}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -187,7 +187,7 @@ html:has(.menu){overflow:hidden}
 <section aria-label="Responsible AI" style="background: #FFFFFF">
 <div class="rai">
 <h2 class="rai-head" style="min-width: 0; margin: 0; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; line-height: 1"><span style="display: block; font-size: clamp(28px, 2vw, 30px); line-height: 1.1">Responsible AI</span><span style="display: block; color: #C80026; font-size: clamp(42px, 4vw, 60px); line-height: 1; letter-spacing: -0.03em">No AI in regulated outcomes</span></h2>
-<div class="rai-3d" ref="{{ vaultRef }}" role="img" aria-label="A red die sealed in a glass box marked Regulated outcomes. Tags for AI in creative, asset and QA work circle outside the glass."></div>
+<div class="rai-3d" ref="{{ vaultRef }}" role="img" aria-label="A red die locked inside a glass box. Three small robots with a paintbrush, a gem and a magnifier circle outside the glass."></div>
 <div style="min-width: 0">
 <p style="margin: 0 0 12px; font-size: 17px; line-height: 1.5; max-width: 44ch">In game content, AI assists creative, asset and QA work. It never determines regulated game outcomes. Systems involving random number generation, fairness, settlement or player data are isolated and assessed per market.</p>
 <p style="margin: 0"><a href="#top" onClick="{{ goPartners }}" style="display: inline-block; font-weight: 700; padding: 10px 0">Questions partners ask first</a></p>
