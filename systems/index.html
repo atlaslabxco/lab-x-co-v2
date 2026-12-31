@@ -15,7 +15,8 @@
 <script src="/assets/signal.js?v=1" defer></script>
 <style>
 .kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
-.kinds>div{background:var(--card);padding:24px;min-height:200px;display:flex;flex-direction:column;gap:32px}
+.kinds>div{background:var(--card);padding:0 24px 24px;display:flex;flex-direction:column;gap:16px}
+.kinds img{display:block;max-width:none;width:calc(100% + 48px);height:auto;margin:0 -24px;padding:16px 8px 0;background:radial-gradient(70% 70% at 50% 55%,#3a1c0f,transparent)}
 .kinds b{font-weight:600;font-size:22px}
 .kinds p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
 .n{font-family:var(--dot);font-weight:900;font-size:40px;line-height:1;color:var(--ac)}
@@ -40,6 +41,7 @@
 .info p{margin:0;line-height:1.6;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{font-size:14px;border:1px solid #6b675f;padding:6px 12px}
+@media (max-width:700px){.kinds{grid-template-columns:1fr 1fr;gap:8px}.kinds>div{padding:0 16px 16px;gap:8px}.kinds img{width:calc(100% + 32px);margin:0 -16px;padding:8px 4px 0}.kinds .n{font-size:32px}.kinds b{font-size:17px}.kinds p{font-size:14px;line-height:1.5}}
 @media (max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -62,10 +64,10 @@
 <section class="sx-sec" aria-labelledby="kinds-h">
   <div class="sx-row mono"><span id="kinds-h" data-zh="我们做什么" data-zht="我們做什麼">What we build</span><span data-zh="+ 4 类" data-zht="+ 4 類">+ 04 kinds</span></div>
   <div class="kinds">
-    <div><span class="n">01</span><div><b data-zh="网站" data-zht="網站">Websites</b><p data-zh="带后台的企业网站，你自己就能更新内容和产品，不需要找开发人员。" data-zht="帶後台的企業網站，你自己就能更新內容和產品，不需要找開發人員。">Company websites with a back end, so you update content and products yourself, no developer needed.</p></div></div>
-    <div><span class="n">02</span><div><b data-zh="应用" data-zht="應用">Apps</b><p data-zh="点餐、预约和会员应用，客户在手机上打开就能用。" data-zht="點餐、預約和會員應用，客戶在手機上打開就能用。">Ordering, booking and member apps your customers open on their phone.</p></div></div>
-    <div><span class="n">03</span><div><b data-zh="门户" data-zht="門戶">Portals</b><p data-zh="给员工、客户或合作伙伴用的登录门户，各自只看到自己该看的。" data-zht="給員工、客戶或合作夥伴用的登錄門戶，各自只看到自己該看的。">Sign-in portals for staff, clients or partners, each seeing only what they should.</p></div></div>
-    <div><span class="n">04</span><div><b data-zh="内部工具" data-zht="內部工具">Internal tools</b><p data-zh="追踪、报表和自动化，取代表格和重复的手工活。" data-zht="追蹤、報表和自動化，取代表格和重複的手工活。">Tracking, dashboards and automations that replace spreadsheets and repeat work.</p></div></div>
+    <div><img src="/assets/kinds/websites.webp" width="960" height="689" alt="Two people putting picture blocks onto a big web page" data-zh-alt="两个人把图片放进一个大网页" data-zht-alt="兩個人把圖片放進一個大網頁" loading="lazy" decoding="async"><span class="n">01</span><div><b data-zh="网站" data-zht="網站">Websites</b><p data-zh="带后台的企业网站，你自己就能更新内容和产品，不需要找开发人员。" data-zht="帶後台的企業網站，你自己就能更新內容和產品，不需要找開發人員。">Company websites with a back end, so you update content and products yourself, no developer needed.</p></div></div>
+    <div><img src="/assets/kinds/apps.webp" width="960" height="689" alt="A big phone with an ordering app, next to a bowl of food and a drink" data-zh-alt="显示点餐应用的大手机，旁边有一碗食物和一杯饮料" data-zht-alt="顯示點餐應用的大手機，旁邊有一碗食物和一杯飲料" loading="lazy" decoding="async"><span class="n">02</span><div><b data-zh="应用" data-zht="應用">Apps</b><p data-zh="点餐、预约和会员应用，客户在手机上打开就能用。" data-zht="點餐、預約和會員應用，客戶在手機上打開就能用。">Ordering, booking and member apps your customers open on their phone.</p></div></div>
+    <div><img src="/assets/kinds/portals.webp" width="960" height="689" alt="Three people with ID cards at a sign-in door" data-zh-alt="三个人拿着证件站在登录门前" data-zht-alt="三個人拿着證件站在登錄門前" loading="lazy" decoding="async"><span class="n">03</span><div><b data-zh="门户" data-zht="門戶">Portals</b><p data-zh="给员工、客户或合作伙伴用的登录门户，各自只看到自己该看的。" data-zht="給員工、客戶或合作夥伴用的登錄門戶，各自只看到自己該看的。">Sign-in portals for staff, clients or partners, each seeing only what they should.</p></div></div>
+    <div><img src="/assets/kinds/tools.webp" width="960" height="689" alt="Two people with a dashboard, gears and boxes on a moving belt" data-zh-alt="两个人和数据面板、齿轮，以及传送带上的箱子" data-zht-alt="兩個人和數據面板、齒輪，以及傳送帶上的箱子" loading="lazy" decoding="async"><span class="n">04</span><div><b data-zh="内部工具" data-zht="內部工具">Internal tools</b><p data-zh="追踪、报表和自动化，取代表格和重复的手工活。" data-zht="追蹤、報表和自動化，取代表格和重複的手工活。">Tracking, dashboards and automations that replace spreadsheets and repeat work.</p></div></div>
   </div>
 </section>
 
