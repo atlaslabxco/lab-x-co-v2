@@ -26,7 +26,9 @@
 .hero-lede{margin:0;font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:34ch;color:#e6e3dc;text-wrap:pretty}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .what-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,56px)}
-@media (min-width:1180px){.what-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.what.core{grid-column:1/-1}
+@media (min-width:1000px){.what-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.what,.what.core{grid-column:span 2}.what.own{grid-column:span 3}.what.own .what-img{aspect-ratio:16/10}}
+@media (min-width:641px) and (max-width:999px){.what.core .what-img{aspect-ratio:16/9}}
 @media (max-width:640px){.what-grid{grid-template-columns:minmax(0,1fr)}}
 .what{display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1px solid var(--ink);min-height:100%;transition:transform .25s,box-shadow .25s}
 .what:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink);color:var(--ink)}
@@ -84,27 +86,31 @@
 
 <!-- 02 WHAT WE DO -->
 <section class="sx-sec" aria-labelledby="what-h">
-  <div class="sx-row mono"><span data-zh="我们做什么" data-zht="我們做什麼">What we do</span><span data-zh="+ 4 项服务" data-zht="+ 4 項服務">+ 04 offerings</span></div>
+  <div class="sx-row mono"><span data-zh="我们做什么" data-zht="我們做什麼">What we do</span><span data-zh="+ 5 项" data-zht="+ 5 項">+ 05 offerings</span></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px;margin-top:clamp(24px,3vw,40px);align-items:end">
-    <h2 class="sx-h2" id="what-h" style="max-width:14ch" data-zh="我们帮你的四种方式" data-zht="我們幫你的四種方式">Four ways we help your business</h2>
+    <h2 class="sx-h2" id="what-h" style="max-width:16ch" data-zh="三项服务，<br>两个自家产品" data-zht="三項服務，<br>兩個自家產品">Three services, two products of our own</h2>
     <p class="sx-lede" data-zh="每一项都有自己的页面。不确定哪个适合？WhatsApp 我们，我们帮你判断。" data-zht="每一項都有自己的頁面。不確定哪個適合？WhatsApp 我們，我們幫你判斷。">Each one has its own page. Not sure which fits? WhatsApp us and we'll tell you.</p>
   </div>
   <div class="what-grid">
     <a class="what core" href="/systems/">
-      <div class="what-img"><img src="/assets/what/systems.webp" width="960" height="720" loading="lazy" decoding="async" alt="Laptop, phone and dashboard built from LabX orange and maroon tiles" data-zh-alt="用 LabX 橙色和暗红色方块拼成的笔记本电脑、手机和数据看板" data-zht-alt="用 LabX 橙色和暗紅色方塊拼成的筆記本電腦、手機和數據看板"></div>
+      <div class="what-img"><img src="/assets/what/systems-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A restaurant ordering app on a phone in front of a 3D construction tracking system, both built by LabX Co" data-zh-alt="LabX Co 打造的餐厅点餐应用和 3D 建筑追踪系统" data-zht-alt="LabX Co 打造的餐廳點餐應用和 3D 建築追蹤系統"></div>
       <div class="what-body"><span class="mono" style="color:var(--ac)" data-zh="01 · 核心业务" data-zht="01 · 核心業務">01 · Core business</span><b data-zh="定制系统" data-zht="定製系統">Custom Systems</b><p data-zh="网站、应用、门户和内部工具，按你的生意实际运作方式打造。完全归你所有，无需订阅。" data-zht="網站、應用、門戶和內部工具，按你的生意實際運作方式打造。完全歸你所有，無需訂閱。">Websites, apps, portals and internal tools, built around how your business actually runs. Yours outright, no subscriptions.</p><span class="what-go mono" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</span></div>
     </a>
     <a class="what" href="/campaigns/">
-      <div class="what-img"><img src="/assets/what/campaigns.webp" width="960" height="720" loading="lazy" decoding="async" alt="Prize wheel, scratch card and vouchers made of LabX tiles" data-zh-alt="用 LabX 方块做成的幸运转盘、刮刮卡和优惠券" data-zht-alt="用 LabX 方塊做成的幸運轉盤、刮刮卡和優惠券"></div>
+      <div class="what-img"><img src="/assets/what/campaigns-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Real screens from LabX Co games: Chef Catch, Snack Attack, Bao Bounce and a prize wheel on a phone" data-zh-alt="LabX Co 游戏的真实画面：Chef Catch、Snack Attack、Bao Bounce，以及手机上的抽奖转盘" data-zht-alt="LabX Co 遊戲的真實畫面：Chef Catch、Snack Attack、Bao Bounce，以及手機上的抽獎轉盤"></div>
       <div class="what-body"><span class="mono" style="color:#8a877f">02</span><b data-zh="互动营销" data-zht="互動營銷">Campaigns</b><p data-zh="小游戏、问答和优惠券，把玩家变成潜在客户和会员。" data-zht="小遊戲、問答和優惠券，把玩家變成潛在客戶和會員。">Games, quizzes and vouchers that turn players into leads and members.</p><span class="what-go mono" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</span></div>
     </a>
     <a class="what" href="/labx-agent/">
-      <div class="what-img"><img src="/assets/what/agents.webp" width="960" height="720" loading="lazy" decoding="async" alt="Four tile-shaped AI helpers working around a desk" data-zh-alt="四个方块造型的 AI 助理围着办公桌工作" data-zht-alt="四個方塊造型的 AI 助理圍著辦公桌工作"></div>
+      <div class="what-img"><img src="/assets/what/agents-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Agent HQ: the 3D office where AI agents work, and a chat with the lead agent on a phone" data-zh-alt="Agent HQ：AI 助理工作的 3D 办公室，以及手机上与主助理的聊天" data-zht-alt="Agent HQ：AI 助理工作的 3D 辦公室，以及手機上與主助理的聊天"></div>
       <div class="what-body"><span class="mono" style="color:#8a877f">03</span><b data-zh="AI 助理" data-zht="AI 助理">AI Agents</b><p data-zh="围绕你的生意打造的 AI 团队，在你的办公室运行，听你指挥。" data-zht="圍繞你的生意打造的 AI 團隊，在你的辦公室運行，聽你指揮。">Your own AI team, built around your business: running in your office, answering to you.</p><span class="what-go mono" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</span></div>
     </a>
-    <a class="what" href="/flow/">
-      <div class="what-img"><img src="/assets/what/flow.webp" width="960" height="720" loading="lazy" decoding="async" alt="The LabX four-tile hub wired to image, video and audio nodes" data-zh-alt="LabX 四方块中枢，用线连到图片、视频和音频节点" data-zht-alt="LabX 四方塊中樞，用線連到圖片、視頻和音頻節點"></div>
-      <div class="what-body"><span class="mono" style="color:#8a877f">04</span><b>LabX Flow</b><p data-zh="我们自家的 AI 设计软件：在节点画布上生成图片、视频和音频。" data-zht="我們自家的 AI 設計軟件：在節點畫布上生成圖片、視頻和音頻。">Our in-house AI design software: generate image, video and audio on a node canvas.</p><span class="what-go mono" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</span></div>
+    <a class="what own" href="/flow/">
+      <div class="what-img"><img src="/assets/what/flow-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="The LabX Flow canvas with the pictures for the Wave Back film connected as nodes" data-zh-alt="LabX Flow 画布：Wave Back 影片的图片以节点相连" data-zht-alt="LabX Flow 畫布：Wave Back 影片的圖片以節點相連"></div>
+      <div class="what-body"><span class="mono" style="color:#6b6860" data-zh="04 · 自家软件" data-zht="04 · 自家軟件">04 · Our own software</span><b>LabX Flow</b><p data-zh="我们自家的 AI 设计软件：在节点画布上生成图片、视频和音频。" data-zht="我們自家的 AI 設計軟件：在節點畫布上生成圖片、視頻和音頻。">Our in-house AI design software: generate image, video and audio on a node canvas.</p><span class="what-go mono" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</span></div>
+    </a>
+    <a class="what own" href="/labx-entertainment/dead-pixel/wave-back/">
+      <div class="what-img"><img src="/assets/what/entertainment-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="The Dead Pixel title beside Pip, the delivery robot from the Wave Back episode" data-zh-alt="Dead Pixel 片名，旁边是 Wave Back 一集里的送货机器人 Pip" data-zht-alt="Dead Pixel 片名，旁邊是 Wave Back 一集裡的送貨機器人 Pip"></div>
+      <div class="what-body"><span class="mono" style="color:#6b6860" data-zh="05 · 自家 AI 影集" data-zht="05 · 自家 AI 影集">05 · Our own AI series</span><b>LabX Entertainment</b><p data-zh="Dead Pixel 是我们的 AI 短片影集，每一集都是独立的故事。看看第一集 Wave Back 的制作过程。" data-zht="Dead Pixel 是我們的 AI 短片影集，每一集都是獨立的故事。看看第一集 Wave Back 的製作過程。">Dead Pixel is our series of short AI films, each with its own story. See how episode one, Wave Back, is made.</p><span class="what-go mono" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</span></div>
     </a>
   </div>
 </section>
