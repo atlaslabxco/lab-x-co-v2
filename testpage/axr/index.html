@@ -386,6 +386,7 @@ html:has(.menu){overflow:hidden}
 <div style="flex: 1 1 320px; min-width: 0">
 <h1 style="margin: 0 0 16px; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; font-size: clamp(38px, 2.8vw, 42px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance">Request a partner demo</h1>
 <p style="margin: 0 0 24px; font-size: 16px; max-width: 40ch">Share your company type, target market and the titles you are interested in. Our games team and compliance will review together.</p>
+<p style="margin: 0 0 8px; font-weight: 600; font-size: 14px; color: #45536B">Response target (pilot)</p>
 <dl style="margin: 0 0 24px; display: grid; gap: 14px; max-width: 420px">
 <div style="border-top: 2px solid #0A1C38; padding-top: 10px"><dt style="font-weight: 700">Within 1 business day</dt><dd style="margin: 0">First human response.</dd></div>
 <div style="border-top: 2px solid #0A1C38; padding-top: 10px"><dt style="font-weight: 700">Within 2 business days</dt><dd style="margin: 0">Owner and next step confirmed.</dd></div>
@@ -396,7 +397,7 @@ html:has(.menu){overflow:hidden}
 <sc-if value="{{ sent }}">
 <div role="status" style="background: #EDF0F5; border-radius: 10px; padding: clamp(24px, 3vw, 40px)">
 <h2 style="margin: 0 0 10px; font-family: Saira, sans-serif; font-stretch: 112%; font-weight: 700; font-size: 26px; line-height: 1.15">{{ thanks }}</h2>
-<p style="margin: 0 0 20px; max-width: 52ch">We have your request and {{ sentCount }}. First human response within 1 business day; owner and next step confirmed within 2 business days.</p>
+<p style="margin: 0 0 20px; max-width: 52ch">We have your request and {{ sentCount }}. Response target (pilot): First human response within 1 business day; owner and next step confirmed within 2 business days.</p>
 <p style="margin: 0 0 20px; color: #45536B">This is a mock-up, so nothing was really sent.</p>
 <button type="button" onClick="{{ goLibrary }}" style="font: inherit; font-weight: 700; color: #0A1C38; background: #FFFFFF; border: 1.5px solid #0A1C38; border-radius: 6px; min-height: 48px; padding: 0 24px; cursor: pointer">Back to the games</button>
 </div>
@@ -683,7 +684,7 @@ class Component extends DCLogic {
     this.state = {
       screen: (props && props.start) || 'home', w: typeof window === 'undefined' ? 1440 : window.innerWidth, menu: false, paused: false, num: 'all', kind: -1, tile: '',
       hero: 'last-exit', chip: 'All', q: '', f: NONE(), open: false, view: 'Pictures', max: 24,
-      list: ['last-exit', 'koi-rising'], role: 'Licensed operator', form: { company: '', person: '', email: '', market: '', note: '' },
+      list: [], role: 'Licensed operator', form: { company: '', person: '', email: '', market: '', note: '' },
       extra: false, budget: '', time: '', agree: false, tried: false, sent: false
     };
     this.onResize = () => this.setState({ w: window.innerWidth });
@@ -772,7 +773,7 @@ class Component extends DCLogic {
       askPaw: () => { this.setState((s) => ({ list: s.list.includes('paw-and-order') ? s.list : [...s.list, 'paw-and-order'] })); this.go('contact', { sent: false, tried: false })(); },
       nav: [['Games', 'library'], ['Partnerships', 'partners']].map(([name, id]) => { const on = st.screen === id || (id === 'library' && st.screen === 'game'); return { name, go: this.go(id), current: on ? 'page' : 'false', line: on ? 'inset 0 -3px 0 #D80029' : 'none' }; }),
       menuOpen: st.menu, showMenu: narrow && st.menu, menuLabel: 'Menu', toggleMenu: set({ menu: !st.menu }), menuRef: this.menuRef,
-      menuCards: [['Games', 'library', GAMES.length + ' titles, ' + GAMES.filter((g) => g.demo).length + ' demos', 'img/t-squeak.webp', '#2456B8', '#FFFFFF'], ['Partnerships', 'partners', 'From first look to live release', 'img/t-street.webp', '#FFFFFF', '#0A1C38'], ['Book a partner demo', 'contact', n ? n + (n === 1 ? ' game' : ' games') + ' on your shortlist' : 'Response within 1 business day', 'img/t-harbor.webp', '#D80029', '#FFFFFF']].map(([name, id, sub, toon, bg, fg], i) => { const on = st.screen === id; return { name, toon, bg, fg, i, sub: on ? 'You are here' : sub, current: on ? 'page' : 'false', go: this.go(id, id === 'contact' ? { sent: false, tried: false } : {}) }; }),
+      menuCards: [['Games', 'library', GAMES.length + ' titles, ' + GAMES.filter((g) => g.demo).length + ' demos', 'img/t-squeak.webp', '#2456B8', '#FFFFFF'], ['Partnerships', 'partners', 'From first look to live release', 'img/t-street.webp', '#FFFFFF', '#0A1C38'], ['Book a partner demo', 'contact', n ? n + (n === 1 ? ' game' : ' games') + ' on your shortlist' : 'Tell us your market and partner type', 'img/t-harbor.webp', '#D80029', '#FFFFFF']].map(([name, id, sub, toon, bg, fg], i) => { const on = st.screen === id; return { name, toon, bg, fg, i, sub: on ? 'You are here' : sub, current: on ? 'page' : 'false', go: this.go(id, id === 'contact' ? { sent: false, tried: false } : {}) }; }),
       menuTypes: ['Originals', 'Slots', 'Instant', 'Sports', 'Fishing', 'Mini games'].map((name) => ({ name, count: GAMES.filter((g) => isType(g, name)).length, go: this.go('library', { q: '', max: 24, f: { ...NONE(), type: [name] } }) })),
 
       film: this.film, filmSrc: narrow ? 'img/film-phone.mp4' : 'img/film-wide.mp4', heroH: narrow ? '530px' : 'clamp(400px, 32vw, 500px)',
