@@ -51,6 +51,8 @@ h1,h2,div.big,.sx-foot-logo{font-family:var(--dot)!important;font-weight:900!imp
 .steps b{display:block;font-weight:600;font-size:22px;line-height:1.2}
 .steps p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
 .steps .n{font-family:var(--dot);font-weight:900;font-size:40px;line-height:1;color:var(--ac)}
+/* phones: steps two across, so the section stays short */
+@media (max-width:700px){.steps{grid-template-columns:1fr 1fr;gap:8px}.steps li{padding:16px;min-height:0;gap:16px}.steps li:last-child:nth-child(odd){grid-column:1/-1}.steps .n{font-size:32px}.steps b{font-size:17px}.steps p{font-size:14px;line-height:1.5}}
 .sx-contact{padding-top:clamp(48px,4.4vw,72px);border-top:1px solid var(--rule)}
 .sx-contact-in{background:var(--card)}
 .sx-contact h2{font-size:clamp(36px,4.2vw,60px)}
