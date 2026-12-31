@@ -25,7 +25,7 @@ main .sx-sec{max-width:1680px;margin:0 auto}
 .hero h1 span{display:block;margin-top:clamp(28px,4vw,56px);font-weight:900;font-stretch:112%;letter-spacing:-.035em;line-height:.9;font-size:clamp(52px,7.3vw,132px)}
 .hero .lede{margin:clamp(20px,2.4vw,32px) 0 0;font-size:clamp(18px,1.6vw,24px);line-height:1.4;max-width:34ch;text-wrap:pretty}
 .hero .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero .face{justify-self:end;width:100%;max-width:min(440px,calc((100svh - 240px)*.5625));aspect-ratio:9/16;background:#111}
+.hero .hill{display:block;justify-self:end;width:100%;max-width:min(680px,calc((100svh - 240px)*.8));height:auto;aspect-ratio:4/5;object-fit:cover;background:#111}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,2.6vw,40px);margin:clamp(40px,5vw,72px) 0 0;padding-top:24px;border-top:1px solid var(--ln)}
 .facts dt{font-size:12px;letter-spacing:.06em;color:var(--t3)}
 .facts dd{margin:8px 0 0;font-size:17px;line-height:1.45;text-wrap:pretty}
@@ -87,7 +87,8 @@ html{scroll-padding-top:calc(var(--hh,71px) + 40px)}
 @media (max-width:900px){.sx-head{position:static}}
 @media (max-width:480px){.ctl .big{padding:0 10px;letter-spacing:.02em;white-space:nowrap}.ctl output{min-width:74px}}
 @media (max-width:1000px){.pairs,.facts,.solos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.top{grid-template-columns:minmax(0,1fr)}.hero .face{justify-self:start;max-width:none}
+@media (min-width:821px){.hero h1 span{white-space:nowrap}}
+@media (max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.top{grid-template-columns:minmax(0,1fr)}.hero .hill{justify-self:start;max-width:none}
   .strip{margin:0 calc(var(--pad)*-1)}.top{align-items:start}.btn{padding:0 16px}}
 @media (max-width:560px){.pairs{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -156,7 +157,7 @@ html{scroll-padding-top:calc(var(--hh,71px) + 40px)}
       <div class="go"><a class="btn full" href="#story" data-zh="看故事" data-zht="看故事">Read the story</a><a class="btn" href="#book" data-zh="翻开画集" data-zht="翻開畫集">Open the art book</a></div>
       <div class="by"><img src="labx-entertainment.svg" alt="LabX Entertainment" width="148" height="34"></div>
     </div>
-    <div class="face"><video class="" src="clips/hero.mp4" poster="clips/hero.jpg" muted loop playsinline preload="none" aria-label="Pip, a small delivery robot, looks up a dark hill and blinks" data-zh-aria="送货机器人 Pip 望着黑暗的山坡，眨了眨眼" data-zht-aria="送貨機器人 Pip 望著黑暗的山坡，眨了眨眼"></video></div>
+    <img class="hill" src="frames/hero-hill.webp" alt="Lan, an old woman, walks up a hill at sunset behind Pip, a small robot carrying her parcel" data-zh-alt="夕阳下，年老的兰跟着抱着包裹的 Pip 走上山坡" data-zht-alt="夕陽下，年老的蘭跟著抱著包裹的 Pip 走上山坡" width="1080" height="1350" fetchpriority="high" decoding="async">
   </div>
   <dl class="facts"><div><dt class="mono" data-zh="项目" data-zht="項目">Project</dt><dd data-zh="短片，系列第一集" data-zht="短片，系列第一集">Short film, episode 01 of a series</dd></div><div><dt class="mono" data-zh="我们做的" data-zht="我們做的">What we did</dt><dd data-zh="故事、角色、分镜、3D、动画、画集" data-zht="故事、角色、分鏡、3D、動畫、畫集">Story, characters, storyboard, 3D, animation, art book</dd></div><div><dt class="mono" data-zh="使用工具" data-zht="使用工具">Made with</dt><dd data-zh="LabX Flow、Blender，加上人手修整" data-zht="LabX Flow、Blender，加上人手修整">LabX Flow, Blender and repairs by hand</dd></div><div><dt class="mono" data-zh="进度" data-zht="進度">Status</dt><dd data-zh="分镜已完成，影片制作中。" data-zht="分鏡已完成，影片製作中。">Storyboard finished. Film in production.</dd></div></dl>
 </section>
