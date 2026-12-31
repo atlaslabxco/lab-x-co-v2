@@ -22,6 +22,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .game-row{transition:background-color .25s ease}
 .game-row:hover{background-color:#F4F6F9}
 }
+.menu{position:fixed;inset:0;z-index:50;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#0A1C38;color:#FFFFFF;padding:0 20px calc(96px + env(safe-area-inset-bottom))}
+html:has(.menu){overflow:hidden}
+.menu-card{position:relative;box-sizing:border-box;min-height:132px;border-radius:12px;padding:16px 49% 16px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-decoration:none}
+.menu-card:active{transform:scale(.98)}
+.menu-name{font-family:Saira,sans-serif;font-stretch:112%;font-weight:750;font-size:26px;line-height:1.02;letter-spacing:-.02em}
+.menu-sub{font-size:14px;line-height:1.3}
+.menu-toon{position:absolute;right:0;bottom:0;width:46%;height:calc(100% + 24px);object-fit:contain;object-position:right bottom;transform-origin:60% 100%;pointer-events:none}
+.menu-types{padding-top:32px}
+@media (prefers-reduced-motion: no-preference){
+.menu{animation:menu-open .38s cubic-bezier(.2,.8,.2,1)}
+.menu-card{transition:transform .15s ease;animation:menu-rise .42s cubic-bezier(.2,.8,.2,1) calc(80ms + var(--i)*70ms) backwards}
+.menu-toon{animation:menu-pop .55s cubic-bezier(.2,1.4,.4,1) calc(260ms + var(--i)*110ms) backwards}
+.menu-types{animation:menu-rise .42s cubic-bezier(.2,.8,.2,1) .34s backwards}
+}
+@keyframes menu-open{from{clip-path:circle(0 at calc(100% - 56px) 90px)}to{clip-path:circle(150% at calc(100% - 56px) 90px)}}
+@keyframes menu-rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes menu-pop{from{opacity:0;transform:translateY(40px) rotate(14deg) scale(.7)}}
 </style>
 </head>
 <body>
@@ -44,16 +61,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 <a href="#top" onClick="{{ goContact }}" style="background: #D80029; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; padding: 11px 20px; border-radius: 6px">Request demo access</a>
 </sc-if>
 <sc-if value="{{ narrow }}">
-<button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font: inherit; font-weight: 700; font-size: 15px; color: #0A1C38; background: #FFFFFF; border: 1.5px solid #0A1C38; border-radius: 6px; min-height: 44px; padding: 0 16px; cursor: pointer">{{ menuLabel }}</button>
+<button type="button" id="menu-open" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font: inherit; font-weight: 700; font-size: 15px; color: #0A1C38; background: #FFFFFF; border: 1.5px solid #0A1C38; border-radius: 6px; min-height: 44px; padding: 0 16px; cursor: pointer">{{ menuLabel }}</button>
 </sc-if>
 </header>
 <sc-if value="{{ showMenu }}">
-<nav aria-label="Menu" style="display: flex; flex-direction: column; padding: 4px 20px 20px; font-size: 17px; font-weight: 600; border-bottom: 1px solid #D9DDE4">
-<sc-for list="{{ nav }}" as="n">
-<a href="#top" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="text-decoration: none; padding: 12px 0">{{ n.name }}</a>
+<div class="menu" role="dialog" aria-modal="true" aria-label="Menu">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 72px">
+<a href="#top" onClick="{{ goHome }}" aria-label="AXR Games home" style="display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: #FFFFFF; margin-right: auto">
+<svg width="105" height="24" viewBox="5 0 175 40" fill="#FFFFFF" aria-hidden="true"><path transform="translate(5,0)" d="M0 40 L22 0 H34 L56 40 H45 L28 9.1 L11 40 Z"></path><path fill="#FF2E4F" d="M66 0 H80 L120 40 H106 Z"></path><path d="M106 0 H120 L101.5 18.5 L94.5 11.5 Z"></path><path d="M84.5 21.5 L91.5 28.5 L80 40 H66 Z"></path><path fill-rule="evenodd" d="M130 0 H163 C173 0 179 5.5 179 13 C179 19.5 175 24 169 25.5 L179.5 40 H167 L157 26 H141.5 V40 H130 Z M141.5 8 H162 C166 8 168 10 168 13 C168 16 166 18 162 18 H141.5 Z"></path></svg>
+<span style="font-weight: 700; font-size: 17px">Games</span>
+</a>
+<button type="button" ref="{{ menuRef }}" onClick="{{ toggleMenu }}" style="font: inherit; font-weight: 700; font-size: 15px; color: #FFFFFF; background: none; border: 1.5px solid #FFFFFF; border-radius: 6px; min-height: 44px; padding: 0 16px; cursor: pointer">Close</button>
+</div>
+<nav aria-label="Main" style="display: grid; gap: 28px; padding-top: 24px">
+<sc-for list="{{ menuCards }}" as="n">
+<a class="menu-card" href="#top" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="--i: {{ n.i }}; background: {{ n.bg }}; color: {{ n.fg }}">
+<span class="menu-name">{{ n.name }}</span>
+<span class="menu-sub">{{ n.sub }}</span>
+<img class="menu-toon" src="{{ n.toon }}" alt="">
+</a>
 </sc-for>
-<a href="#top" onClick="{{ goContact }}" style="text-decoration: none; padding: 12px 0; color: #C80026">Request demo access</a>
 </nav>
+<div class="menu-types" role="group" aria-label="Jump to a game type">
+<p style="margin: 0 0 12px; font-weight: 600; font-size: 15px; color: #C9D2E0">Jump to a game type</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ menuTypes }}" as="k">
+<button type="button" onClick="{{ k.go }}" style="font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: #1B3054; border: 0; border-radius: 6px; min-height: 44px; padding: 0 14px; cursor: pointer">{{ k.name }} <span style="font-weight: 400; color: #C9D2E0">{{ k.count }}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
 </sc-if>
 
 <main>
@@ -678,6 +715,8 @@ class Component extends DCLogic {
       extra: false, budget: '', time: '', agree: false, tried: false, sent: false
     };
     this.onResize = () => this.setState({ w: window.innerWidth });
+    this.menuRef = (el) => { const b = el || document.getElementById('menu-open'); if (b) b.focus({ preventScroll: true }); };
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
     this.numRef = (el) => {
       if (this.numEye) this.numEye.disconnect();
       if (!el || this.toured || this.still() || typeof IntersectionObserver === 'undefined') return;
@@ -703,8 +742,8 @@ class Component extends DCLogic {
     if (id !== 'types' || this.still()) return;
     let i = -1; this.numTimer = setInterval(() => { i += 1; if (i >= TYPES.length) { clearInterval(this.numTimer); this.setState({ kind: -1 }); } else this.setState({ kind: i }); }, 1100);
   }
-  componentDidMount() { this.onResize(); window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { this.stopNums(); window.removeEventListener('resize', this.onResize); }
+  componentDidMount() { this.onResize(); window.addEventListener('resize', this.onResize); window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { this.stopNums(); window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); }
   go(screen, extra) {
     return (e) => { if (e && e.preventDefault) e.preventDefault(); clearInterval(this.numTimer); this.setState({ screen, menu: false, ...(extra || {}) }); setTimeout(() => window.scrollTo(0, 0), 0); };
   }
@@ -760,7 +799,9 @@ class Component extends DCLogic {
       goHome: this.go('home'), goLibrary: this.go('library'), goPartners: this.go('partners'), goContact: this.go('contact', { sent: false, tried: false }),
       askPaw: () => { this.setState((s) => ({ list: s.list.includes('paw-and-order') ? s.list : [...s.list, 'paw-and-order'] })); this.go('contact', { sent: false, tried: false })(); },
       nav: [['Games', 'library'], ['For partners', 'partners']].map(([name, id]) => { const on = st.screen === id || (id === 'library' && st.screen === 'game'); return { name, go: this.go(id), current: on ? 'page' : 'false', line: on ? 'inset 0 -3px 0 #D80029' : 'none' }; }),
-      menuOpen: st.menu, showMenu: narrow && st.menu, menuLabel: st.menu ? 'Close' : 'Menu', toggleMenu: set({ menu: !st.menu }),
+      menuOpen: st.menu, showMenu: narrow && st.menu, menuLabel: 'Menu', toggleMenu: set({ menu: !st.menu }), menuRef: this.menuRef,
+      menuCards: [['Games', 'library', '121 titles, 99 playable', 'img/t-squeak.webp', '#2456B8', '#FFFFFF'], ['For partners', 'partners', 'From first look to live release', 'img/t-street.webp', '#FFFFFF', '#0A1C38'], ['Request demo access', 'contact', n ? n + (n === 1 ? ' game' : ' games') + ' on your shortlist' : 'A reply in 1 business day', 'img/t-harbor.webp', '#D80029', '#FFFFFF']].map(([name, id, sub, toon, bg, fg], i) => { const on = st.screen === id; return { name, toon, bg, fg, i, sub: on ? 'You are here' : sub, current: on ? 'page' : 'false', go: this.go(id, id === 'contact' ? { sent: false, tried: false } : {}) }; }),
+      menuTypes: ['Slots', 'Instant', 'Originals', 'Sports', 'Fishing', 'Mini games'].map((name) => ({ name, count: GAMES.filter((g) => g.type === name).length, go: this.go('library', { q: '', max: 24, f: { ...NONE(), type: [name] } }) })),
 
       film: this.film, filmSrc: narrow ? 'img/film-phone.mp4' : 'img/film-wide.mp4', heroH: narrow ? '530px' : 'clamp(400px, 32vw, 500px)',
       filmShade: narrow ? 'linear-gradient(to top, rgba(10,28,56,0.94) 0%, rgba(10,28,56,0.8) 48%, rgba(10,28,56,0) 82%)' : 'linear-gradient(to right, rgba(10,28,56,0.9) 0%, rgba(10,28,56,0.74) 44%, rgba(10,28,56,0) 80%)',
