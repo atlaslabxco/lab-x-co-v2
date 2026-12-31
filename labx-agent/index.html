@@ -114,6 +114,17 @@
       .lxa-mrow-k{grid-column:1/-1; font-size:14px; color:var(--soft)}
     }
   .lxa-step+div .n{display:block; margin-bottom:8px}
+    .lxa-steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:20px; margin-top:28px}
+    .lxa-stepc{background:var(--card); padding:24px; min-height:200px; display:flex; flex-direction:column; gap:24px}
+    .lxa-stepc .t{font-weight:600; font-size:22px}
+    .lxa-stepc p{margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--muted)}
+    @media (max-width:700px){
+      .lxa-steps{grid-template-columns:1fr 1fr; gap:8px}
+      .lxa-stepc{padding:16px; min-height:0; gap:12px}
+      .lxa-stepc .lxa-step{height:auto; min-height:0; flex:none; aspect-ratio:4/3; margin:-8px -8px 0}
+      .lxa-stepc .t{font-size:17px; line-height:1.25}
+      .lxa-stepc p{margin-top:8px; font-size:14px; line-height:1.5}
+    }
     .n{font-family:var(--dot); font-weight:900; font-size:32px; line-height:1.1; color:var(--ac)}
     .lxa-cta .big{font-size:clamp(34px,4.4vw,64px); line-height:.98; text-wrap:balance}
     :lang(zh) .lxa-cta .big{font-size:clamp(30px,3.4vw,48px); line-height:1.15}
@@ -199,11 +210,11 @@
   <p style="margin:20px 0 0; font-size:15px; color:#c9c9c9" data-zh="没看到你的行业？这正是重点。<a href=&quot;tel:+60143276578&quot; style=&quot;color:var(--ac,#FF4D00)&quot;>告诉我们什么拖慢了你 →</a>" data-zht="沒看到你的行業？這正是重點。<a href=&quot;tel:+60143276578&quot; style=&quot;color:var(--ac,#FF4D00)&quot;>告訴我們什麼拖慢了你 →</a>">Don't see your business? That's the point. <a class="tlink" href="tel:+60143276578">Tell us what slows you down →</a></p>
 
   <div class="lxa-sep"><h2 class="sx-h2" data-zh="我们怎么打造你的团队" data-zht="我們怎麼打造你的團隊">How we build your team</h2><span class="mono" data-zh="+ 4 个步骤" data-zht="+ 4 個步驟">+ 04 steps</span></div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:20px; margin-top:28px">
-    <div style="background:var(--card); padding:24px; min-height:200px; display:flex; flex-direction:column; gap:24px"><div class="lxa-step"><img src="../assets/agent/step-1.webp" width="800" height="620" alt="" loading="lazy" decoding="async"></div><div><span class="n">01</span><div style="font-weight:600; font-size:22px" data-zh="了解需求" data-zht="了解需求">Discovery call</div><p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--muted)" data-zh="我们一起梳理你一周里重复的工作，挑出值得交出去的。" data-zht="我們一起梳理你一週裡重複的工作，挑出值得交出去的。">We map the repetitive jobs in your week and pick the ones worth handing off.</p></div></div>
-    <div style="background:var(--card); padding:24px; min-height:200px; display:flex; flex-direction:column; gap:24px"><div class="lxa-step"><img src="../assets/agent/step-2.webp" width="800" height="631" alt="" loading="lazy" decoding="async"></div><div><span class="n">02</span><div style="font-weight:600; font-size:22px" data-zh="设计你的团队" data-zht="設計你的團隊">Design your team</div><p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--muted)" data-zh="你需要哪些助理、每个可以做什么、哪些要等你批准。" data-zht="你需要哪些助理、每個可以做什麼、哪些要等你批准。">Which agents you need, what each one may do, and what waits for your OK.</p></div></div>
-    <div style="background:var(--card); padding:24px; min-height:200px; display:flex; flex-direction:column; gap:24px"><div class="lxa-step"><img src="../assets/agent/step-3.webp" width="800" height="551" alt="" loading="lazy" decoding="async"></div><div><span class="n">03</span><div style="font-weight:600; font-size:22px" data-zh="在你的办公室安装" data-zht="在你的辦公室安裝">Set up in your office</div><p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--muted)" data-zh="装在一台一直开着的小电脑上，连接你已经在用的账户和应用。" data-zht="裝在一台一直開著的小電腦上，連接你已經在用的帳戶和應用。">On a small PC that stays on, connected to the accounts and apps you already use.</p></div></div>
-    <div style="background:var(--card); padding:24px; min-height:200px; display:flex; flex-direction:column; gap:24px"><div class="lxa-step"><img src="../assets/agent/step-4.webp" width="800" height="598" alt="" loading="lazy" decoding="async"></div><div><span class="n">04</span><div style="font-weight:600; font-size:22px" data-zh="每月维护" data-zht="每月維護">Monthly care</div><p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--muted)" data-zh="我们保持它正常运行、更新它，并随着你的生意成长加入新的助理。" data-zht="我們保持它正常運行、更新它，並隨著你的生意成長加入新的助理。">We keep it running, update it, and add new agents as your business grows.</p></div></div>
+  <div class="lxa-steps">
+    <div class="lxa-stepc"><div class="lxa-step"><img src="../assets/agent/step-1.webp" width="800" height="620" alt="" loading="lazy" decoding="async"></div><div><span class="n">01</span><div class="t" data-zh="了解需求" data-zht="了解需求">Discovery call</div><p data-zh="我们一起梳理你一周里重复的工作，挑出值得交出去的。" data-zht="我們一起梳理你一週裡重複的工作，挑出值得交出去的。">We map the repetitive jobs in your week and pick the ones worth handing off.</p></div></div>
+    <div class="lxa-stepc"><div class="lxa-step"><img src="../assets/agent/step-2.webp" width="800" height="631" alt="" loading="lazy" decoding="async"></div><div><span class="n">02</span><div class="t" data-zh="设计你的团队" data-zht="設計你的團隊">Design your team</div><p data-zh="你需要哪些助理、每个可以做什么、哪些要等你批准。" data-zht="你需要哪些助理、每個可以做什麼、哪些要等你批准。">Which agents you need, what each one may do, and what waits for your OK.</p></div></div>
+    <div class="lxa-stepc"><div class="lxa-step"><img src="../assets/agent/step-3.webp" width="800" height="551" alt="" loading="lazy" decoding="async"></div><div><span class="n">03</span><div class="t" data-zh="在你的办公室安装" data-zht="在你的辦公室安裝">Set up in your office</div><p data-zh="装在一台一直开着的小电脑上，连接你已经在用的账户和应用。" data-zht="裝在一台一直開著的小電腦上，連接你已經在用的帳戶和應用。">On a small PC that stays on, connected to the accounts and apps you already use.</p></div></div>
+    <div class="lxa-stepc"><div class="lxa-step"><img src="../assets/agent/step-4.webp" width="800" height="598" alt="" loading="lazy" decoding="async"></div><div><span class="n">04</span><div class="t" data-zh="每月维护" data-zht="每月維護">Monthly care</div><p data-zh="我们保持它正常运行、更新它，并随着你的生意成长加入新的助理。" data-zht="我們保持它正常運行、更新它，並隨著你的生意成長加入新的助理。">We keep it running, update it, and add new agents as your business grows.</p></div></div>
   </div>
 
   <div class="lxa-sep"><h2 class="sx-h2" data-zh="每个团队都包括" data-zht="每個團隊都包括">Every team comes with</h2><span class="mono" data-zh="+ 6 项基本保障" data-zht="+ 6 項基本保障">+ 06 essentials</span></div>
