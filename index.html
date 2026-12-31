@@ -30,6 +30,29 @@
 .inds{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
 .inds span{border:1px solid #6b675f;padding:12px 24px;font-size:clamp(17px,1.6vw,22px);font-weight:600}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.cover:hover .cover-img img{transform:scale(1.04)}}
+/* service sections: number, picture that changes, three real examples to pick from */
+.sig-no{display:flex;align-items:center;gap:16px;width:100%}
+.sig-no .n{font-family:var(--dot);font-weight:900;font-size:40px;line-height:1;color:var(--ac)}
+.sig-no::after{content:"";flex:1;height:1px;background:var(--rule)}
+.show{width:100%}
+.show .sig-pic{position:relative;width:100%;aspect-ratio:auto;height:clamp(190px,calc(100svh - 500px),350px)}
+@media (min-width:901px){.sig section:last-child .sig-pic{height:clamp(190px,calc(100svh - 566px),350px)}}
+.show .sig-pic img,.own .show .sig-pic img{position:absolute;inset:0;opacity:0;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.show .sig-pic img.on{opacity:1}
+.sig-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.sig-tabs button{position:relative;display:flex;flex-direction:column;justify-content:flex-start;min-height:56px;padding:12px 0 0;border:0;background:none;color:var(--soft);font:inherit;text-align:left;cursor:pointer}
+.sig-tabs button::before,.sig-tabs button::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--rule)}
+.sig-tabs button::after{background:var(--ac);transform:scaleX(0);transform-origin:0 0}
+.sig-tabs button[aria-pressed="true"]::after{transform:none}
+.show.auto .sig-tabs button[aria-pressed="true"]::after{animation:fill 5s linear both}
+.show.auto.hold .sig-tabs button::after{animation-play-state:paused!important}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+.sig-tabs b{display:block;font-size:16px;font-weight:600;line-height:1.3;color:#bdb8ae}
+.sig-tabs button:hover b,.sig-tabs button[aria-pressed="true"] b{color:#f4f1ea}
+.sig-tabs span{display:block;font-size:14px;line-height:1.35}
+.sig section .hero-cta{margin-top:0}
+@media (max-width:900px){.show .sig-pic{height:auto;aspect-ratio:16/10}.sig-tabs b{font-size:15px}.sig-tabs span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.show .sig-pic img{transition:none!important}}
 </style>
 </head>
 <body>
@@ -49,39 +72,64 @@
     <div class="hero-cta"><a class="sx-btn" href="https://wa.me/60143276578" data-zh="WhatsApp 我们" data-zht="WhatsApp 我們">WhatsApp us</a><a class="sx-btn ghost" href="#work" data-zh="看看我们的作品" data-zht="看看我們的作品">See our work</a></div>
   </div></section>
   <section><div class="sig-in">
-    <span class="mono" data-zh="核心业务" data-zht="核心業務">Core business</span>
+    <div class="sig-no"><span class="n" aria-hidden="true">01</span><span class="mono" data-zh="核心业务" data-zht="核心業務">Core business</span></div>
     <h2 data-zh="定制系统" data-zht="定製系統">Custom Systems</h2>
     <p data-zh="网站、应用、门户和内部工具，按你的生意实际运作方式打造。完全归你所有，无需订阅。" data-zht="網站、應用、門戶和內部工具，按你的生意實際運作方式打造。完全歸你所有，無需訂閱。">Websites, apps, portals and internal tools, built around how your business actually runs. Yours outright, no subscriptions.</p>
-    <a class="sig-pic" href="/systems/"><img src="/assets/what/systems-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A restaurant ordering app on a phone in front of a 3D construction tracking system, both built by LabX Co" data-zh-alt="LabX Co 打造的餐厅点餐应用和 3D 建筑追踪系统" data-zht-alt="LabX Co 打造的餐廳點餐應用和 3D 建築追蹤系統"></a>
-    <a class="sx-btn" href="/systems/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a>
+    <div class="show"><a class="sig-pic" href="/systems/#p-seaspice"><img src="/assets/work/restaurant.webp" style="object-position:50% 60%" class=on loading="lazy" decoding="async" alt="Restaurant ordering app on a phone and laptop" data-zh-alt="手机和电脑上的餐厅点餐应用" data-zht-alt="手機和電腦上的餐廳點餐應用"><img data-src="/assets/work/website.webp" style="object-position:50% 60%" aria-hidden=true loading="lazy" decoding="async" alt="Company website on a phone and laptop" data-zh-alt="手机和电脑上的公司网站" data-zht-alt="手機和電腦上的公司網站"><img data-src="/assets/work/construction.webp" style="object-position:50% 60%" aria-hidden=true loading="lazy" decoding="async" alt="Construction tracking system with a 3D building model" data-zh-alt="带 3D 建筑模型的工程追踪系统" data-zht-alt="帶 3D 建築模型的工程追蹤系統"></a>
+    <div class="sig-tabs">
+      <button type="button" aria-pressed="true" data-href="/systems/#p-seaspice"><b data-zh="点餐应用" data-zht="點餐應用">Ordering app</b><span data-zh="餐厅使用" data-zht="餐廳使用">For a restaurant</span></button>
+      <button type="button" aria-pressed="false" data-href="/systems/#p-furutec"><b data-zh="公司网站" data-zht="公司網站">Company website</b><span data-zh="自带后台" data-zht="自帶後台">With its own backend</span></button>
+      <button type="button" aria-pressed="false" data-href="/systems/#p-construct"><b data-zh="3D 追踪" data-zht="3D 追蹤">3D tracking</b><span data-zh="工地使用" data-zht="工地使用">For building sites</span></button>
+    </div></div>
+    <div class="hero-cta"><a class="sx-btn" href="/systems/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a><a class="sx-btn ghost" href="/systems/#projects" data-zh="看项目" data-zht="看項目">See projects</a></div>
   </div></section>
   <section><div class="sig-in">
-    <span class="mono" data-zh="服务" data-zht="服務">Service</span>
+    <div class="sig-no"><span class="n" aria-hidden="true">02</span><span class="mono" data-zh="服务" data-zht="服務">Service</span></div>
     <h2 data-zh="互动营销" data-zht="互動營銷">Campaigns</h2>
     <p data-zh="小游戏、问答和优惠券，把玩家变成潜在客户和会员。" data-zht="小遊戲、問答和優惠券，把玩家變成潛在客戶和會員。">Games, quizzes and vouchers that turn players into leads and members.</p>
-    <a class="sig-pic" href="/campaigns/"><img src="/assets/what/campaigns-real-2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Real screens from LabX Co games: Chef Catch, Snack Attack, Bao Bounce and a prize wheel on a phone" data-zh-alt="LabX Co 游戏的真实画面：Chef Catch、Snack Attack、Bao Bounce，以及手机上的抽奖转盘" data-zht-alt="LabX Co 遊戲的真實畫面：Chef Catch、Snack Attack、Bao Bounce，以及手機上的抽獎轉盤"></a>
-    <a class="sx-btn" href="/campaigns/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a>
+    <div class="show"><a class="sig-pic" href="/interactive-marketing/snack-attack.html"><img src="/interactive-marketing/thumbs/snack-attack.jpg" style="object-position:50% 80%" class=on loading="lazy" decoding="async" alt="Snack Attack, a retro shooting game" data-zh-alt="复古射击游戏 Snack Attack" data-zht-alt="復古射擊遊戲 Snack Attack"><img data-src="/interactive-marketing/thumbs/chef-catch.jpg" style="object-position:50% 80%" aria-hidden=true loading="lazy" decoding="async" alt="Chef Catch, a game about catching falling food" data-zh-alt="接住掉落食物的游戏 Chef Catch" data-zht-alt="接住掉落食物的遊戲 Chef Catch"><img data-src="/interactive-marketing/thumbs/bao-bounce.jpg" style="object-position:50% 80%" aria-hidden=true loading="lazy" decoding="async" alt="Bao Bounce, a flying bao bun game" data-zh-alt="会飞的包子游戏 Bao Bounce" data-zht-alt="會飛的包子遊戲 Bao Bounce"></a>
+    <div class="sig-tabs">
+      <button type="button" aria-pressed="true" data-href="/interactive-marketing/snack-attack.html"><b>Snack Attack</b><span data-zh="拖动射击" data-zht="拖動射擊">Drag and shoot</span></button>
+      <button type="button" aria-pressed="false" data-href="/interactive-marketing/chef-catch.html"><b>Chef Catch</b><span data-zh="滑动接食物" data-zht="滑動接食物">Slide and catch</span></button>
+      <button type="button" aria-pressed="false" data-href="/interactive-marketing/bao-bounce.html"><b>Bao Bounce</b><span data-zh="点一下就飞" data-zht="點一下就飛">Tap to fly</span></button>
+    </div></div>
+    <div class="hero-cta"><a class="sx-btn" href="/campaigns/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a><a class="sx-btn ghost" href="/interactive-marketing/snack-attack.html" data-zh="玩一个游戏" data-zht="玩一個遊戲">Play a game</a></div>
   </div></section>
   <section><div class="sig-in">
-    <span class="mono" data-zh="服务" data-zht="服務">Service</span>
+    <div class="sig-no"><span class="n" aria-hidden="true">03</span><span class="mono" data-zh="服务" data-zht="服務">Service</span></div>
     <h2>LabX Agent</h2>
     <p data-zh="围绕你的生意打造的数字团队，在你的办公室运行，听你指挥。" data-zht="圍繞你的生意打造的數字團隊，在你的辦公室運行，聽你指揮。">Your own digital team, built around your business: running in your office, answering to you.</p>
-    <a class="sig-pic" href="/labx-agent/"><img src="/assets/what/agents-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Agent HQ: the 3D office where the agents work, and a chat with the lead agent on a phone" data-zh-alt="Agent HQ：助理工作的 3D 办公室，以及手机上与主助理的聊天" data-zht-alt="Agent HQ：助理工作的 3D 辦公室，以及手機上與主助理的聊天"></a>
-    <a class="sx-btn" href="/labx-agent/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a>
+    <div class="show"><a class="sig-pic" href="/labx-agent/"><img src="/assets/what/agent-office.webp" style="object-position:50% 40%" class=on loading="lazy" decoding="async" alt="Agent HQ, the 3D office where the agents work" data-zh-alt="Agent HQ：助理工作的 3D 办公室" data-zht-alt="Agent HQ：助理工作的 3D 辦公室"><img data-src="/assets/what/agents-real.webp" style="object-position:50% 55%" aria-hidden=true loading="lazy" decoding="async" alt="A chat with the lead agent on a phone" data-zh-alt="手机上与主助理的聊天" data-zht-alt="手機上與主助理的聊天"><img data-src="/assets/what/agent-cafe.webp" style="object-position:50% 50%" aria-hidden=true loading="lazy" decoding="async" alt="A digital team at work in a café" data-zh-alt="在咖啡馆工作的数字团队" data-zht-alt="在咖啡館工作的數字團隊"></a>
+    <div class="sig-tabs">
+      <button type="button" aria-pressed="true" data-href="/labx-agent/"><b data-zh="3D 办公室" data-zht="3D 辦公室">3D office</b><span data-zh="看谁在做什么" data-zht="看誰在做什麼">See who does what</span></button>
+      <button type="button" aria-pressed="false" data-href="/labx-agent/"><b data-zh="手机聊天" data-zht="手機聊天">Phone chat</b><span data-zh="回复一句就批准" data-zht="回覆一句就批准">You approve in a reply</span></button>
+      <button type="button" aria-pressed="false" data-href="/labx-agent/"><b data-zh="你的生意" data-zht="你的生意">Your business</b><span data-zh="例如咖啡馆团队" data-zht="例如咖啡館團隊">A café team, for example</span></button>
+    </div></div>
+    <div class="hero-cta"><a class="sx-btn" href="/labx-agent/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a><a class="sx-btn ghost" href="https://wa.me/60143276578" data-zh="WhatsApp 我们" data-zht="WhatsApp 我們">WhatsApp us</a></div>
   </div></section>
   <section class="own"><div class="sig-in">
-    <span class="mono" data-zh="自家软件" data-zht="自家軟件">Our own software</span>
+    <div class="sig-no"><span class="n" aria-hidden="true">04</span><span class="mono" data-zh="自家软件" data-zht="自家軟件">Our own software</span></div>
     <h2>LabX Flow</h2>
     <p data-zh="我们自家的设计软件：在节点画布上制作图片、视频和音频。" data-zht="我們自家的設計軟件：在節點畫布上製作圖片、視頻和音頻。">Our in-house design software: make images, video and audio on a node canvas.</p>
-    <a class="sig-pic" href="/flow/"><img src="/assets/what/flow-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="The LabX Flow canvas with the pictures for the Wave Back film connected as nodes" data-zh-alt="LabX Flow 画布：Wave Back 影片的图片以节点相连" data-zht-alt="LabX Flow 畫布：Wave Back 影片的圖片以節點相連"></a>
-    <a class="sx-btn" href="/flow/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a>
+    <div class="show"><a class="sig-pic" href="/flow/"><img src="/assets/what/flow-ad.webp" style="object-position:0% 0%" class=on loading="lazy" decoding="async" alt="A snack ad made on the LabX Flow canvas" data-zh-alt="在 LabX Flow 画布上制作的零食广告" data-zht-alt="在 LabX Flow 畫布上製作的零食廣告"><img data-src="/assets/what/flow-film.webp" style="object-position:50% 40%" aria-hidden=true loading="lazy" decoding="async" alt="The pictures for the Wave Back film connected as nodes" data-zh-alt="Wave Back 影片的图片以节点相连" data-zht-alt="Wave Back 影片的圖片以節點相連"><img data-src="/assets/what/flow-prompt.webp" style="object-position:50% 40%" aria-hidden=true loading="lazy" decoding="async" alt="One film shot and its written brief in LabX Flow" data-zh-alt="LabX Flow 里的一个镜头和它的文字说明" data-zht-alt="LabX Flow 裡的一個鏡頭和它的文字說明"></a>
+    <div class="sig-tabs">
+      <button type="button" aria-pressed="true" data-href="/flow/"><b data-zh="零食广告" data-zht="零食廣告">Snack ad</b><span data-zh="图片变视频" data-zht="圖片變視頻">Pictures to video</span></button>
+      <button type="button" aria-pressed="false" data-href="/flow/"><b data-zh="短片" data-zht="短片">Short film</b><span data-zh="所有镜头放在一起" data-zht="所有鏡頭放在一起">Every shot in one place</span></button>
+      <button type="button" aria-pressed="false" data-href="/flow/"><b data-zh="单个镜头" data-zht="單個鏡頭">One shot</b><span data-zh="写下来，再生成" data-zht="寫下來，再生成">Write it, then make it</span></button>
+    </div></div>
+    <div class="hero-cta"><a class="sx-btn" href="/flow/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a><a class="sx-btn ghost" href="https://canvas.labxco.com" target="_blank" rel="noopener" data-zh="打开应用 ↗" data-zht="打開應用 ↗">Open the app ↗</a></div>
   </div></section>
   <section class="own"><div class="sig-in">
-    <span class="mono" data-zh="自家影集" data-zht="自家影集">Our own series</span>
+    <div class="sig-no"><span class="n" aria-hidden="true">05</span><span class="mono" data-zh="自家影集" data-zht="自家影集">Our own series</span></div>
     <h2>LabX Entertainment</h2>
     <p data-zh="Dead Pixel 是我们的短片影集，每一集都是独立的故事。看看第一集 Wave Back 的制作过程。" data-zht="Dead Pixel 是我們的短片影集，每一集都是獨立的故事。看看第一集 Wave Back 的製作過程。">Dead Pixel is our series of short films, each with its own story. See how episode one, Wave Back, is made.</p>
-    <a class="sig-pic" href="/labx-entertainment/dead-pixel/wave-back/"><img src="/assets/what/entertainment-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="The Dead Pixel title beside Pip, the delivery robot from the Wave Back episode" data-zh-alt="Dead Pixel 片名，旁边是 Wave Back 一集里的送货机器人 Pip" data-zht-alt="Dead Pixel 片名，旁邊是 Wave Back 一集裡的送貨機器人 Pip"></a>
-    <a class="sx-btn" href="/labx-entertainment/dead-pixel/wave-back/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a>
+    <div class="show"><a class="sig-pic" href="/labx-entertainment/dead-pixel/wave-back/#story"><img src="/assets/what/film-cover.webp" style="object-position:50% 0%" class=on loading="lazy" decoding="async" alt="Wave Back, episode one of Dead Pixel" data-zh-alt="Dead Pixel 第一集 Wave Back" data-zht-alt="Dead Pixel 第一集 Wave Back"><img data-src="/assets/what/film-pip.webp" style="object-position:50% 50%" aria-hidden=true loading="lazy" decoding="async" alt="Pip, the delivery robot, from every side" data-zh-alt="送货机器人 Pip 的各个角度" data-zht-alt="送貨機器人 Pip 的各個角度"><img data-src="/assets/what/film-3d.webp" style="object-position:50% 50%" aria-hidden=true loading="lazy" decoding="async" alt="A scene from Wave Back posed in 3D software" data-zh-alt="在 3D 软件里摆好姿势的 Wave Back 场景" data-zht-alt="在 3D 軟件裡擺好姿勢的 Wave Back 場景"></a>
+    <div class="sig-tabs">
+      <button type="button" aria-pressed="true" data-href="/labx-entertainment/dead-pixel/wave-back/#story"><b>Wave Back</b><span data-zh="第一集" data-zht="第一集">Episode one</span></button>
+      <button type="button" aria-pressed="false" data-href="/labx-entertainment/dead-pixel/wave-back/#characters"><b>Pip</b><span data-zh="送货机器人" data-zht="送貨機器人">The delivery robot</span></button>
+      <button type="button" aria-pressed="false" data-href="/labx-entertainment/dead-pixel/wave-back/#making"><b data-zh="先做 3D" data-zht="先做 3D">Made in 3D</b><span data-zh="先摆姿势再拍" data-zht="先擺姿勢再拍">Posed before filming</span></button>
+    </div></div>
+    <div class="hero-cta"><a class="sx-btn" href="/labx-entertainment/dead-pixel/wave-back/" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</a><a class="sx-btn ghost" href="/labx-entertainment/dead-pixel/wave-back/#book" data-zh="打开画集" data-zht="打開畫集">Open the art book</a></div>
   </div></section>
 </div>
 
@@ -150,5 +198,29 @@
   </div>
   <div class="sx-foot-base"><span data-zh="© 2026 LabX Co · 为规模而生的系统" data-zht="© 2026 LabX Co · 為規模而生的系統">© 2026 LabX Co · Systems for scale</span><span data-zh="马来西亚 · 吉隆坡" data-zht="馬來西亞 · 吉隆坡">Kuala Lumpur, Malaysia</span></div>
 </footer>
+<script>
+/* Service sections: pick one of three examples. They change by themselves every 5 s while on screen, until the visitor picks one. */
+document.querySelectorAll('.show').forEach(function (s) {
+  var pic = s.querySelector('.sig-pic'), im = [].slice.call(pic.children), tb = [].slice.call(s.querySelectorAll('.sig-tabs button')), cur = 0;
+  function load() { im.forEach(function (m) { if (m.dataset.src) { m.src = m.dataset.src; m.removeAttribute('data-src'); } }); }
+  function show(i) {
+    cur = i % im.length; load(); pic.href = tb[cur].dataset.href;
+    im.forEach(function (m, k) { m.classList.toggle('on', k === cur); if (k === cur) m.removeAttribute('aria-hidden'); else m.setAttribute('aria-hidden', 'true'); tb[k].setAttribute('aria-pressed', String(k === cur)); });
+  }
+  tb.forEach(function (b, i) {
+    b.addEventListener('click', function () { s.classList.remove('auto'); show(i); });
+    b.addEventListener('animationend', function () { if (s.classList.contains('auto')) show(cur + 1); });
+  });
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  s.classList.add('auto', 'hold');
+  var seen = false, over = false;
+  function hold() { s.classList.toggle('hold', !seen || over); }
+  s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; hold(); } });
+  s.addEventListener('pointerleave', function () { over = false; hold(); });
+  s.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { over = true; hold(); } });
+  s.addEventListener('focusout', function () { over = false; hold(); });
+  new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) load(); hold(); }, { threshold: .4 }).observe(s);
+});
+</script>
 </body>
 </html>
