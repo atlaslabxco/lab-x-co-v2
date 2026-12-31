@@ -58,7 +58,7 @@ html:has(.menu){overflow:hidden}
 <a href="#top" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="text-decoration: none; padding: 10px 0; box-shadow: {{ n.line }}">{{ n.name }}</a>
 </sc-for>
 </nav>
-<a href="#top" onClick="{{ goContact }}" style="background: #D80029; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; padding: 11px 20px; border-radius: 6px">Request demo access</a>
+<a href="#top" onClick="{{ goContact }}" style="background: #D80029; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; padding: 11px 20px; border-radius: 6px">Book a partner demo</a>
 </sc-if>
 <sc-if value="{{ narrow }}">
 <button type="button" id="menu-open" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font: inherit; font-weight: 700; font-size: 15px; color: #0A1C38; background: #FFFFFF; border: 1.5px solid #0A1C38; border-radius: 6px; min-height: 44px; padding: 0 16px; cursor: pointer">{{ menuLabel }}</button>
@@ -99,11 +99,11 @@ html:has(.menu){overflow:hidden}
 <video ref="{{ film }}" src="{{ filmSrc }}" poster="img/film-poster.webp" autoplay="" loop="" muted="" playsinline="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div style="position: absolute; inset: 0; background: {{ filmShade }}"></div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; min-height: {{ heroH }}; padding: clamp(24px, 4vw, 56px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; justify-content: flex-end">
-<h1 style="margin: 0 0 16px; max-width: 13ch; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; font-size: clamp(40px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.025em; text-wrap: balance">Fresh games for licensed operators</h1>
-<p style="margin: 0 0 24px; font-size: 17px; max-width: 44ch">Play 99 demos in your browser, shortlist what fits your market, then ask for the licence pack.</p>
+<h1 style="margin: 0 0 16px; max-width: 13ch; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; font-size: clamp(40px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.025em; text-wrap: balance">Find your next game.</h1>
+<p style="margin: 0 0 24px; font-size: 17px; max-width: 44ch">Explore AXR Originals and try games from our partner studios.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<a href="#top" onClick="{{ goLibrary }}" style="background: #D80029; color: #FFFFFF; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 6px">Browse 121 games</a>
-<a href="#top" onClick="{{ goContact }}" style="background: #FFFFFF; color: #0A1C38; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 6px">Request demo access</a>
+<a href="#top" onClick="{{ goLibrary }}" style="background: #D80029; color: #FFFFFF; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 6px">Browse all games</a>
+<a href="#top" onClick="{{ goContact }}" style="background: #FFFFFF; color: #0A1C38; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 6px">Book a partner demo</a>
 <button type="button" onClick="{{ toggleFilm }}" aria-label="{{ filmLabel }}" style="margin-left: auto; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #FFFFFF; background: rgba(10, 28, 56, 0.55); cursor: pointer; display: grid; place-items: center; padding: 0"><svg width="16" height="16" viewBox="0 0 16 16" fill="#FFFFFF" aria-hidden="true"><path d="{{ filmIcon }}"></path></svg></button>
 </div>
 </div>
@@ -123,9 +123,9 @@ html:has(.menu){overflow:hidden}
 <button type="button" onClick="{{ numGo }}" style="font: inherit; font-weight: 700; color: #0A1C38; background: #FFFFFF; border: 0; border-radius: 6px; min-height: 48px; padding: 0 22px; margin-top: 20px; cursor: pointer">{{ numGoLabel }}</button>
 </div>
 <div style="min-width: 0">
-<div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: {{ tileGap }}">
+<div style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: {{ tileGap }}">
 <sc-for list="{{ tiles }}" as="t">
-<div onClick="{{ t.add }}" onMouseEnter="{{ t.hover }}" title="{{ t.name }}" style="aspect-ratio: 4 / 3; border-radius: 3px; cursor: {{ tileCursor }}; background-color: #1B3054; background-image: {{ t.art }}; background-size: {{ t.artSize }}; background-position: {{ t.artPos }}; opacity: {{ t.fade }}; transform: {{ t.scale }}; outline: {{ t.ring }}; outline-offset: 1px; transition: {{ t.move }}"></div>
+<div onClick="{{ t.add }}" onMouseEnter="{{ t.hover }}" title="{{ t.name }}" style="grid-area: {{ t.area }}; aspect-ratio: {{ t.ratio }}; border-radius: 3px; cursor: {{ tileCursor }}; background-color: #1B3054; background-image: {{ t.art }}; background-size: {{ t.artSize }}; background-position: {{ t.artPos }}; opacity: {{ t.fade }}; transform: {{ t.scale }}; outline: {{ t.ring }}; outline-offset: 1px; transition: {{ t.move }}"></div>
 </sc-for>
 </div>
 <p style="margin: 14px 0 0; color: #C9D2E0; min-height: 48px">{{ tileNote }}</p>
@@ -150,12 +150,12 @@ html:has(.menu){overflow:hidden}
 <h2 style="margin: 0; font-family: Saira, sans-serif; font-stretch: 112%; font-weight: 700; font-size: 22px; line-height: 1.15">{{ feat.name }}</h2>
 <p style="margin: 0; color: #45536B; margin-right: auto">{{ feat.facts }}</p>
 <a href="{{ feat.url }}" target="_blank" rel="noopener" style="font-weight: 700; padding: 10px 0; color: #C80026">Play demo</a>
-<button type="button" onClick="{{ feat.add }}" aria-pressed="{{ feat.on }}" style="font: inherit; font-weight: 700; color: #0A1C38; background: none; border: 0; text-decoration: underline; min-height: 44px; padding: 0; cursor: pointer">{{ feat.addLabel }}</button>
+<button type="button" onClick="{{ feat.add }}" aria-pressed="{{ feat.on }}" style="font: inherit; font-weight: 700; color: {{ feat.color }}; background: none; border: 0; text-decoration: underline; min-height: 44px; padding: 0; cursor: pointer">{{ feat.addLabel }}</button>
 </div>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px) 0">
-<h2 style="margin: 0; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em">Find titles for your market</h2>
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em">Game library</h2>
 <div role="group" aria-label="Game type" style="display: flex; flex-wrap: {{ chipWrap }}; overflow-x: auto; scrollbar-width: none; gap: 8px; margin: 24px 0">
 <sc-for list="{{ chips }}" as="t">
 <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex: none; font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 6px; border: 0; cursor: pointer; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.name }} <span style="font-weight: 400">{{ t.count }}</span></button>
@@ -175,14 +175,14 @@ html:has(.menu){overflow:hidden}
 <sc-if value="{{ hasList }}">
 <div data-bar="" style="position: sticky; bottom: 12px; margin-top: 32px; background: #0A1C38; color: #FFFFFF; border-radius: 10px; padding: 12px 14px 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px">
 <p style="margin: 0; flex: 1 1 {{ barBasis }}"><strong>{{ listCount }}</strong> <span style="color: #C9D2E0">{{ listNames }}</span></p>
-<a href="#top" onClick="{{ goContact }}" style="background: #FFFFFF; color: #0A1C38; font-weight: 700; text-decoration: none; padding: 11px 20px; border-radius: 6px">Request demos</a>
+<a href="#top" onClick="{{ goContact }}" style="background: #FFFFFF; color: #0A1C38; font-weight: 700; text-decoration: none; padding: 11px 20px; border-radius: 6px">Book a partner demo</a>
 </div>
 </sc-if>
 </section>
 
-<section aria-label="Why AXR" style="background: #C80026; color: #FFFFFF; margin-top: clamp(64px, 7vw, 104px)">
+<section aria-label="Today's Picks" style="background: #C80026; color: #FFFFFF; margin-top: clamp(64px, 7vw, 104px)">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px)">
-<h2 style="margin: 0 0 clamp(24px, 3vw, 40px); font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; font-size: clamp(44px, 3.6vw, 52px); line-height: 0.96">Games that steal the lobby</h2>
+<h2 style="margin: 0 0 clamp(24px, 3vw, 40px); font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; font-size: clamp(44px, 3.6vw, 52px); line-height: 0.96">Today’s Picks</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1.2 1 480px; min-width: min(100%, 300px); position: relative; aspect-ratio: {{ flexRatio }}; border-radius: 12px; overflow: hidden; background: #0A1C38">
 <sc-for list="{{ flex }}" as="x">
@@ -200,20 +200,20 @@ html:has(.menu){overflow:hidden}
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px; margin-top: clamp(32px, 4vw, 56px)">
 <div style="flex: 1 1 560px; min-width: 0">
-<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700; line-height: 1.2">160+ people across six cities</h3>
-<p style="margin: 0; font-size: 16px; max-width: 58ch">Started in Singapore in 2023. Now also in Manila, Bangkok, Tokyo, Ho Chi Minh City and Dubai.</p>
+<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700; line-height: 1.2">Our in-house studio AXRGame develops original games and slots.</h3>
+<p style="margin: 0; font-size: 16px; max-width: 58ch">The team uses AI in production and handles localisation, testing and releases for each market.</p>
 </div>
-<button type="button" onClick="{{ goMine }}" style="font: inherit; font-weight: 700; color: #0A1C38; background: #FFFFFF; border: 0; border-radius: 6px; min-height: 48px; padding: 0 22px; cursor: pointer">See all 78 AXR games</button>
+<button type="button" onClick="{{ goMine }}" style="font: inherit; font-weight: 700; color: #0A1C38; background: #FFFFFF; border: 0; border-radius: 6px; min-height: 48px; padding: 0 22px; cursor: pointer">{{ mineLabel }}</button>
 </div>
 </div>
 </section>
 
-<section aria-label="Does AI decide who wins?" style="background: #FFFFFF">
+<section aria-label="Responsible AI" style="background: #FFFFFF">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 72px">
-<h2 style="flex: 1.3 1 480px; min-width: 0; margin: 0; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; line-height: 1"><span style="display: block; font-size: clamp(28px, 2vw, 30px); line-height: 1.1">Does AI decide who wins?</span><span style="display: block; color: #C80026; font-size: clamp(80px, 5.6vw, 88px); line-height: 0.95; letter-spacing: -0.04em">Never.</span></h2>
+<h2 style="flex: 1.3 1 480px; min-width: 0; margin: 0; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; line-height: 1"><span style="display: block; font-size: clamp(28px, 2vw, 30px); line-height: 1.1">Responsible AI</span><span style="display: block; color: #C80026; font-size: clamp(42px, 4vw, 60px); line-height: 1; letter-spacing: -0.03em">No AI in regulated outcomes</span></h2>
 <div style="flex: 1 1 340px; min-width: 0">
-<p style="margin: 0 0 12px; font-size: 17px; line-height: 1.5; max-width: 44ch">AI helps us with art, new variations, translation and testing. It never determines a regulated game outcome.</p>
-<p style="margin: 0"><a href="#top" onClick="{{ goPartners }}" style="display: inline-block; font-weight: 700; padding: 10px 0">More questions partners ask</a></p>
+<p style="margin: 0 0 12px; font-size: 17px; line-height: 1.5; max-width: 44ch">In game content, AI assists creative, asset and QA work. It never determines regulated game outcomes. Systems involving random number generation, fairness, settlement or player data are isolated and assessed per market.</p>
+<p style="margin: 0"><a href="#top" onClick="{{ goPartners }}" style="display: inline-block; font-weight: 700; padding: 10px 0">Questions partners ask first</a></p>
 </div>
 </div>
 </section>
@@ -222,25 +222,25 @@ html:has(.menu){overflow:hidden}
 <section style="background: #0A1C38; color: #FFFFFF">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 36px 64px">
 <div style="flex: 1 1 340px; min-width: 0">
-<h2 style="margin: 0 0 24px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">What you get as a partner</h2>
-<a href="#top" onClick="{{ goPartners }}" style="display: inline-block; background: #FFFFFF; color: #0A1C38; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 6px">See how it works</a>
+<h2 style="margin: 0 0 24px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">What partners receive</h2>
+<a href="#top" onClick="{{ goPartners }}" style="display: inline-block; background: #FFFFFF; color: #0A1C38; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 6px">Partnerships</a>
 </div>
 <div style="flex: 1 1 280px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 700">To choose the games</h3>
-<ul style="margin: 0; padding-left: 20px; color: #DCE3EE; display: flex; flex-direction: column; gap: 6px"><li>Product sheet with version and market notes</li><li>Licence scope for each market and contract</li><li>Controlled demo where cleared</li></ul>
+<h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 700">Content package</h3>
+<ul style="margin: 0; padding-left: 20px; color: #DCE3EE; display: flex; flex-direction: column; gap: 6px"><li>Product sheet, version and market notes</li><li>Licence scope per market and contract</li><li>Controlled demo where cleared</li></ul>
 </div>
 <div style="flex: 1 1 280px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 700">To put them live</h3>
-<ul style="margin: 0; padding-left: 20px; color: #DCE3EE; display: flex; flex-direction: column; gap: 6px"><li>Integration documents through a controlled channel</li><li>Certification evidence where verified</li><li>Release and change notes for each version</li></ul>
+<h3 style="margin: 0 0 10px; font-size: 17px; font-weight: 700">Integration support</h3>
+<ul style="margin: 0; padding-left: 20px; color: #DCE3EE; display: flex; flex-direction: column; gap: 6px"><li>Integration documentation via controlled channel</li><li>Certification evidence where verified</li><li>Release and change notes per version</li></ul>
 </div>
 </div>
 </section>
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 64px">
 <div style="flex: 999 1 420px; min-width: 0">
-<h2 style="margin: 0 0 10px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Send us your shortlist</h2>
-<p style="margin: 0; font-size: 16px; max-width: 52ch">A person replies within 1 business day. You know your contact and next step within 2.</p>
+<h2 style="margin: 0 0 10px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Request a partner demo</h2>
+<p style="margin: 0; font-size: 16px; max-width: 52ch">Share your company type, target market and the titles you are interested in. Our games team and compliance will review together.</p>
 </div>
-<a href="#top" onClick="{{ goContact }}" style="flex: none; background: #D80029; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none; padding: 15px 28px; border-radius: 6px">Request demo access</a>
+<a href="#top" onClick="{{ goContact }}" style="flex: none; background: #D80029; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none; padding: 15px 28px; border-radius: 6px">Book a partner demo</a>
 </section>
 </sc-if>
 
@@ -301,8 +301,8 @@ html:has(.menu){overflow:hidden}
 </sc-if>
 <sc-for list="{{ libGames }}" as="g">
 <div class="game-row" style="display: grid; grid-template-columns: {{ g.cols }}; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid #D9DDE4; font-size: 15px">
-<div style="aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background-color: #0A1C38"><div class="game-art" style="width: 100%; height: 100%; background-image: {{ g.art }}; background-size: {{ g.artSize }}; background-position: {{ g.artPos }}"></div></div>
-<div style="min-width: 0"><p style="margin: 0; font-weight: 700; font-size: 16px; line-height: 1.25">{{ g.name }}</p><p style="margin: 2px 0 0; font-size: 14px; color: #45536B">{{ g.under }}</p></div>
+<a href="{{ g.href }}" target="{{ g.target }}" rel="noopener" onClick="{{ g.open }}" aria-label="{{ g.sheetLabel }}" style="display: block; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background-color: #0A1C38"><div class="game-art" style="width: 100%; height: 100%; background-image: {{ g.art }}; background-size: {{ g.artSize }}; background-position: {{ g.artPos }}"></div></a>
+<a href="{{ g.href }}" target="{{ g.target }}" rel="noopener" onClick="{{ g.open }}" tabindex="-1" style="min-width: 0; padding: 8px 0; text-decoration: none"><span style="display: block; font-weight: 700; font-size: 16px; line-height: 1.25">{{ g.name }}</span><span style="display: block; margin-top: 2px; font-size: 14px; color: #45536B">{{ g.under }}</span></a>
 <sc-if value="{{ g.wide }}"><span>{{ g.type }}</span></sc-if>
 <sc-if value="{{ g.wide }}"><span>{{ g.screen }}</span></sc-if>
 <sc-if value="{{ g.wide }}"><span>{{ g.demoText }}</span></sc-if>
@@ -320,7 +320,7 @@ html:has(.menu){overflow:hidden}
 <sc-if value="{{ hasList }}">
 <div data-bar="" style="position: sticky; bottom: 12px; margin-top: 32px; background: #0A1C38; color: #FFFFFF; border-radius: 10px; padding: 12px 14px 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px">
 <p style="margin: 0; flex: 1 1 {{ barBasis }}"><strong>{{ listCount }}</strong> <span style="color: #C9D2E0">{{ listNames }}</span></p>
-<a href="#top" onClick="{{ goContact }}" style="background: #FFFFFF; color: #0A1C38; font-weight: 700; text-decoration: none; padding: 11px 20px; border-radius: 6px">Request demos</a>
+<a href="#top" onClick="{{ goContact }}" style="background: #FFFFFF; color: #0A1C38; font-weight: 700; text-decoration: none; padding: 11px 20px; border-radius: 6px">Book a partner demo</a>
 </div>
 </sc-if>
 </div>
@@ -331,11 +331,11 @@ html:has(.menu){overflow:hidden}
 <sc-if value="{{ isPartners }}">
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(20px, 3vw, 40px) clamp(20px, 4vw, 56px) 0; display: flex; flex-wrap: wrap; align-items: center; gap: 36px 64px">
 <div style="flex: 1 1 400px; min-width: 0">
-<h1 style="margin: 0 0 16px; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; font-size: clamp(38px, 2.8vw, 42px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance">License AXR games for your market</h1>
-<p style="margin: 0 0 24px; font-size: 17px; max-width: 46ch">We license, distribute and help integrate 121 titles from two studios, for licensed operators and qualified aggregators.</p>
+<h1 style="margin: 0 0 16px; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; font-size: clamp(38px, 2.8vw, 42px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance">Partnerships</h1>
+<p style="margin: 0 0 24px; font-size: 17px; max-width: 46ch">Explore content licensing, distribution and integration for your markets.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#top" onClick="{{ goContact }}" style="background: #D80029; color: #FFFFFF; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 6px">Request demo access</a>
-<a href="#top" onClick="{{ goLibrary }}" style="color: #0A1C38; font-weight: 700; text-decoration: none; padding: 11.5px 22px; border: 1.5px solid #0A1C38; border-radius: 6px">Browse games</a>
+<a href="#top" onClick="{{ goContact }}" style="background: #D80029; color: #FFFFFF; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 6px">Book a partner demo</a>
+<a href="#top" onClick="{{ goLibrary }}" style="color: #0A1C38; font-weight: 700; text-decoration: none; padding: 11.5px 22px; border: 1.5px solid #0A1C38; border-radius: 6px">Game library</a>
 </div>
 </div>
 <div style="flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; border-radius: 10px; overflow: hidden">
@@ -349,36 +349,35 @@ html:has(.menu){overflow:hidden}
 <h2 style="margin: 0 0 28px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em">From first look to live release</h2>
 <ol style="list-style: none; margin: 0; padding: 0; border-top: 2px solid #0A1C38">
 <sc-for list="{{ steps }}" as="s">
-<li style="border-bottom: 1px solid #C5CCD8; padding: 22px 0; display: flex; flex-wrap: wrap; gap: 10px 48px">
+<li style="border-bottom: 1px solid #C5CCD8; padding: 16px 0; display: flex; flex-wrap: wrap; gap: 4px 48px">
 <h3 style="flex: 1 1 260px; margin: 0; font-size: 19px; font-weight: 700; line-height: 1.25"><span style="color: #C80026; display: inline-block; width: 1.4em">{{ s.no }}</span>{{ s.name }}</h3>
-<p style="flex: 1 1 280px; margin: 0"><strong style="display: block; font-size: 14px; color: #45536B; font-weight: 600">What we need from you</strong>{{ s.give }}</p>
-<p style="flex: 1 1 280px; margin: 0"><strong style="display: block; font-size: 14px; color: #45536B; font-weight: 600">What you get</strong>{{ s.get }}</p>
+<p style="flex: 2 1 420px; margin: 0">{{ s.text }}</p>
 </li>
 </sc-for>
 </ol>
-<p style="margin: 16px 0 0; color: #45536B; max-width: 70ch">Access to demos, materials and integration documents depends on market and partner review.</p>
+<p style="margin: 16px 0 0; color: #45536B; max-width: 70ch">Access to demos, materials and integration documentation depends on market and partner review.</p>
 </section>
 
 <section style="background: #0A1C38; color: #FFFFFF; margin-top: clamp(64px, 7vw, 104px)">
 <div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px)">
-<h2 style="margin: 0 0 32px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em">Operator or aggregator, we support both</h2>
+<h2 style="margin: 0 0 32px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em">For operators &amp; aggregators</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 36px 64px">
 <div style="flex: 1 1 380px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-size: 19px; font-weight: 700">Licensed operators</h3>
-<p style="margin: 0 0 14px; color: #DCE3EE; max-width: 50ch">You are choosing titles for your own players. Start here:</p>
-<ul style="margin: 0; padding-left: 20px; color: #DCE3EE; display: flex; flex-direction: column; gap: 6px"><li>Does the content fit my market?</li><li>What are the release conditions?</li><li>Can my team try the demo?</li></ul>
+<h3 style="margin: 0 0 10px; font-size: 19px; font-weight: 700">Operators</h3>
+<p style="margin: 0 0 14px; color: #DCE3EE; max-width: 50ch">Operators focus on:</p>
+<ul style="margin: 0; padding-left: 20px; color: #DCE3EE; display: flex; flex-direction: column; gap: 6px"><li>Content fit</li><li>Release conditions</li><li>Demos</li></ul>
 </div>
 <div style="flex: 1 1 380px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-size: 19px; font-weight: 700">Content aggregators</h3>
-<p style="margin: 0 0 14px; color: #DCE3EE; max-width: 50ch">You need all of that, plus the bigger picture:</p>
-<ul style="margin: 0; padding-left: 20px; color: #DCE3EE; display: flex; flex-direction: column; gap: 6px"><li>How much of the catalogue can I cover?</li><li>Are the documents complete?</li><li>How does integration work?</li></ul>
+<h3 style="margin: 0 0 10px; font-size: 19px; font-weight: 700">Aggregators</h3>
+<p style="margin: 0 0 14px; color: #DCE3EE; max-width: 50ch">Aggregators additionally assess:</p>
+<ul style="margin: 0; padding-left: 20px; color: #DCE3EE; display: flex; flex-direction: column; gap: 6px"><li>Catalogue coverage</li><li>Documentation completeness</li><li>The integration process</li></ul>
 </div>
 </div>
 </div>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px) 0">
-<h2 style="margin: 0 0 28px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em">Two studios, one catalogue</h2>
+<h2 style="margin: 0 0 28px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em">Studios in our catalogue</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 40px 48px">
 <sc-for list="{{ studios }}" as="s">
 <div style="flex: 1 1 400px; min-width: 0">
@@ -403,29 +402,29 @@ html:has(.menu){overflow:hidden}
 </section>
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 64px">
 <div style="flex: 999 1 420px; min-width: 0">
-<h2 style="margin: 0 0 10px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Send us your shortlist</h2>
-<p style="margin: 0; font-size: 16px; max-width: 52ch">A person replies within 1 business day. You know your contact and next step within 2.</p>
+<h2 style="margin: 0 0 10px; font-family: Saira, sans-serif; font-stretch: 115%; font-weight: 700; font-size: clamp(30px, 2.2vw, 34px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Request a partner demo</h2>
+<p style="margin: 0; font-size: 16px; max-width: 52ch">Share your company type, target market and the titles you are interested in. Our games team and compliance will review together.</p>
 </div>
-<a href="#top" onClick="{{ goContact }}" style="flex: none; background: #D80029; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none; padding: 15px 28px; border-radius: 6px">Request demo access</a>
+<a href="#top" onClick="{{ goContact }}" style="flex: none; background: #D80029; color: #FFFFFF; font-weight: 700; font-size: 17px; text-decoration: none; padding: 15px 28px; border-radius: 6px">Book a partner demo</a>
 </section>
 </sc-if>
 
 <sc-if value="{{ isContact }}">
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(20px, 3vw, 40px) clamp(20px, 4vw, 56px) clamp(56px, 4.4vw, 68px); display: flex; flex-wrap: wrap; gap: 36px 80px">
 <div style="flex: 1 1 320px; min-width: 0">
-<h1 style="margin: 0 0 16px; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; font-size: clamp(38px, 2.8vw, 42px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance">Request demo access</h1>
-<p style="margin: 0 0 24px; font-size: 16px; max-width: 40ch">Tell us who you are and which games you like. Our games and compliance teams review it together.</p>
+<h1 style="margin: 0 0 16px; font-family: Saira, sans-serif; font-stretch: 118%; font-weight: 750; font-size: clamp(38px, 2.8vw, 42px); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance">Request a partner demo</h1>
+<p style="margin: 0 0 24px; font-size: 16px; max-width: 40ch">Share your company type, target market and the titles you are interested in. Our games team and compliance will review together.</p>
 <dl style="margin: 0 0 24px; display: grid; gap: 14px; max-width: 420px">
-<div style="border-top: 2px solid #0A1C38; padding-top: 10px"><dt style="font-weight: 700">Within 1 business day</dt><dd style="margin: 0">A person replies to you.</dd></div>
-<div style="border-top: 2px solid #0A1C38; padding-top: 10px"><dt style="font-weight: 700">Within 2 business days</dt><dd style="margin: 0">You know your contact and the next step.</dd></div>
+<div style="border-top: 2px solid #0A1C38; padding-top: 10px"><dt style="font-weight: 700">Within 1 business day</dt><dd style="margin: 0">First human response.</dd></div>
+<div style="border-top: 2px solid #0A1C38; padding-top: 10px"><dt style="font-weight: 700">Within 2 business days</dt><dd style="margin: 0">Owner and next step confirmed.</dd></div>
 </dl>
-<p style="margin: 0">Prefer email?<br><a href="mailto:partners@axrgroup.ai" style="font-weight: 700; display: inline-block; padding: 10px 0">partners@axrgroup.ai</a></p>
+<p style="margin: 0">Email<br><a href="mailto:partners@axrgroup.ai" style="font-weight: 700; display: inline-block; padding: 10px 0">partners@axrgroup.ai</a></p>
 </div>
 <div style="flex: 2 1 480px; min-width: 0">
 <sc-if value="{{ sent }}">
 <div role="status" style="background: #EDF0F5; border-radius: 10px; padding: clamp(24px, 3vw, 40px)">
 <h2 style="margin: 0 0 10px; font-family: Saira, sans-serif; font-stretch: 112%; font-weight: 700; font-size: 26px; line-height: 1.15">{{ thanks }}</h2>
-<p style="margin: 0 0 20px; max-width: 52ch">We have your request and {{ sentCount }}. A person replies to {{ sentTo }} within 1 business day.</p>
+<p style="margin: 0 0 20px; max-width: 52ch">We have your request and {{ sentCount }}. First human response within 1 business day; owner and next step confirmed within 2 business days.</p>
 <p style="margin: 0 0 20px; color: #45536B">This is a mock-up, so nothing was really sent.</p>
 <button type="button" onClick="{{ goLibrary }}" style="font: inherit; font-weight: 700; color: #0A1C38; background: #FFFFFF; border: 1.5px solid #0A1C38; border-radius: 6px; min-height: 48px; padding: 0 24px; cursor: pointer">Back to the games</button>
 </div>
@@ -442,7 +441,7 @@ html:has(.menu){overflow:hidden}
 </div>
 </div>
 <fieldset style="grid-column: 1 / -1; border: 0; margin: 0; padding: 0; min-width: 0">
-<legend style="font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 8px">You are a</legend>
+<legend style="font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 8px">Company type</legend>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ roles }}" as="r">
 <button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 6px; border: 0; cursor: pointer; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.name }}</button>
@@ -453,7 +452,7 @@ html:has(.menu){overflow:hidden}
 <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">{{ f.label }}<input id="{{ f.id }}" type="{{ f.type }}" autocomplete="{{ f.auto }}" value="{{ f.value }}" onChange="{{ f.set }}" aria-invalid="{{ f.bad }}" style="font: inherit; font-size: 16px; font-weight: 400; color: #0A1C38; background: #FFFFFF; border: {{ f.edge }}; border-radius: 6px; min-height: 48px; padding: 0 14px; box-sizing: border-box; width: 100%"><span style="color: #C80026; font-size: 14px">{{ f.error }}</span></label>
 </sc-for>
 <sc-if value="{{ moreClosed }}">
-<button type="button" onClick="{{ openMore }}" style="grid-column: 1 / -1; justify-self: start; font: inherit; font-weight: 700; color: #0A1C38; background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; cursor: pointer">Add timeline, budget or a note (optional)</button>
+<button type="button" onClick="{{ openMore }}" style="grid-column: 1 / -1; justify-self: start; font: inherit; font-weight: 700; color: #0A1C38; background: none; border: 0; padding: 0; min-height: 44px; text-decoration: underline; cursor: pointer">Add timeline, budget range or requirement summary (optional)</button>
 </sc-if>
 <sc-if value="{{ moreOpen }}">
 <sc-for list="{{ extras }}" as="x">
@@ -466,17 +465,17 @@ html:has(.menu){overflow:hidden}
 </div>
 </fieldset>
 </sc-for>
-<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Anything else we should know?<textarea id="f-note" rows="4" value="{{ note }}" onChange="{{ setNote }}" style="font: inherit; font-size: 16px; font-weight: 400; color: #0A1C38; background: #FFFFFF; border: 1.5px solid #75829A; border-radius: 6px; padding: 12px 14px; box-sizing: border-box; width: 100%"></textarea></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Requirement summary<textarea id="f-note" rows="4" value="{{ note }}" onChange="{{ setNote }}" style="font: inherit; font-size: 16px; font-weight: 400; color: #0A1C38; background: #FFFFFF; border: 1.5px solid #75829A; border-radius: 6px; padding: 12px 14px; box-sizing: border-box; width: 100%"></textarea></label>
 </sc-if>
 <div style="grid-column: 1 / -1">
 <button type="button" role="checkbox" aria-checked="{{ agree.on }}" onClick="{{ agree.pick }}" style="font: inherit; font-size: 15px; color: #0A1C38; background: none; border: 0; padding: 4px 0; min-height: 44px; display: flex; align-items: flex-start; gap: 12px; text-align: left; cursor: pointer; max-width: 68ch">
 <span style="flex: none; margin-top: 2px; width: 20px; height: 20px; border-radius: 4px; box-sizing: border-box; border: 1.5px solid {{ agree.edge }}; background: {{ agree.fill }}; display: grid; place-items: center"><svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M1 5 L4.5 8.5 L11 1"></path></svg></span>
-<span>AXR Group may use these details to answer me, as the Privacy Notice explains. They are kept for up to 24 months unless we start working together.</span>
+<span>I agree that AXR Group may use these details to respond to my enquiry, as described in the Privacy Notice. Enquiry data is retained for up to 24 months unless a business relationship follows.</span>
 </button>
 <p style="margin: 0; color: #C80026; font-size: 14px; font-weight: 600">{{ agree.error }}</p>
 </div>
 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
-<button type="submit" style="font: inherit; font-weight: 700; color: #FFFFFF; background: #D80029; border: 0; border-radius: 6px; min-height: 50px; padding: 0 26px; cursor: pointer">Send request</button>
+<button type="submit" style="font: inherit; font-weight: 700; color: #FFFFFF; background: #D80029; border: 0; border-radius: 6px; min-height: 50px; padding: 0 26px; cursor: pointer">Submit enquiry</button>
 <p style="margin: 0; font-size: 15px; color: #45536B; flex: 1 1 280px">This is a design mock-up: nothing you type here is sent or saved.</p>
 </div>
 </form>
@@ -495,29 +494,31 @@ html:has(.menu){overflow:hidden}
 <p style="margin: 0 0 24px; font-size: 17px; max-width: 46ch">Choose a pup and a risk level. Race through town or over the rooftops. At the diner, collect, run past or lift the lid.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="https://axrgame.com/en/games/paw-and-order" target="_blank" rel="noopener" style="background: #D80029; color: #FFFFFF; font-weight: 700; text-decoration: none; padding: 13px 24px; border-radius: 6px">Play demo</a>
-<a href="#top" onClick="{{ askPaw }}" style="color: #0A1C38; font-weight: 700; text-decoration: none; padding: 11.5px 22px; border: 1.5px solid #0A1C38; border-radius: 6px">Request licence pack</a>
+<a href="#top" onClick="{{ askPaw }}" style="color: #0A1C38; font-weight: 700; text-decoration: none; padding: 11.5px 22px; border: 1.5px solid #0A1C38; border-radius: 6px">Request licensing &amp; materials</a>
 </div>
 <ul style="margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px 28px; font-weight: 600; font-size: 17px">
 <li style="border-top: 2px solid #0A1C38; padding-top: 12px">Five dogs, four risk levels</li><li style="border-top: 2px solid #0A1C38; padding-top: 12px">Street or rooftop shortcuts</li><li style="border-top: 2px solid #0A1C38; padding-top: 12px">Open the lid or run past</li>
 </ul>
 </div>
-<aside aria-label="Can I use it?" style="flex: 2 1 340px; min-width: 0; background: #EDF0F5; border-radius: 10px; padding: 26px 28px; box-sizing: border-box">
-<h2 style="margin: 0 0 12px; font-family: Saira, sans-serif; font-stretch: 112%; font-weight: 700; font-size: 20px; line-height: 1.2">Can I use it in my market?</h2>
-<p style="margin: 0 0 16px">Not yet. You can evaluate the demo now.</p>
+<aside aria-label="Product sheet" style="flex: 2 1 340px; min-width: 0; background: #EDF0F5; border-radius: 10px; padding: 26px 28px; box-sizing: border-box">
+<h2 style="margin: 0 0 12px; font-family: Saira, sans-serif; font-stretch: 112%; font-weight: 700; font-size: 20px; line-height: 1.2">Product sheet</h2>
+<p style="margin: 0 0 16px">A playable demo is available to preview. Commercial availability still depends on market and partner review.</p>
 <dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px 16px; font-size: 15px">
-<dt style="color: #45536B">Demo</dt><dd style="margin: 0; font-weight: 700">Playable, v0.3.1</dd>
-<dt style="color: #45536B">Release</dt><dd style="margin: 0; font-weight: 700">Not commercially released</dd>
-<dt style="color: #45536B">Certification</dt><dd style="margin: 0; font-weight: 700">Nothing listed yet</dd>
-<dt style="color: #45536B">Markets</dt><dd style="margin: 0; font-weight: 700">None cleared</dd>
+<dt style="color: #45536B">Demo status</dt><dd style="margin: 0; font-weight: 700">Demo available</dd>
+<dt style="color: #45536B">Current demo version</dt><dd style="margin: 0; font-weight: 700">v0.3.1</dd>
+<dt style="color: #45536B">Release status</dt><dd style="margin: 0; font-weight: 700">Not commercially released</dd>
+<dt style="color: #45536B">Markets</dt><dd style="margin: 0; font-weight: 700">None cleared for display</dd>
 <dt style="color: #45536B">Game type</dt><dd style="margin: 0">Instant</dd>
+<dt style="color: #45536B">Studio</dt><dd style="margin: 0">AXRGame</dd>
+<dt style="color: #45536B">Theme</dt><dd style="margin: 0">Breakfast chase</dd>
 <dt style="color: #45536B">Languages</dt><dd style="margin: 0">English, Chinese</dd>
 <dt style="color: #45536B">Devices</dt><dd style="margin: 0">Desktop and mobile browsers</dd>
-<dt style="color: #45536B">First demo</dt><dd style="margin: 0">December 2026</dd>
+<dt style="color: #45536B">First public demo</dt><dd style="margin: 0">December 2026</dd>
 </dl>
 </aside>
 </section>
 <section style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 4.4vw, 68px) clamp(20px, 4vw, 56px)">
-<h2 style="margin: 0 0 20px; font-family: Saira, sans-serif; font-stretch: 112%; font-weight: 700; font-size: 26px; line-height: 1.15">More instant games</h2>
+<h2 style="margin: 0 0 20px; font-family: Saira, sans-serif; font-stretch: 112%; font-weight: 700; font-size: 26px; line-height: 1.15">More Instant</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(max(148px, 21%), 1fr)); gap: 24px clamp(14px, 1.8vw, 24px)">
 <sc-for list="{{ moreInstant }}" as="g">
 <article class="game" style="min-width: 0; display: flex; flex-direction: column">
@@ -534,9 +535,9 @@ html:has(.menu){overflow:hidden}
 
 <footer style="background: #EDF0F5">
 <div style="max-width: 1240px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 64px; font-size: 14px">
-<p style="flex: 2 1 420px; min-width: 0; margin: 0; color: #2C3B55; max-width: 74ch">AXR Games is a business-to-business site run by AXRGame, trading as AXR Group. There is no player registration, wagering, deposit or withdrawal here. A playable demo does not mean a title is released, certified or approved for any market.</p>
+<p style="flex: 2 1 420px; min-width: 0; margin: 0; color: #2C3B55; max-width: 74ch">This website is operated by AXRGame, trading as AXR Group, a business-to-business technology group. This website presents company information and accepts enterprise enquiries only. It does not offer consumer gaming, registration, wagering, deposits or withdrawals. Game content shown on this website is presented for licensed operators and qualified aggregators; availability depends on market, licensing and partner review. A playable demo does not mean a title is commercially released, and no certification, licence or market approval is implied unless expressly stated on the relevant page.</p>
 <nav aria-label="Legal" style="flex: 1 1 280px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-content: start">
-<a href="https://axrgame.com/en/compliance" style="padding: 12px 0">Compliance</a><a href="https://axrgame.com/en/trust" style="padding: 12px 0">Trust and security</a><a href="https://axrgame.com/en/responsible-ai" style="padding: 12px 0">Responsible AI</a><a href="https://axrgame.com/en/privacy" style="padding: 12px 0">Privacy</a><a href="https://axrgame.com/en/terms" style="padding: 12px 0">Terms</a>
+<a href="https://axrgame.com/en/compliance" style="padding: 12px 0">Compliance &amp; Governance</a><a href="https://axrgame.com/en/trust" style="padding: 12px 0">Trust &amp; Security</a><a href="https://axrgame.com/en/responsible-ai" style="padding: 12px 0">Responsible AI</a><a href="https://axrgame.com/en/privacy" style="padding: 12px 0">Privacy</a><a href="https://axrgame.com/en/terms" style="padding: 12px 0">Terms</a>
 </nav>
 </div>
 </footer>
@@ -551,7 +552,7 @@ class DCLogic {
   setState(s) { this.state = { ...this.state, ...(typeof s === 'function' ? s(this.state) : s) }; if (!queued) { queued = true; queueMicrotask(draw); } }
 }
 const SHEETS = ["img/sheet0.webp", "img/sheet1.webp", "img/sheet2.webp", "img/sheet3.webp", "img/sheet4.webp", "img/sheet5.webp", "img/sheet6.webp", "img/sheet7.webp"];
-const CRISP = {"last-exit": "img/c-exit.webp", "koi-rising": "img/c-koi.webp", "knockout-night": "img/c-knockout.webp", "paw-and-order": "img/c-paw.webp", "sea-king-hunter": "img/c-seaking.webp", "ironfall": "img/c-iron.webp", "harbor-lights": "img/c-harbor.webp", "lucky-kingdom": "img/c-lucky.webp", "river-spin": "img/c-river.webp", "velocity": "img/c-velocity.webp", "ash-oath": "img/c-ash.webp", "runway-nights": "img/c-runway.webp", "arc-rush": "img/c-hoop.webp", "lot-kings": "img/c-lot.webp", "diamond-kings": "img/c-diamond.webp", "summit-strike": "img/c-summit.webp", "voxelblast": "img/c-voxel.webp", "mahjong-fortune": "img/c-mahjong.webp"};
+const CRISP = {"chop-frenzy": "img/c-chop.webp", "last-exit": "img/c-exit.webp", "koi-rising": "img/c-koi.webp", "knockout-night": "img/c-knockout.webp", "paw-and-order": "img/c-paw.webp", "sea-king-hunter": "img/c-seaking.webp", "ironfall": "img/c-iron.webp", "harbor-lights": "img/c-harbor.webp", "lucky-kingdom": "img/c-lucky.webp", "river-spin": "img/c-river.webp", "velocity": "img/c-velocity.webp", "ash-oath": "img/c-ash.webp", "runway-nights": "img/c-runway.webp", "arc-rush": "img/c-hoop.webp", "lot-kings": "img/c-lot.webp", "diamond-kings": "img/c-diamond.webp", "summit-strike": "img/c-summit.webp", "voxelblast": "img/c-voxel.webp", "mahjong-fortune": "img/c-mahjong.webp"};
 const GAMES = [
 ["paw-and-order", "Paw & Order", "Instant", "Any screen", "AXRGame", 1, 1],
 ["lot-kings", "Lot Kings", "Instant", "Any screen", "AXRGame", 1, 1],
@@ -564,7 +565,7 @@ const GAMES = [
 ["ironfall", "Ironfall", "Instant", "Any screen", "AXRGame", 1, 1],
 ["summit-strike", "Summit Strike", "Sports", "Any screen", "AXRGame", 1, 1],
 ["dungeon-legion", "Dungeon Legion", "Slots", "Portrait", "AXRGame", 0, 1],
-["velocity", "Velocity", "Sports", "Landscape", "AXRGame", 1, 1],
+["velocity", "VELOCITY", "Sports", "Landscape", "AXRGame", 1, 1],
 ["river-spin", "River Spin", "Asian tables", "Landscape", "AXRGame", 1, 1],
 ["royal-turf", "Royal Turf", "Sports", "Landscape", "AXRGame", 1, 1],
 ["runway-nights", "Runway Nights", "Prediction", "Landscape", "AXRGame", 1, 1],
@@ -585,7 +586,7 @@ const GAMES = [
 ["three-arena", "Three Arena", "Originals", "Portrait", "AXRGame", 1, 1],
 ["midnight-jury", "Midnight Jury", "Originals", "Any screen", "AXRGame", 1, 1],
 ["voxelblast", "VoxelBlast", "Fishing", "Portrait", "AXRGame", 1, 1],
-["momo-blitz", "MOMO Blitz", "Slots", "Portrait", "MOMO Studio", 1, 1],
+["momo-blitz", "MOMO BLITZ", "Slots", "Portrait", "MOMO Studio", 1, 1],
 ["koi-rising", "Koi Rising", "Slots", "Landscape", "AXRGame", 1, 1],
 ["comet-chasers", "Comet Chasers", "Slots", "Landscape", "AXRGame", 1, 1],
 ["steam-express", "The Last Steam Express", "Slots", "Landscape", "AXRGame", 1, 1],
@@ -673,35 +674,39 @@ const GAMES = [
 ["ai-dealer-roulette", "AI Dealer Roulette", "Roulette", "Any screen", "MOMO Studio", 1, 0],
 ["baccarat", "Baccarat", "Baccarat", "Any screen", "MOMO Studio", 1, 0],
 ["ai-dealer-baccarat", "AI Dealer Baccarat", "Baccarat", "Any screen", "MOMO Studio", 1, 0],
-["crypto-up-down", "Crypto Up/Down", "Prediction", "Any screen", "MOMO Studio", 1, 0]
+["crypto-up-down", "Crypto Up/Down", "Prediction", "Any screen", "MOMO Studio", 1, 0],
+["chop-frenzy", "Chop Frenzy", "Instant", "Any screen", "AXRGame", 1, 1]
 ].map((r, i) => {
   const c = CRISP[r[0]], k = i % 16;
   return {
-    id: r[0], name: r[1], type: r[2], screen: r[3], studio: r[4], demo: !!r[5], fresh: !!r[6],
+    id: r[0], name: r[1], type: r[2], screen: r[3], studio: r[4], demo: !!r[5], fresh: !!r[6], orig: i < 47 || r[0] === 'chop-frenzy',
     art: 'url("' + (c || SHEETS[i >> 4]) + '")', artSize: c ? 'cover' : '400% 400%',
     artPos: c ? 'center' : (k % 4) * 100 / 3 + '% ' + (k >> 2) * 100 / 3 + '%'
   };
 });
+GAMES.unshift(GAMES.pop());
+// AXR lists 48 titles as Originals; most of them also have a second game type.
+const isType = (g, n) => n === 'Originals' ? g.orig : g.type === n;
 const BY = Object.fromEntries(GAMES.map((g) => [g.id, g]));
 const LEAD = ["last-exit", "koi-rising", "knockout-night", "paw-and-order", "sea-king-hunter", "ironfall", "harbor-lights", "lucky-kingdom", "river-spin", "velocity", "ash-oath", "runway-nights", "arc-rush", "lot-kings", "diamond-kings", "summit-strike", "voxelblast", "mahjong-fortune"];
 const HOME = [...LEAD.map((id) => BY[id]), ...GAMES.filter((g) => !LEAD.includes(g.id))];
 const KEYS = { type: 'type', screen: 'screen', studio: 'studio' };
-const TYPES = [...new Set(GAMES.map((g) => g.type))].map((n) => [n, GAMES.filter((g) => g.type === n).length]).sort((a, b) => b[1] - a[1]);
-const FIRST = TYPES.map(([n]) => GAMES.find((g) => g.type === n).id);
+const TYPES = [...new Set(GAMES.map((g) => g.type))].map((n) => [n, GAMES.filter((g) => isType(g, n)).length]).sort((a, b) => b[1] - a[1]);
+const FIRST = TYPES.map(([n]) => (GAMES.find((g) => g.type === n)).id);
 const TOONS = {bushy: 'img/t-bushy.webp', squeak: 'img/t-squeak.webp', blitz: 'img/t-blitz.webp', street: 'img/t-street.webp', crash: 'img/t-crash.webp', baku: 'img/t-baku.webp', angler: 'img/t-angler.webp', fortune: 'img/t-fortune.webp', tiger: 'img/t-tiger.webp', six: 'img/t-six.webp', runway: 'img/t-runway.webp', roulette: 'img/t-roulette.webp', baccarat: 'img/t-baccarat.webp', bingo: 'img/t-bingo.webp', football: 'img/t-football.webp', harbor: 'img/t-harbor.webp', paw: 'img/t-paw.webp'};
 const NUM_TOON = { all: 'squeak', demo: 'paw', fresh: 'blitz', slots: 'bushy', types: 'harbor' };
 const TYPE_TOON = { 'Slots': 'bushy', 'Instant': 'crash', 'Originals': 'street', 'Sports': 'football', 'Mini games': 'baku', 'Fishing': 'angler', 'Fortune': 'fortune', 'Asian tables': 'tiger', 'Lottery & keno': 'six', 'Prediction': 'runway', 'Roulette': 'roulette', 'Baccarat': 'baccarat', 'Bingo': 'bingo' };
 const NUMS = [
-  { id: 'all', name: 'games in the catalogue', see: 'Browse all 121 games', has: () => true, f: {} },
-  { id: 'demo', name: 'playable in your browser', see: 'See the playable demos', has: (g) => g.demo, f: { more: ['Playable demo'] } },
-  { id: 'fresh', name: 'new or world premiere', see: 'See what is new', has: (g) => g.fresh, f: { more: ['New or premiere'] } },
+  { id: 'all', name: 'games', see: 'Browse all games', has: () => true, f: {} },
+  { id: 'demo', name: 'playable demos', see: 'See the playable demos', has: (g) => g.demo, f: { more: ['Demo'] } },
+  { id: 'fresh', name: 'New or World Premiere', see: 'See what is new', has: (g) => g.fresh, f: { more: ['New or World Premiere'] } },
   { id: 'slots', name: 'slots', see: 'See the slots', has: (g) => g.type === 'Slots', f: { type: ['Slots'] } },
   { id: 'types', name: 'game types', see: 'Browse by game type', has: (g) => FIRST.includes(g.id), f: {} }
 ];
 const FLEX = [
-  ['koi-rising', 'img/h-koi.webp', '58% 30%', 'Up to 117,649 ways', 'Climb the river. Beat a boss at every gate. Meet the Golden Dragon at the top.'],
-  ['ironfall', 'img/h-iron.webp', '42% 70%', '9 districts', 'One iron colossus behind you. Take the fast lane, or get out with your haul.'],
-  ['last-exit', 'img/h-exit.webp', '66% 70%', '4 survivors', 'Build a crew, give each runner an exit, then dodge the wrecks and the horde.']
+  ['koi-rising', 'img/h-koi.webp', '58% 30%', 'Up to 117,649 ways', 'A five-chapter climb up the river, with a guardian boss at every gate and the Golden Dragon at the top.'],
+  ['ironfall', 'img/h-iron.webp', '42% 70%', 'Nine districts', 'Outrun the iron colossus across nine districts. Risk the fast lane, reforge a shattered shield or escape with your haul.'],
+  ['last-exit', 'img/h-exit.webp', '66% 70%', '18 playable survivors', 'Build a crew of one to four survivors. Give each runner a stake and exit target, then dodge wrecks, blasts and the horde.']
 ];
 const NONE = () => ({ type: [], screen: [], studio: [], more: [] });
 
@@ -750,9 +755,9 @@ class Component extends DCLogic {
   passes(g, skip) {
     const f = this.state.f, q = this.state.q.trim().toLowerCase();
     if (q && !g.name.toLowerCase().includes(q)) return false;
-    for (const k of Object.keys(KEYS)) if (k !== skip && f[k].length && !f[k].includes(g[KEYS[k]])) return false;
-    if (f.more.includes('Playable demo') && !g.demo) return false;
-    if (f.more.includes('New or premiere') && !g.fresh) return false;
+    for (const k of Object.keys(KEYS)) if (k !== skip && f[k].length && !f[k].some((n) => k === 'type' ? isType(g, n) : g[k] === n)) return false;
+    if (f.more.includes('Demo') && !g.demo) return false;
+    if (f.more.includes('New or World Premiere') && !g.fresh) return false;
     return true;
   }
   renderVals() {
@@ -766,10 +771,10 @@ class Component extends DCLogic {
     const card = (g) => {
       const on = inList(g.id), own = g.id === 'paw-and-order';
       return { ...g, on, wide: !narrow, cols, toggle: toggle(g.id), facts: g.type + ', ' + g.screen.toLowerCase(),
-        under: narrow ? g.type + ', ' + g.screen.toLowerCase() : g.studio, demoText: g.demo ? 'Playable' : 'After review',
+        under: narrow ? g.type + ', ' + g.screen.toLowerCase() : g.studio, demoText: g.demo ? 'Demo' : 'Product showcase',
         href: own ? '#top' : 'https://axrgame.com/en/games/' + g.id, target: own ? '_self' : '_blank', open: own ? this.go('game') : () => {},
         sheetLabel: 'Product sheet for ' + g.name, ring: on ? '3px solid #D80029' : 'none', addText: on ? 'On your shortlist' : 'Add to shortlist', addShort: on ? 'Added' : 'Add',
-        addColor: on ? '#C80026' : '#0A1C38', toggleLabel: (on ? 'Remove ' : 'Add ') + g.name + (on ? ' from shortlist' : ' to shortlist') };
+        addColor: on ? '#C80026' : '#2F6FDE', toggleLabel: (on ? 'Remove ' : 'Add ') + g.name + (on ? ' from shortlist' : ' to shortlist') };
     };
 
     const strip = [['steam-express', 'img/h-steam.webp', '30% 75%'], ['sea-king-hunter', 'img/h-seaking.webp', '40% 70%'], ['last-exit', 'img/h-exit.webp', '66% 75%'], ['river-spin', 'img/h-river.webp', '55% 80%'], ['paw-and-order', 'img/h-paw.webp', '50% 50%']];
@@ -777,15 +782,15 @@ class Component extends DCLogic {
     const f = BY[st.hero];
 
     const num = NUMS.find((x) => x.id === st.num), kind = st.num === 'types' && st.kind >= 0 ? TYPES[st.kind] : null, over = st.tile && BY[st.tile];
-    const lit = (g) => kind ? g.type === kind[0] : num.has(g);
+    const lit = (g) => kind ? isType(g, kind[0]) : num.has(g);
 
-    const chipNames = ['All', 'Slots', 'Instant', 'Originals', 'Sports', 'Mini games', 'Fishing', 'Asian tables'];
-    const homeMatch = HOME.filter((g) => st.chip === 'All' || g.type === st.chip);
+    const chipNames = ['All', 'Originals', 'Slots', 'Instant', 'Sports', 'Mini games', 'Fishing', 'Asian tables'];
+    const homeMatch = HOME.filter((g) => st.chip === 'All' || isType(g, st.chip));
 
     const match = GAMES.filter((g) => this.passes(g)), shown = match.slice(0, st.max);
     const pickF = (key, name) => () => this.setState((s) => ({ max: 24, f: { ...s.f, [key]: s.f[key].includes(name) ? s.f[key].filter((x) => x !== name) : [...s.f[key], name] } }));
     const group = (name, key, names, count) => ({ name, items: names.map((n) => { const on = st.f[key].includes(n), c = count(n); return { name: n, count: c, ...tick(on), weight: on ? 700 : 400, fade: c || on ? 1 : 0.55, pick: pickF(key, n) }; }) });
-    const by = (key) => (n) => GAMES.filter((g) => g[key] === n && this.passes(g, key)).length;
+    const by = (key) => (n) => GAMES.filter((g) => (key === 'type' ? isType(g, n) : g[key] === n) && this.passes(g, key)).length;
     const uniq = (key) => [...new Set(GAMES.map((g) => g[key]))].sort((a, b) => GAMES.filter((g) => g[key] === b).length - GAMES.filter((g) => g[key] === a).length);
     const active = Object.values(st.f).reduce((a, x) => a + x.length, 0);
 
@@ -798,10 +803,10 @@ class Component extends DCLogic {
       narrow, wide: !narrow, isHome: st.screen === 'home', isLibrary: st.screen === 'library', isPartners: st.screen === 'partners', isContact: st.screen === 'contact', isGame: st.screen === 'game',
       goHome: this.go('home'), goLibrary: this.go('library'), goPartners: this.go('partners'), goContact: this.go('contact', { sent: false, tried: false }),
       askPaw: () => { this.setState((s) => ({ list: s.list.includes('paw-and-order') ? s.list : [...s.list, 'paw-and-order'] })); this.go('contact', { sent: false, tried: false })(); },
-      nav: [['Games', 'library'], ['For partners', 'partners']].map(([name, id]) => { const on = st.screen === id || (id === 'library' && st.screen === 'game'); return { name, go: this.go(id), current: on ? 'page' : 'false', line: on ? 'inset 0 -3px 0 #D80029' : 'none' }; }),
+      nav: [['Games', 'library'], ['Partnerships', 'partners']].map(([name, id]) => { const on = st.screen === id || (id === 'library' && st.screen === 'game'); return { name, go: this.go(id), current: on ? 'page' : 'false', line: on ? 'inset 0 -3px 0 #D80029' : 'none' }; }),
       menuOpen: st.menu, showMenu: narrow && st.menu, menuLabel: 'Menu', toggleMenu: set({ menu: !st.menu }), menuRef: this.menuRef,
-      menuCards: [['Games', 'library', '121 titles, 99 playable', 'img/t-squeak.webp', '#2456B8', '#FFFFFF'], ['For partners', 'partners', 'From first look to live release', 'img/t-street.webp', '#FFFFFF', '#0A1C38'], ['Request demo access', 'contact', n ? n + (n === 1 ? ' game' : ' games') + ' on your shortlist' : 'A reply in 1 business day', 'img/t-harbor.webp', '#D80029', '#FFFFFF']].map(([name, id, sub, toon, bg, fg], i) => { const on = st.screen === id; return { name, toon, bg, fg, i, sub: on ? 'You are here' : sub, current: on ? 'page' : 'false', go: this.go(id, id === 'contact' ? { sent: false, tried: false } : {}) }; }),
-      menuTypes: ['Slots', 'Instant', 'Originals', 'Sports', 'Fishing', 'Mini games'].map((name) => ({ name, count: GAMES.filter((g) => g.type === name).length, go: this.go('library', { q: '', max: 24, f: { ...NONE(), type: [name] } }) })),
+      menuCards: [['Games', 'library', GAMES.length + ' titles, ' + GAMES.filter((g) => g.demo).length + ' demos', 'img/t-squeak.webp', '#2456B8', '#FFFFFF'], ['Partnerships', 'partners', 'From first look to live release', 'img/t-street.webp', '#FFFFFF', '#0A1C38'], ['Book a partner demo', 'contact', n ? n + (n === 1 ? ' game' : ' games') + ' on your shortlist' : 'Response within 1 business day', 'img/t-harbor.webp', '#D80029', '#FFFFFF']].map(([name, id, sub, toon, bg, fg], i) => { const on = st.screen === id; return { name, toon, bg, fg, i, sub: on ? 'You are here' : sub, current: on ? 'page' : 'false', go: this.go(id, id === 'contact' ? { sent: false, tried: false } : {}) }; }),
+      menuTypes: ['Originals', 'Slots', 'Instant', 'Sports', 'Fishing', 'Mini games'].map((name) => ({ name, count: GAMES.filter((g) => isType(g, name)).length, go: this.go('library', { q: '', max: 24, f: { ...NONE(), type: [name] } }) })),
 
       film: this.film, filmSrc: narrow ? 'img/film-phone.mp4' : 'img/film-wide.mp4', heroH: narrow ? '530px' : 'clamp(400px, 32vw, 500px)',
       filmShade: narrow ? 'linear-gradient(to top, rgba(10,28,56,0.94) 0%, rgba(10,28,56,0.8) 48%, rgba(10,28,56,0) 82%)' : 'linear-gradient(to right, rgba(10,28,56,0.9) 0%, rgba(10,28,56,0.74) 44%, rgba(10,28,56,0) 80%)',
@@ -815,19 +820,19 @@ class Component extends DCLogic {
       toons: Object.keys(TOONS).map((k) => { const on = k === (kind ? TYPE_TOON[kind[0]] : NUM_TOON[st.num]); return { src: TOONS[k], fade: on ? 1 : 0, turn: on ? 'none' : 'translateY(36px) rotateY(88deg) scale(0.9)', move: calm ? 'none' : on ? 'opacity 0.12s linear 0.16s, transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) 0.16s' : 'opacity 0.08s linear 0.12s, transform 0.2s ease-in' }; }), numRow: narrow ? '52px' : '58px', numSize: narrow ? '38px' : 'clamp(38px, 3vw, 46px)', tileGap: narrow ? '3px' : '5px', tileCursor: narrow ? 'default' : 'pointer',
       nums: NUMS.map((x) => { const on = x.id === st.num; return { name: x.name, on, count: x.id === 'types' ? TYPES.length : GAMES.filter(x.has).length, color: on ? '#FFFFFF' : '#7F92B2', pick: () => this.pickNum(x.id), hover: () => { if (!narrow && st.num !== x.id) this.pickNum(x.id); } }; }),
       numGo: this.go('library', { q: '', max: 24, f: { ...NONE(), ...num.f, ...(kind ? { type: [kind[0]] } : {}) } }), numGoLabel: kind ? 'See ' + kind[0] : num.see,
-      tiles: GAMES.map((g, i) => { const on = lit(g), d = ((i % 11) + Math.floor(i / 11)) * 16; return { name: g.name, art: g.art, artSize: g.artSize, artPos: g.artPos, fade: on ? 1 : 0.13, scale: on ? 'scale(1)' : 'scale(0.82)', ring: inList(g.id) ? '2px solid #FF4D6A' : 'none', move: calm ? 'none' : 'opacity 0.35s ease ' + d + 'ms, transform 0.35s ease ' + d + 'ms', add: narrow ? () => {} : toggle(g.id), hover: () => { if (!narrow && st.tile !== g.id) this.setState({ tile: g.id }); } }; }),
+      tiles: GAMES.map((g, i) => { const on = lit(g), d = ((i % 13) + Math.floor(i / 13)) * 16; return { name: g.name, area: i ? 'auto' : 'span 3 / span 3', ratio: i ? '4 / 3' : 'auto', art: g.art, artSize: g.artSize, artPos: g.artPos, fade: on ? 1 : 0.13, scale: on ? 'scale(1)' : 'scale(0.82)', ring: inList(g.id) ? '2px solid #FF4D6A' : 'none', move: calm ? 'none' : 'opacity 0.35s ease ' + d + 'ms, transform 0.35s ease ' + d + 'ms', add: narrow ? () => {} : toggle(g.id), hover: () => { if (!narrow && st.tile !== g.id) this.setState({ tile: g.id }); } }; }),
       tileNote: kind ? kind[0] + ': ' + kind[1] + (kind[1] === 1 ? ' game' : ' games') : over ? over.name + ', ' + over.type.toLowerCase() + (inList(over.id) ? '. On your shortlist.' : '. Click to shortlist.') : narrow ? 'Every tile is one game. Tap a number to light them up.' : 'Every tile is one game. Point at a number to light them up, or click a tile to shortlist it.',
 
       flexRatio: narrow ? '4 / 3' : '3 / 2',
       flex: FLEX.map(([id, img, pos, big, line]) => { const on = id === st.flex; return { name: BY[id].name, alt: on ? BY[id].name : '', img, pos, big, line, on, off: !on, show: on ? 1 : 0, zoom: on ? 'scale(1)' : 'scale(1.06)', bg: on ? '#FFFFFF' : 'rgba(10,28,56,0.24)', fg: on ? '#0A1C38' : '#FFFFFF', pick: () => this.setState({ flex: id }) }; }),
-      goMine: this.go('library', { f: { ...NONE(), studio: ['AXRGame'] }, q: '', max: 24 }),
+      mineLabel: 'See all ' + GAMES.filter((g) => g.studio === 'AXRGame').length + ' AXRGame titles', goMine: this.go('library', { f: { ...NONE(), studio: ['AXRGame'] }, q: '', max: 24 }),
 
       stripH: narrow ? 'clamp(260px, 56vw, 440px)' : 'clamp(260px, 30vw, 460px)', stripScroll: narrow ? 'auto' : 'hidden', chipWrap: narrow ? 'nowrap' : 'wrap', stripMove: calm ? 'none' : 'flex 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)',
       heroes: strip.map(([id, img, pos]) => ({ img, pos, on: st.hero === id, label: 'Show ' + BY[id].name, flex: narrow ? '0 0 86%' : (st.hero === id ? '4.4 1 0' : '1 1 0'), pick: set({ hero: id }), hover: () => { if (!narrow) this.setState({ hero: id }); } })),
       onStrip: (e) => { if (!narrow) return; const el = e.currentTarget, i = Math.min(strip.length - 1, Math.round(el.scrollLeft / (el.clientWidth * 0.86 + 6))); const at = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 ? strip.length - 1 : i; if (strip[at][0] !== st.hero) this.setState({ hero: strip[at][0] }); },
-      feat: { name: f.name, facts: f.type + ', ' + f.screen.toLowerCase() + ', playable demo', url: 'https://axrgame.com/en/games/' + f.id, add: toggle(f.id), on: inList(f.id), addLabel: inList(f.id) ? 'Remove from shortlist' : 'Add to shortlist' },
+      feat: { name: f.name, facts: f.type + ', ' + f.screen.toLowerCase() + ', playable demo', url: 'https://axrgame.com/en/games/' + f.id, add: toggle(f.id), on: inList(f.id), color: inList(f.id) ? '#C80026' : '#2F6FDE', addLabel: inList(f.id) ? 'Remove from shortlist' : 'Add to shortlist' },
 
-      chips: chipNames.map((name) => ({ name, count: name === 'All' ? GAMES.length : GAMES.filter((g) => g.type === name).length, ...pill(st.chip === name), pick: set({ chip: name }) })),
+      chips: chipNames.map((name) => ({ name, count: name === 'All' ? GAMES.length : GAMES.filter((g) => isType(g, name)).length, ...pill(st.chip === name), pick: set({ chip: name }) })),
       homeGames: homeMatch.slice(0, 8).map(card), seeAllLabel: 'See all ' + homeMatch.length + (st.chip === 'All' ? ' games' : ' in ' + st.chip),
       seeAll: this.go('library', { q: '', max: 24, f: { ...NONE(), type: st.chip === 'All' ? [] : [st.chip] } }),
 
@@ -835,8 +840,8 @@ class Component extends DCLogic {
       sideW: narrow ? '100%' : '230px', sideMax: narrow ? 'none' : '260px', mainW: narrow ? '100%' : '560px', rowH: narrow ? '44px' : '34px',
       filtersOpen: st.open, toggleFilters: set({ open: !st.open }), showFilters: !narrow || st.open,
       filterLabel: st.open ? 'Show ' + match.length + ' games' : 'Filters' + (active ? ' (' + active + ')' : ''),
-      groups: [group('Game type', 'type', uniq('type'), by('type')), group('Status', 'more', ['Playable demo', 'New or premiere'], (x) => GAMES.filter((g) => this.passes(g) && (x === 'Playable demo' ? g.demo : g.fresh)).length), group('Screen', 'screen', uniq('screen'), by('screen')), group('Studio', 'studio', uniq('studio'), by('studio'))],
-      resultLine: match.length === GAMES.length ? 'All 121 games' : match.length + (match.length === 1 ? ' game' : ' games') + ' found',
+      groups: [group('Game type', 'type', TYPES.map(([n]) => n), by('type')), group('Status', 'more', ['Demo', 'New or World Premiere'], (x) => GAMES.filter((g) => this.passes(g) && (x === 'Demo' ? g.demo : g.fresh)).length), group('Screen', 'screen', uniq('screen'), by('screen')), group('Studio', 'studio', uniq('studio'), by('studio'))],
+      resultLine: match.length === GAMES.length ? 'All ' + GAMES.length + ' games' : match.length + (match.length === 1 ? ' game' : ' games') + ' found',
       filtered: active > 0 || !!st.q, clear: set({ f: NONE(), q: '', max: 24 }),
       views: ['Pictures', 'List'].map((name) => ({ name, ...pill(st.view === name), pick: set({ view: name }) })),
       asPictures: st.view === 'Pictures', asList: st.view === 'List', listCols: cols, libGames: shown.map(card),
@@ -849,28 +854,28 @@ class Component extends DCLogic {
 
       wall: ['last-exit', 'sea-king-hunter', 'knockout-night', 'river-spin', 'koi-rising', 'ironfall', 'crash', 'royal-turf', 'momo-tycoon'].map((id) => BY[id]),
       steps: [
-        ['Enquiry', 'Your company type, target markets and the titles you like.', 'A reply within 1 business day. Your contact and next step within 2.'],
-        ['Qualification', 'A business and compliance review, with an NDA where needed.', 'Access to demos and materials, where the title is cleared.'],
-        ['Demo and materials', 'Time for your team to test and compare.', 'Controlled demo, product sheets and version notes.'],
-        ['Licence', 'The markets and versions you want.', 'A licence scope for each market, version and contract.'],
-        ['Integration and release', 'Your technical team.', 'Integration documents, certification evidence where verified, and release notes.']
-      ].map(([name, give, get], i) => ({ no: i + 1, name, give, get })),
-      studios: [studio('AXRGame', 'Our own studio: slots, sports, fishing, instant and original games.', ['last-exit', 'koi-rising', 'knockout-night']), studio('MOMO Studio', 'Our partner studio: instant, table, lottery and fortune games. Availability depends on market and partner approval.', ['crash', 'plinko', 'mouse-kart'])],
+        ['Enquiry', 'Company type, target markets and titles of interest.'],
+        ['Qualification', 'Business and compliance review; NDA where required.'],
+        ['Demo & materials', 'Controlled demo, product sheets and version notes.'],
+        ['Licence', 'Scope per market, version and contract.'],
+        ['Integration & release', 'Documentation, certification evidence where verified, release notes.']
+      ].map(([name, text], i) => ({ no: i + 1, name, text })),
+      studios: [studio('AXRGame', 'Our in-house studio AXRGame develops original games and slots. The team uses AI in production and handles localisation, testing and releases for each market.', ['last-exit', 'koi-rising', 'knockout-night']), studio('MOMO Studio', 'MOMO Studio is a partner studio. Licensed operators and qualified aggregators can review its games here. Availability depends on market and partner approval.', ['crash', 'plinko', 'mouse-kart'])],
       faqs: [
-        ['Who can get demos and integration documents?', 'Licensed operators and qualified aggregators, in markets where that title and version are cleared. Access follows business qualification, compliance review and an NDA where required.'],
-        ['Does a playable demo mean a title is certified?', 'No. Demo, release and certification status are recorded separately. A title is only described as released or certified for a market once that version and its evidence are verified.'],
-        ['What do “Playable” and “After review” mean?', '“Playable” means the demo opens in your browser. “After review” means we share a controlled demo once your market and company are reviewed. Release and certification status are on each product sheet.'],
-        ['How is AI used in the games?', 'AI supports art direction, asset variation, localisation and QA. It never decides regulated game outcomes.'],
-        ['Can players play for real money here?', 'No. The demos are for business evaluation only.']
+        ['Who can access game demos and integration material?', 'Licensed operators and qualified content aggregators in markets where the specific title and version have been cleared. Access is granted after business qualification, compliance review and, where required, an NDA.'],
+        ['Does “demo available” mean a title is certified?', 'No. Demo status, release status and certification status are recorded separately. A title is only described as released or certified for a market once the specific version and evidence have been verified.'],
+        ['How is AI used in your game production?', 'AI supports art direction, asset variation, localisation and QA assistance. It never determines regulated game outcomes. Systems involving random number generation, fairness, settlement or player data are isolated and assessed per market.'],
+        ['What do the labels on each title mean?', '“Demo” means a playable demo can be opened in the browser for evaluation. “Demo after review” means a controlled demo is shared with qualified partners after market and partner review. Release and certification status are shown on each product sheet.'],
+        ['Do you offer free-to-play or real-money games to players?', 'No. AXR Games provides game demos for business evaluation only. This site has no player registration, wagering, deposits or withdrawals.']
       ].map(([a, b]) => ({ q: a, a: b })),
 
-      roles: ['Licensed operator', 'Content aggregator', 'Platform provider', 'Other'].map((name) => ({ name, ...pill(st.role === name), pick: set({ role: name }) })),
-      fields: [['Company', 'company', 'text', 'organization', 'Enter your company name'], ['Your name', 'person', 'text', 'name', 'Enter your name'], ['Business email', 'email', 'email', 'email', 'Enter an email we can reply to'], ['Target market', 'market', 'text', 'off', 'Enter at least one market']].map(([label, id, type, auto, msg]) => { const b = st.tried && bad[id]; return { label, id: 'f-' + id, type, auto, value: form[id], bad: b, error: b ? msg : '', edge: b ? '2px solid #C80026' : '1.5px solid #75829A', set: (e) => { const v = e.target.value; this.setState((s) => ({ form: { ...s.form, [id]: v } })); } }; }),
+      roles: ['Licensed operator', 'Content aggregator', 'Platform / technology provider', 'Other'].map((name) => ({ name, ...pill(st.role === name), pick: set({ role: name }) })),
+      fields: [['Company name', 'company', 'text', 'organization', 'Please enter your company name.'], ['Contact name', 'person', 'text', 'name', 'Please enter your name.'], ['Business email', 'email', 'email', 'email', 'Please enter a valid business email.'], ['Target market / deployment region', 'market', 'text', 'off', 'Please tell us the market or region.']].map(([label, id, type, auto, msg]) => { const b = st.tried && bad[id]; return { label, id: 'f-' + id, type, auto, value: form[id], bad: b, error: b ? msg : '', edge: b ? '2px solid #C80026' : '1.5px solid #75829A', set: (e) => { const v = e.target.value; this.setState((s) => ({ form: { ...s.form, [id]: v } })); } }; }),
       moreOpen: st.extra, moreClosed: !st.extra, openMore: set({ extra: true }), note: form.note, setNote: (e) => { const v = e.target.value; this.setState((s) => ({ form: { ...s.form, note: v } })); },
-      extras: [{ name: 'Timeline', items: choice('time', ['Within 1 month', '1–3 months', '3–6 months', '6+ months']) }, { name: 'Budget range', items: choice('budget', ['Under USD 25k', 'USD 25k–100k', 'USD 100k–500k', 'Over USD 500k']) }],
-      agree: { ...tick(st.agree), pick: set({ agree: !st.agree }), error: st.tried && !st.agree ? 'Tick this so we can answer you' : '' },
+      extras: [{ name: 'Timeline', items: choice('time', ['Within 1 month', '1–3 months', '3–6 months', '6+ months']) }, { name: 'Budget range', items: choice('budget', ['< USD 25k', 'USD 25k–100k', 'USD 100k–500k', '> USD 500k']) }],
+      agree: { ...tick(st.agree), pick: set({ agree: !st.agree }), error: st.tried && !st.agree ? 'Please tick this box to continue.' : '' },
       submit: (e) => { e.preventDefault(); if (Object.values(bad).some(Boolean) || !st.agree) { this.setState({ tried: true }); return; } this.setState({ sent: true }); setTimeout(() => window.scrollTo(0, 0), 0); },
-      sent: st.sent, notSent: !st.sent, thanks: 'Thank you, ' + (form.person.trim().split(' ')[0] || 'partner'), sentTo: form.email, sentCount: n ? 'your ' + n + ' shortlisted ' + (n === 1 ? 'game' : 'games') : 'your details',
+      sent: st.sent, notSent: !st.sent, thanks: 'Thank you, ' + (form.person.trim().split(' ')[0] || 'partner'), sentCount: n ? 'your ' + n + ' shortlisted ' + (n === 1 ? 'game' : 'games') : 'your details',
       moreInstant: ['last-exit', 'ironfall', 'ash-oath', 'lot-kings'].map((id) => card(BY[id]))
     };
   }
@@ -929,7 +934,7 @@ function draw() {
 }
 
 // Each screen gets its own address, so the phone's back button works.
-const SCREENS = { home: 'AXR Games', library: 'Game library', partners: 'For partners', contact: 'Request demo access', game: 'Paw & Order' };
+const SCREENS = { home: 'AXR Games', library: 'Game library', partners: 'Partnerships', contact: 'Book a partner demo', game: 'Paw & Order' };
 const here = () => { const h = location.hash.slice(1); return SCREENS[h] ? h : 'home'; };
 const name = (s) => { document.title = (s === 'home' ? '' : SCREENS[s] + ' | ') + 'AXR Games design mock-up'; };
 class Site extends Component {
