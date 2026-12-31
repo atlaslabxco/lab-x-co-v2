@@ -19,6 +19,9 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 <style>
+.ban{background:var(--ink)}
+.ban img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%;max-width:none}
+@media (min-width:860px){.ban img{aspect-ratio:auto;height:min(52vw,520px)}}
 .top{background:var(--ink);color:#fff;padding:clamp(56px,8vw,120px) var(--pad) clamp(40px,5vw,72px)}
 .top h1{margin:clamp(24px,3vw,40px) 0 0;font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.88;font-size:clamp(44px,7vw,124px);max-width:12ch}
 .top p{margin:clamp(20px,2.4vw,32px) 0 0;font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:38ch;color:#e6e3dc}
@@ -78,6 +81,7 @@
 </div></header>
 
 <main>
+<div class="ban"><img src="/interactive-marketing/banner.jpg" fetchpriority="high" width="1920" height="1072" alt="The three game heroes burst out of a cosmic kitchen: the chef with his tray of food, the winged bao bun, and the rocket ship firing at the Big Bun burger" data-zh-alt="三款游戏的主角从宇宙厨房冲出来：端着食物托盘的厨师、长翅膀的包子，以及朝大汉堡开火的火箭" data-zht-alt="三款遊戲的主角從宇宙廚房衝出來：端著食物托盤的廚師、長翅膀的包子，以及朝大漢堡開火的火箭"></div>
 <section class="top" aria-labelledby="top-h">
   <div class="sx-row mono" style="color:#9a968d"><span data-zh="02 · 互动营销" data-zht="02 · 互動營銷">02 · Campaigns</span><span data-zh="点击即可试玩" data-zht="點擊即可試玩">Tap any demo to play</span></div>
   <h1 id="top-h" data-zh="让人真心想玩的营销活动" data-zht="讓人真心想玩的營銷活動">Campaigns people actually play</h1>
