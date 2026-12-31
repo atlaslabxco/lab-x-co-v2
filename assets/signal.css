@@ -7,12 +7,17 @@ h1,h2,div.big,.sx-foot-logo{font-family:var(--dot)!important;font-weight:900!imp
 :lang(zh) h1:not([id=hero-h]),:lang(zh) h2,:lang(zh) div.big{font-family:var(--sans)!important;letter-spacing:0!important}
 .mono{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;color:var(--soft)}
 .sx-head{background:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
+.sx-head .sx-logo img{height:34px}
+@media (min-width:901px) and (max-width:1160px){.sx-head .sx-logo img{height:30px}}
 .sx-head .sx-nav{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;column-gap:clamp(12px,1.9vw,28px)}
 .sx-head .sx-nav a{color:#f4f1ea}.sx-head .sx-nav a:hover{color:var(--ac)}
 .sx-wa{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;background:var(--ac);border-color:var(--ac);color:#0a0300}
 .sx-btn{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;min-height:52px;color:#0a0300}
 .sx-btn:hover,.sx-btn.ghost:hover{background:#f4f1ea;color:#0a0300;border-color:#f4f1ea}
 .sx-btn.ghost{color:#f4f1ea;border-color:#6b675f}
+/* mid-size windows: keep the header on one line */
+@media (min-width:901px) and (max-width:1160px){.sx-head-in{column-gap:12px}.sx-head .sx-nav{font-size:14px;column-gap:10px}.sx-head .sx-lang button{padding:0 6px}.sx-head .sx-wa{font-size:14px}}
+@media (min-width:901px) and (max-width:1040px){.sx-head .sx-wa{display:none}}
 @media (max-width:900px){:root{--bar:61px}.sx-menu .sx-nav{font-size:20px}}
 
 .sig{position:relative}
