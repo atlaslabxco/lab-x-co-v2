@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;600;900&family=Noto+Sans+SC:wght@400;600;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script src="/assets/site.js?v=2" defer></script>
 <script type="module" src="/hero-orbit.js"></script>
 <script>
@@ -22,12 +22,12 @@
 .hero-orbit-wrap{position:absolute;z-index:1;right:0;top:2%;width:min(60vw,760px);height:92%;pointer-events:none}
 .hero-meta{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;padding:28px var(--pad) 0;line-height:2}
 .hero-main{position:relative;z-index:2;padding:24px var(--pad) clamp(32px,5vw,56px);display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px)}
-.hero h1{margin:0;font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.82;font-size:clamp(40px,7.6vw,160px);white-space:nowrap}
-.hero-lede{margin:0;font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:34ch;color:#e6e3dc;text-wrap:pretty}
+.hero h1{margin:0;font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.82;font-size:clamp(40px,6.4vw,100px);white-space:nowrap}
+.hero-lede{margin:0;font-size:clamp(18px,1.5vw,22px);line-height:1.3;max-width:34ch;color:#e6e3dc;text-wrap:pretty}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .what-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,56px)}
 .what.core{grid-column:1/-1}
-@media (min-width:1000px){.what-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.what,.what.core{grid-column:span 2}.what.own{grid-column:span 3}.what.own .what-img{aspect-ratio:16/10}}
+@media (min-width:1000px){.what-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.what,.what.core{grid-column:span 2}.what.own{grid-column:span 3}.what .what-img{aspect-ratio:16/10}.what.own .what-img{aspect-ratio:2/1}.what-img img{object-position:50% 75%}.what.own .what-img img{object-position:50% 50%}.what-body{gap:8px;padding:18px 20px 20px}.what-body b{font-size:24px}}
 @media (min-width:641px) and (max-width:999px){.what.core .what-img{aspect-ratio:16/9}}
 @media (max-width:640px){.what-grid{grid-template-columns:minmax(0,1fr)}}
 .what{display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1px solid var(--ink);min-height:100%;transition:transform .25s,box-shadow .25s}
@@ -87,8 +87,8 @@
 <!-- 02 WHAT WE DO -->
 <section class="sx-sec" aria-labelledby="what-h">
   <div class="sx-row mono"><span data-zh="我们做什么" data-zht="我們做什麼">What we do</span><span data-zh="+ 5 项" data-zht="+ 5 項">+ 05 offerings</span></div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 32px;margin-top:clamp(24px,3vw,40px);align-items:end">
-    <h2 class="sx-h2" id="what-h" style="max-width:16ch" data-zh="三项服务，<br>两个自家产品" data-zht="三項服務，<br>兩個自家產品">Three services, two products of our own</h2>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 32px;margin-top:clamp(24px,3vw,40px);align-items:end">
+    <h2 class="sx-h2" id="what-h" style="max-width:24ch" data-zh="三项服务，<br>两个自家产品" data-zht="三項服務，<br>兩個自家產品">Three services,<br>two products of our own</h2>
     <p class="sx-lede" data-zh="每一项都有自己的页面。不确定哪个适合？WhatsApp 我们，我们帮你判断。" data-zht="每一項都有自己的頁面。不確定哪個適合？WhatsApp 我們，我們幫你判斷。">Each one has its own page. Not sure which fits? WhatsApp us and we'll tell you.</p>
   </div>
   <div class="what-grid">
@@ -97,7 +97,7 @@
       <div class="what-body"><span class="mono" style="color:var(--ac)" data-zh="01 · 核心业务" data-zht="01 · 核心業務">01 · Core business</span><b data-zh="定制系统" data-zht="定製系統">Custom Systems</b><p data-zh="网站、应用、门户和内部工具，按你的生意实际运作方式打造。完全归你所有，无需订阅。" data-zht="網站、應用、門戶和內部工具，按你的生意實際運作方式打造。完全歸你所有，無需訂閱。">Websites, apps, portals and internal tools, built around how your business actually runs. Yours outright, no subscriptions.</p><span class="what-go mono" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</span></div>
     </a>
     <a class="what" href="/campaigns/">
-      <div class="what-img"><img src="/assets/what/campaigns-real.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Real screens from LabX Co games: Chef Catch, Snack Attack, Bao Bounce and a prize wheel on a phone" data-zh-alt="LabX Co 游戏的真实画面：Chef Catch、Snack Attack、Bao Bounce，以及手机上的抽奖转盘" data-zht-alt="LabX Co 遊戲的真實畫面：Chef Catch、Snack Attack、Bao Bounce，以及手機上的抽獎轉盤"></div>
+      <div class="what-img"><img src="/assets/what/campaigns-real-2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Real screens from LabX Co games: Chef Catch, Snack Attack, Bao Bounce and a prize wheel on a phone" data-zh-alt="LabX Co 游戏的真实画面：Chef Catch、Snack Attack、Bao Bounce，以及手机上的抽奖转盘" data-zht-alt="LabX Co 遊戲的真實畫面：Chef Catch、Snack Attack、Bao Bounce，以及手機上的抽獎轉盤"></div>
       <div class="what-body"><span class="mono" style="color:#8a877f">02</span><b data-zh="互动营销" data-zht="互動營銷">Campaigns</b><p data-zh="小游戏、问答和优惠券，把玩家变成潜在客户和会员。" data-zht="小遊戲、問答和優惠券，把玩家變成潛在客戶和會員。">Games, quizzes and vouchers that turn players into leads and members.</p><span class="what-go mono" data-zh="打开页面 →" data-zht="打開頁面 →">Open page →</span></div>
     </a>
     <a class="what" href="/labx-agent/">
@@ -125,7 +125,7 @@
     <a class="cover" href="/systems/#p-construct"><div class="cover-img"><img src="/assets/work/construction.webp" width="1200" height="900" alt="The construction tracking system: the 3D building model on a laptop and a panel record on an iPhone" data-zh-alt="建筑追踪系统：笔记本电脑上的 3D 建筑模型，以及 iPhone 上的构件资料" data-zht-alt="建築追蹤系統：筆記本電腦上的 3D 建築模型，以及 iPhone 上的構件資料" loading="lazy"></div><span class="mono" style="color:#5d5d5d" data-zh="03 · 系统" data-zht="03 · 系統">03 · System</span><b data-zh="建筑追踪系统" data-zht="建築追蹤系統">Construction Tracking System</b></a>
   </div>
   <div class="more">
-    <div class="big" style="font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95;font-size:clamp(32px,4vw,60px)" data-zh="……还有更多项目。" data-zht="……還有更多項目。">…and more projects.</div>
+    <div class="big" style="font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95;font-size:clamp(32px,3.2vw,48px)" data-zh="……还有更多项目。" data-zht="……還有更多項目。">…and more projects.</div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <p data-zh="我们做的大部分东西都在幕后运行：内部工具、销售系统和自动化，不能公开展示。问我们，我们会给你看相关的案例。" data-zht="我們做的大部分東西都在幕後運行：內部工具、銷售系統和自動化，不能公開展示。問我們，我們會給你看相關的案例。">Most of what we build runs behind closed doors: internal tools, sales systems and automations we can't show publicly. Ask and we'll walk you through the relevant ones.</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px 28px"><a class="tlink" href="/systems/" data-zh="查看全部项目 →" data-zht="查看全部項目 →">See all projects →</a><a class="tlink" href="https://wa.me/60143276578" data-zh="预约私下演示 →" data-zht="預約私下演示 →">Ask for a private walkthrough →</a></div>

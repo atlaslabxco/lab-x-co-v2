@@ -1,7 +1,7 @@
 /* LabX Co shared styles: header, menu, language switch, contact block, footer, buttons.
    Used by every page (Home, Systems, Campaigns, LabX Flow, LabX Agent, Member sign-up games). */
 :root{--ac:#FF4D00;--ink:#0B0B0B;--paper:#F3F1EC;--line:#d9d6cf;--muted:#3a3a3a;--mono:'IBM Plex Mono',ui-monospace,monospace;
-  --sans:'Archivo','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
+  --sans:'Archivo','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--pad:max(clamp(20px,4vw,56px),calc((100vw - 1320px)/2))} /* content stays 1320px wide on big screens */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 html,body{margin:0;overflow-x:clip}
@@ -17,7 +17,7 @@ html:lang(zh-Hant){--sans:'Archivo','Noto Sans TC','PingFang TC','Microsoft Jhen
 
 /* header */
 .sx-head{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-bottom:1px solid #222}
-.sx-head-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px var(--pad)}
+.sx-head-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:10px var(--pad)}
 .sx-logo{display:inline-flex}.sx-logo img{display:block;height:26px;width:auto}
 .sx-nav{display:flex;flex-wrap:wrap;gap:4px clamp(14px,2.2vw,32px);flex:1 1 auto;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .sx-nav a{color:#c9c5bc;padding:12px 0}.sx-nav a:hover,.sx-nav a[aria-current="page"]{color:var(--ac)}
@@ -55,11 +55,11 @@ html:lang(zh-Hant){--sans:'Archivo','Noto Sans TC','PingFang TC','Microsoft Jhen
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.sx-menu,.sx-scrim{transition:none!important}}
 
 /* shared building blocks */
-.sx-sec{padding:clamp(48px,6vw,96px) var(--pad)}
+.sx-sec{padding:clamp(48px,4.4vw,72px) var(--pad)}
 .sx-dark{background:var(--ink);color:#fff}
 .sx-row{display:flex;justify-content:space-between;gap:16px}
-.sx-h2{margin:0;font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95;font-size:clamp(36px,5vw,76px);text-wrap:balance}
-.sx-lede{margin:0;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:var(--muted);max-width:42ch;text-wrap:pretty}
+.sx-h2{margin:0;font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:1;font-size:clamp(36px,3.4vw,52px);text-wrap:balance}
+.sx-lede{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.45;color:var(--muted);max-width:42ch;text-wrap:pretty}
 .sx-dark .sx-lede{color:#c9c9c9}
 .sx-btn{display:inline-flex;align-items:center;gap:12px;background:var(--ac);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:0 22px;min-height:46px;border:0;cursor:pointer;transition:background .15s,color .15s}
 .sx-btn:hover{background:var(--ink);color:#fff}
@@ -72,8 +72,8 @@ html:lang(zh-Hant){--sans:'Archivo','Noto Sans TC','PingFang TC','Microsoft Jhen
 
 /* contact block (same on every page) */
 .sx-contact{padding:0 var(--pad) clamp(56px,8vw,120px)}
-.sx-contact-in{background:var(--ink);color:#fff;padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,72px)}
-.sx-contact h2{margin:0;font-size:clamp(32px,4.4vw,72px);line-height:1;letter-spacing:-.035em;font-weight:900;font-stretch:112%;text-wrap:balance}
+.sx-contact-in{background:var(--ink);color:#fff;padding:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,72px)}
+.sx-contact h2{margin:0;font-size:clamp(32px,3.4vw,52px);line-height:1;letter-spacing:-.035em;font-weight:900;font-stretch:112%;text-wrap:balance}
 .sx-contact p{margin:20px 0 28px;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:#c9c9c9;max-width:38ch}
 .sx-ways{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .sx-ways a.line{font-size:18px;color:#fff;border-bottom:1px solid #444;padding:6px 0}
@@ -87,7 +87,7 @@ html:lang(zh-Hant){--sans:'Archivo','Noto Sans TC','PingFang TC','Microsoft Jhen
 
 /* footer */
 .sx-foot{background:var(--ink);color:#fff;padding:clamp(32px,4vw,56px) var(--pad) 28px;overflow:hidden}
-.sx-foot-logo{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.8;font-size:clamp(72px,17vw,300px);color:var(--ac);white-space:nowrap}
+.sx-foot-logo{font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.8;font-size:clamp(72px,12vw,180px);color:var(--ac);white-space:nowrap}
 .sx-foot-grid{display:grid;grid-template-columns:1fr auto;gap:32px;margin-top:clamp(40px,6vw,96px);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:2.2}
 .sx-foot-links{display:flex;flex-direction:column}
 .sx-foot-links a,.sx-foot-grid>a{padding:6px 0;line-height:1.6}
