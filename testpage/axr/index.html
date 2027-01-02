@@ -555,7 +555,7 @@ const GAMES = [
 ["summit-strike", "Summit Strike", "Sports", "Any screen", "AXRGame", 1, 1],
 ["dungeon-legion", "Dungeon Legion", "Slots", "Portrait", "AXRGame", 0, 1],
 ["velocity", "VELOCITY", "Sports", "Landscape", "AXRGame", 1, 1],
-["river-spin", "River Spin", "Asian tables", "Landscape", "AXRGame", 1, 1],
+["river-spin", "River Spin", "Table games", "Landscape", "AXRGame", 1, 1],
 ["royal-turf", "Royal Turf", "Sports", "Landscape", "AXRGame", 1, 1],
 ["runway-nights", "Runway Nights", "Prediction", "Landscape", "AXRGame", 1, 1],
 ["harbor-lights", "Harbor Lights", "Mini games", "Landscape", "AXRGame", 1, 1],
@@ -644,13 +644,13 @@ const GAMES = [
 ["car-racing", "Car Racing", "Sports", "Any screen", "MOMO Studio", 1, 0],
 ["horse-racing", "Horse Racing", "Sports", "Any screen", "MOMO Studio", 1, 0],
 ["virtual-football", "Virtual Football", "Sports", "Any screen", "MOMO Studio", 1, 0],
-["keno", "Keno", "Lottery & keno", "Any screen", "MOMO Studio", 1, 0],
-["quick-lotto", "Quick Lotto", "Lottery & keno", "Any screen", "MOMO Studio", 1, 0],
-["lucky-six", "Lucky Six", "Lottery & keno", "Any screen", "MOMO Studio", 1, 0],
-["sic-bo", "Sic Bo", "Asian tables", "Any screen", "MOMO Studio", 1, 0],
-["ai-dealer-sic-bo", "AI Dealer Sic Bo", "Asian tables", "Any screen", "MOMO Studio", 1, 0],
-["dragon-tiger", "Dragon Tiger", "Asian tables", "Any screen", "MOMO Studio", 1, 0],
-["ai-dealer-dragon-tiger", "AI Dealer Dragon Tiger", "Asian tables", "Any screen", "MOMO Studio", 1, 0],
+["keno", "Keno", "Lottery", "Any screen", "MOMO Studio", 1, 0],
+["quick-lotto", "Quick Lotto", "Lottery", "Any screen", "MOMO Studio", 1, 0],
+["lucky-six", "Lucky Six", "Lottery", "Any screen", "MOMO Studio", 1, 0],
+["sic-bo", "Sic Bo", "Table games", "Any screen", "MOMO Studio", 1, 0],
+["ai-dealer-sic-bo", "AI Dealer Sic Bo", "Table games", "Any screen", "MOMO Studio", 1, 0],
+["dragon-tiger", "Dragon Tiger", "Table games", "Any screen", "MOMO Studio", 1, 0],
+["ai-dealer-dragon-tiger", "AI Dealer Dragon Tiger", "Table games", "Any screen", "MOMO Studio", 1, 0],
 ["tarot", "Tarot", "Fortune", "Any screen", "MOMO Studio", 1, 0],
 ["bazi-chart", "BaZi Chart", "Fortune", "Any screen", "MOMO Studio", 1, 0],
 ["i-ching", "I Ching", "Fortune", "Any screen", "MOMO Studio", 1, 0],
@@ -658,11 +658,11 @@ const GAMES = [
 ["daily-horoscope", "Daily Horoscope", "Fortune", "Any screen", "MOMO Studio", 1, 0],
 ["numerology", "Numerology", "Fortune", "Any screen", "MOMO Studio", 1, 0],
 ["daily-fortune", "Daily Fortune", "Fortune", "Any screen", "MOMO Studio", 1, 0],
-["speed-bingo", "Speed Bingo", "Bingo", "Any screen", "MOMO Studio", 1, 0],
-["roulette", "Roulette", "Roulette", "Any screen", "MOMO Studio", 1, 0],
-["ai-dealer-roulette", "AI Dealer Roulette", "Roulette", "Any screen", "MOMO Studio", 1, 0],
-["baccarat", "Baccarat", "Baccarat", "Any screen", "MOMO Studio", 1, 0],
-["ai-dealer-baccarat", "AI Dealer Baccarat", "Baccarat", "Any screen", "MOMO Studio", 1, 0],
+["speed-bingo", "Speed Bingo", "Lottery", "Any screen", "MOMO Studio", 1, 0],
+["roulette", "Roulette", "Table games", "Any screen", "MOMO Studio", 1, 0],
+["ai-dealer-roulette", "AI Dealer Roulette", "Table games", "Any screen", "MOMO Studio", 1, 0],
+["baccarat", "Baccarat", "Table games", "Any screen", "MOMO Studio", 1, 0],
+["ai-dealer-baccarat", "AI Dealer Baccarat", "Table games", "Any screen", "MOMO Studio", 1, 0],
 ["crypto-up-down", "Crypto Up/Down", "Prediction", "Any screen", "MOMO Studio", 1, 0],
 ["chop-frenzy", "Chop Frenzy", "Instant", "Any screen", "AXRGame", 1, 1]
 ].map((r, i) => {
@@ -680,11 +680,12 @@ const BY = Object.fromEntries(GAMES.map((g) => [g.id, g]));
 const LEAD = ["last-exit", "koi-rising", "knockout-night", "paw-and-order", "sea-king-hunter", "ironfall", "harbor-lights", "lucky-kingdom", "river-spin", "velocity", "ash-oath", "runway-nights", "arc-rush", "lot-kings", "diamond-kings", "summit-strike", "voxelblast", "mahjong-fortune"];
 const HOME = [...LEAD.map((id) => BY[id]), ...GAMES.filter((g) => !LEAD.includes(g.id))];
 const KEYS = { type: 'type', screen: 'screen', studio: 'studio' };
-const TYPES = [...new Set(GAMES.map((g) => g.type))].map((n) => [n, GAMES.filter((g) => isType(g, n)).length]).sort((a, b) => b[1] - a[1]);
+// Market categories first, then the types only AXR has.
+const TYPES = ['Slots', 'Sports', 'Fishing', 'Table games', 'Lottery', 'Originals', 'Instant', 'Mini games', 'Fortune', 'Prediction'].map((n) => [n, GAMES.filter((g) => isType(g, n)).length]);
 const FIRST = TYPES.map(([n]) => (GAMES.find((g) => g.type === n)).id);
 const TOONS = {bushy: 'img/t-bushy.webp', squeak: 'img/t-squeak.webp', blitz: 'img/t-blitz.webp', street: 'img/t-street.webp', crash: 'img/t-crash.webp', baku: 'img/t-baku.webp', angler: 'img/t-angler.webp', fortune: 'img/t-fortune.webp', tiger: 'img/t-tiger.webp', six: 'img/t-six.webp', runway: 'img/t-runway.webp', roulette: 'img/t-roulette.webp', baccarat: 'img/t-baccarat.webp', bingo: 'img/t-bingo.webp', football: 'img/t-football.webp', harbor: 'img/t-harbor.webp', paw: 'img/t-paw.webp'};
 const NUM_TOON = { all: 'squeak', demo: 'paw', fresh: 'blitz', slots: 'bushy', types: 'harbor' };
-const TYPE_TOON = { 'Slots': 'bushy', 'Instant': 'crash', 'Originals': 'street', 'Sports': 'football', 'Mini games': 'baku', 'Fishing': 'angler', 'Fortune': 'fortune', 'Asian tables': 'tiger', 'Lottery & keno': 'six', 'Prediction': 'runway', 'Roulette': 'roulette', 'Baccarat': 'baccarat', 'Bingo': 'bingo' };
+const TYPE_TOON = { 'Slots': 'bushy', 'Instant': 'crash', 'Originals': 'street', 'Sports': 'football', 'Mini games': 'baku', 'Fishing': 'angler', 'Fortune': 'fortune', 'Table games': 'roulette', 'Lottery': 'six', 'Prediction': 'runway' };
 const NUMS = [
   { id: 'all', name: 'games', see: 'Browse all games', has: () => true, f: {} },
   { id: 'demo', name: 'playable demos', see: 'See the playable demos', has: (g) => g.demo, f: { more: ['Demo'] } },
@@ -790,7 +791,7 @@ class Component extends DCLogic {
     const num = NUMS.find((x) => x.id === st.num), kind = st.num === 'types' && st.kind >= 0 ? TYPES[st.kind] : null, over = st.tile && BY[st.tile];
     const lit = (g) => kind ? isType(g, kind[0]) : num.has(g);
 
-    const chipNames = ['All', 'Originals', 'Slots', 'Instant', 'Sports', 'Mini games', 'Fishing', 'Asian tables'];
+    const chipNames = ['All', ...TYPES.map(([n]) => n)];
     const homeMatch = HOME.filter((g) => st.chip === 'All' || isType(g, st.chip));
 
     const match = GAMES.filter((g) => this.passes(g)), shown = match.slice(0, st.max);
@@ -812,7 +813,7 @@ class Component extends DCLogic {
       nav: [['Games', 'library'], ['Partnerships', 'partners']].map(([name, id]) => { const on = st.screen === id || (id === 'library' && st.screen === 'game'); return { name, go: this.go(id), current: on ? 'page' : 'false', line: on ? 'inset 0 -3px 0 #D80029' : 'none' }; }),
       menuOpen: st.menu, showMenu: narrow && st.menu, menuLabel: 'Menu', toggleMenu: set({ menu: !st.menu }), menuRef: this.menuRef,
       menuCards: [['Games', 'library', GAMES.length + ' titles, ' + GAMES.filter((g) => g.demo).length + ' demos', 'img/t-squeak.webp', '#2456B8', '#FFFFFF'], ['Partnerships', 'partners', 'From first look to live release', 'img/t-street.webp', '#FFFFFF', '#0A1C38'], ['Book a partner demo', 'contact', n ? n + (n === 1 ? ' game' : ' games') + ' on your shortlist' : 'Tell us your market and partner type', 'img/t-harbor.webp', '#D80029', '#FFFFFF']].map(([name, id, sub, toon, bg, fg], i) => { const on = st.screen === id; return { name, toon, bg, fg, i, sub: on ? 'You are here' : sub, current: on ? 'page' : 'false', go: this.go(id, id === 'contact' ? { sent: false, tried: false } : {}) }; }),
-      menuTypes: ['Originals', 'Slots', 'Instant', 'Sports', 'Fishing', 'Mini games'].map((name) => ({ name, count: GAMES.filter((g) => isType(g, name)).length, go: this.go('library', { q: '', max: 24, f: { ...NONE(), type: [name] } }) })),
+      menuTypes: ['Slots', 'Sports', 'Fishing', 'Table games', 'Lottery', 'Originals'].map((name) => ({ name, count: GAMES.filter((g) => isType(g, name)).length, go: this.go('library', { q: '', max: 24, f: { ...NONE(), type: [name] } }) })),
 
       film: this.film, filmSrc: narrow ? 'img/film-phone.mp4' : 'img/film-wide.mp4', heroH: narrow ? '530px' : 'clamp(400px, 32vw, 500px)',
       filmShade: narrow ? 'linear-gradient(to top, rgba(10,28,56,0.94) 0%, rgba(10,28,56,0.8) 48%, rgba(10,28,56,0) 82%)' : 'linear-gradient(to right, rgba(10,28,56,0.9) 0%, rgba(10,28,56,0.74) 44%, rgba(10,28,56,0) 80%)',
