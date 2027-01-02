@@ -35,10 +35,13 @@
 .sig-no .n{font-family:var(--dot);font-weight:900;font-size:40px;line-height:1;color:var(--ac)}
 .sig-no::after{content:"";flex:1;height:1px;background:var(--rule)}
 .show{width:100%}
-.show .sig-pic{position:relative;width:100%;aspect-ratio:auto;height:clamp(190px,calc(100svh - 500px),350px)}
+.show{--peek:clamp(96px,11vw,180px);--gap:12px}
+/* the picture box runs past the text column: the next picture shows there and fades out into the dots */
+.show .sig-pic{position:relative;width:calc(100% + var(--peek));background:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--peek)),rgba(0,0,0,.6) calc(100% - var(--peek) + var(--gap)),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--peek)),rgba(0,0,0,.6) calc(100% - var(--peek) + var(--gap)),transparent);aspect-ratio:auto;height:clamp(190px,calc(100svh - 500px),350px)}
 @media (min-width:901px){.sig section:last-child .sig-pic{height:clamp(190px,calc(100svh - 566px),350px)}}
-.show .sig-pic img,.own .show .sig-pic img{position:absolute;inset:0;opacity:0;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.show .sig-pic img.on{opacity:1}
+.show .sig-pic img,.show .sig-pic:hover img{position:absolute;left:0;top:0;width:calc(100% - var(--peek));background:var(--card);transform:translateX(calc(var(--at,2)*(100% + var(--gap))));transition:transform .7s cubic-bezier(.3,.7,.1,1)}
+.show .sig-pic img:nth-child(1){--at:0}.show .sig-pic img:nth-child(2){--at:1}
+.show .sig-pic.set img{transition:none}
 .sig-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .sig-tabs button{position:relative;display:flex;flex-direction:column;justify-content:flex-start;min-height:56px;padding:12px 0 0;border:0;background:none;color:var(--soft);font:inherit;text-align:left;cursor:pointer}
 .sig-tabs button::before,.sig-tabs button::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--rule)}
@@ -54,7 +57,7 @@
 .work-more{display:none}
 /* phones: Selected work in two columns, the fourth box opens all projects */
 @media (max-width:700px){.work-grid{grid-template-columns:1fr 1fr;gap:24px 12px}.work-grid .cover b{font-size:16px;line-height:1.25}.work-grid .mono{font-size:13px}.work-more{display:flex;flex-direction:column;gap:8px;color:#f4f1ea;text-decoration:none}.work-more i{aspect-ratio:4/3;margin-bottom:8px;display:grid;place-items:center;background:#141413;border:1px solid #2b2a28;color:#FF4D00;font:400 32px/1 'Hanken Grotesk',sans-serif}.work-more b{font-size:16px;line-height:1.25;font-weight:600}#work .more .big,#work .more .all{display:none}}
-@media (max-width:900px){.show .sig-pic{height:auto;aspect-ratio:16/10}.sig-tabs b{font-size:15px}.sig-tabs span{font-size:13px}}
+@media (max-width:900px){.show{--peek:64px}.show .sig-pic{width:calc(100% + var(--pad));height:auto;aspect-ratio:19/10}.sig-tabs b{font-size:15px}.sig-tabs span{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.show .sig-pic img{transition:none!important}}
 </style>
 </head>
@@ -208,15 +211,20 @@ document.querySelectorAll('.show').forEach(function (s) {
   var pic = s.querySelector('.sig-pic'), im = [].slice.call(pic.children), tb = [].slice.call(s.querySelectorAll('.sig-tabs button')), cur = 0;
   function load() { im.forEach(function (m) { if (m.dataset.src) { m.src = m.dataset.src; m.removeAttribute('data-src'); } }); }
   function show(i) {
-    cur = i % im.length; load(); pic.href = tb[cur].dataset.href;
+    i %= im.length; load(); var n = im.length, back = (i - cur + n) % n === n - 1, step = i === cur ? 0 : back ? 1 : -1;
+    /* line the pictures up without moving them, then slide the row one place */
+    function place(d) { im.forEach(function (m, k) { var p = (k - cur + n) % n; if (back && p === n - 1) p = -1; m.style.setProperty('--at', p + d); }); }
+    pic.classList.add('set'); place(0); pic.offsetWidth; pic.classList.remove('set'); place(step);
+    cur = i; pic.href = tb[cur].dataset.href;
     im.forEach(function (m, k) { m.classList.toggle('on', k === cur); if (k === cur) m.removeAttribute('aria-hidden'); else m.setAttribute('aria-hidden', 'true'); tb[k].setAttribute('aria-pressed', String(k === cur)); });
   }
   tb.forEach(function (b, i) {
     b.addEventListener('click', function () { s.classList.remove('auto'); show(i); });
     b.addEventListener('animationend', function () { if (s.classList.contains('auto')) show(cur + 1); });
   });
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  s.classList.add('auto', 'hold');
+  /* a tap on the faded next picture brings it in; a tap on the main picture opens its page */
+  pic.addEventListener('click', function (e) { if (e.detail && e.clientX > pic.getBoundingClientRect().left + im[0].offsetWidth) { e.preventDefault(); s.classList.remove('auto'); show(cur + 1); } });
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) s.classList.add('auto', 'hold');
   var seen = false, over = false;
   function hold() { s.classList.toggle('hold', !seen || over); }
   s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; hold(); } });
